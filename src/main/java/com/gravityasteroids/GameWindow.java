@@ -16,6 +16,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+
 public class GameWindow {
 
     public static void main(String[] args) {
@@ -38,13 +40,11 @@ public class GameWindow {
 
     public static class GamePanel extends JPanel implements ActionListener {
 
-        private static final int DELAY = 1;
+        private static final int DELAY = 20;
         private final Timer gameTimer;
 
-        private int objectX = 50;
-        private int objectY = 50;
-        private int velocityX = 20;
-        private int velocityY = 10;
+        private Asteroid a1 = new Asteroid(new Vector2D(100,100), new Vector2D(0,0), 20);
+        private Asteroid a2 = new Asteroid(new Vector2D(400,100), new Vector2D(0,-3), 20);
 
         public GamePanel() {
             setBackground(Color.BLACK);
@@ -67,8 +67,8 @@ public class GameWindow {
 
             g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            g2d.setColor(Color.CYAN);
-            g2d.fillOval(objectX, objectY, 30, 30);
+            this.a1.draw(g2d);
+            this.a2.draw(g2d);
 
             Toolkit.getDefaultToolkit().sync();
         }
@@ -76,15 +76,9 @@ public class GameWindow {
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            objectX += velocityX;
-            objectY += velocityY;
-
-            if (objectX <= 0 || objectX + 30 >= getWidth()) {
-                velocityX = -velocityX;
-            }
-            if (objectY <= 0 || objectY + 30 >= getHeight()) {
-                velocityY = -velocityY;
-            }
+            this.a1.applyGForceFrom(a2);
+            this.a1.move(getWidth(), getHeight(), a2);
+            this.a2.move(getWidth(), getHeight(), a1);
 
             repaint();
         }
