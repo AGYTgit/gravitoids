@@ -24,20 +24,37 @@ public class Asteroid {
             this.position = new Vector2D(this.position.getX() + this.velocity.getX(), this.position.getY() + this.velocity.getY());
         // }
 
-        if (this.position.getX() <= 0) {
-            this.velocity = new Vector2D(-this.velocity.getX(), this.velocity.getY());
-            this.position = new Vector2D(10, this.position.getY());
-        } else if (this.position.getX() + this.size.getX() >= sWidth) {
-            this.velocity = new Vector2D(-this.velocity.getX(), this.velocity.getY());
-            this.position = new Vector2D(this.position.getX() - 10, this.position.getY());
-        }
-        if (this.position.getY() <= 0) {
-            this.velocity = new Vector2D(this.velocity.getX(), -this.velocity.getY());
-            this.position = new Vector2D(this.position.getX(), 10);
-        } else if (this.position.getY() + this.size.getY() >= sHeight) {
-            this.velocity = new Vector2D(this.velocity.getX(), -this.velocity.getY());
-            this.position = new Vector2D(this.position.getX(), this.position.getY() - 10);
-        }
+        // bounce off of walls
+        // if (this.position.getX() <= 0) {
+        //     this.velocity = new Vector2D(-this.velocity.getX(), this.velocity.getY());
+        //     this.acceleration = new Vector2D(-this.acceleration.getX(), this.acceleration.getY());
+        //     this.position = new Vector2D(10, this.position.getY());
+        // } else if (this.position.getX() + this.size.getX() >= sWidth) {
+        //     this.velocity = new Vector2D(-this.velocity.getX(), this.velocity.getY());
+        //     this.acceleration = new Vector2D(-this.acceleration.getX(), this.acceleration.getY());
+        //     this.position = new Vector2D(this.position.getX() - 10, this.position.getY());
+        // }
+        // if (this.position.getY() <= 0) {
+        //     this.velocity = new Vector2D(this.velocity.getX(), -this.velocity.getY());
+        //     this.acceleration = new Vector2D(this.acceleration.getX(), -this.acceleration.getY());
+        //     this.position = new Vector2D(this.position.getX(), 10);
+        // } else if (this.position.getY() + this.size.getY() >= sHeight) {
+        //     this.velocity = new Vector2D(this.velocity.getX(), -this.velocity.getY());
+        //     this.acceleration = new Vector2D(this.acceleration.getX(), -this.acceleration.getY());
+        //     this.position = new Vector2D(this.position.getX(), this.position.getY() - 10);
+        // }
+
+        // wrap-around
+        // if (this.position.getX() <= -this.size.getX()) {
+        //     this.position = new Vector2D(sWidth + this.size.getX(), this.position.getY());
+        // } else if (this.position.getX() + this.size.getX() >= sWidth + this.size.getX() * 2) {
+        //     this.position = new Vector2D(-this.size.getX(), this.position.getY());
+        // }
+        // if (this.position.getY() <= -this.size.getY()) {
+        //     this.position = new Vector2D(this.position.getX(), sHeight + this.size.getY());
+        // } else if (this.position.getY() + this.size.getY() >= sHeight + this.size.getY() * 2) {
+        //     this.position = new Vector2D(-this.position.getX(), this.size.getY());
+        // }
 
         System.out.printf("pos: %f, %f vel: %f, %f\n", this.position.getX(), this.position.getY(), this.velocity.getX(), this.velocity.getY());
     }
@@ -48,7 +65,7 @@ public class Asteroid {
     }
 
     public void applyGForceFrom(Asteroid target) {
-        Vector2D distanceVec = new Vector2D()
+        Vector2D distanceVec = target.position.subtract(this.position);
 
         double distance = distanceVec.getNorm();
         double distanceSquared = distance * distance;

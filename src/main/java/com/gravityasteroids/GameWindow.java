@@ -28,7 +28,7 @@ public class GameWindow {
             GamePanel gamePanel = new GamePanel();
             frame.add(gamePanel);
 
-            frame.setSize(800, 600);
+            frame.setSize(800, 800);
 
             frame.setLocationRelativeTo(null);
 
@@ -43,8 +43,8 @@ public class GameWindow {
         private static final int DELAY = 20;
         private final Timer gameTimer;
 
-        private Asteroid a1 = new Asteroid(new Vector2D(100,100), new Vector2D(0,0), 20);
-        private Asteroid a2 = new Asteroid(new Vector2D(400,100), new Vector2D(0,-3), 20);
+        private Asteroid a1 = new Asteroid(new Vector2D(540,385), new Vector2D(0,-7), 20);
+        private Asteroid a2 = new Asteroid(new Vector2D(385,385), new Vector2D(0,0), 100);
 
         public GamePanel() {
             setBackground(Color.BLACK);
@@ -77,8 +77,8 @@ public class GameWindow {
         public void actionPerformed(ActionEvent e) {
 
             this.a1.applyGForceFrom(a2);
+            this.a2.applyGForceFrom(a1);
             this.a1.move(getWidth(), getHeight(), a2);
-            this.a2.move(getWidth(), getHeight(), a1);
 
             repaint();
         }
