@@ -2,12 +2,12 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.gravityasteroids</groupId>
-    <artifactId>gravity-asteroids-clone</artifactId>
+    <groupId>com.gravitoids</groupId>
+    <artifactId>gravitoids</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>Gravity Asteroids Clone</name>
+    <name>Gravitoids</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -48,7 +48,7 @@
                         <configuration>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.gravityasteroids.GameWindow</mainClass>
+                                    <mainClass>com.gravitoids.GameWindow</mainClass>
                                 </transformer>
                             </transformers>
                             <finalName>${project.artifactId}-${project.version}</finalName>

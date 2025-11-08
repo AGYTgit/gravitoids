@@ -1,4 +1,5 @@
-com/gravityasteroids/GameWindow.class
-com/gravityasteroids/GameWindow$GamePanel$GameKeyAdapter.class
-com/gravityasteroids/GameWindow$GamePanel.class
-com/gravityasteroids/Asteroid.class
+com/gravitoids/GCore.class
+com/gravitoids/GameWindow$GamePanel.class
+com/gravitoids/Asteroid.class
+com/gravitoids/GameWindow$GamePanel$GameKeyAdapter.class
+com/gravitoids/GameWindow.class
