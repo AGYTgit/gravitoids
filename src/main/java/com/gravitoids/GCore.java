@@ -25,6 +25,14 @@ public class GCore {
         this.position = position;
     }
 
+    public Vector2D getVelocity() {
+        return this.velocity;
+    }
+
+    public void setVelocity(Vector2D velocity) {
+        this.velocity = velocity;
+    }
+
     public double getMass() {
         return this.mass;
     }
@@ -40,9 +48,8 @@ public class GCore {
 
         this.velocity = this.velocity.add(this.acceleration);
         this.position = this.position.add(this.velocity);
-        System.out.printf("%f %f %f %f\n", this.position.getX(), this.position.getY(), this.velocity.getX(), this.velocity.getY());
+        // System.out.printf("%f %f %f %f\n", this.position.getX(), this.position.getY(), this.velocity.getX(), this.velocity.getY());
     }
-
 
     public void applyGForceFrom(GCore targetGCore) {
         if (!this.simulate) {
@@ -74,10 +81,37 @@ public class GCore {
     }
 
     public void handleCollisionFrom(GCore gCore) {
-        Vector2D distanceVec = gCore.getPosition().subtract(this.position);
-        if (distanceVec.getNorm() < (this.radius + gCore.getRadius()) / 2) {
-            this.position = this.position.add(distanceVec.scalarMultiply(0.5));
-            gCore.setPosition(this.position.add(distanceVec.scalarMultiply(-0.5)));
+        if (this.position.distance(gCore.getPosition()) > (this.radius + gCore.getRadius()) / 2) {
+            return;
         }
+
+        if (this.velocity.distance(gCore.getVelocity()) > 10) {
+            System.out.printf("explosion\n");
+            return;
+        }
+
+        System.out.printf("deflect\n");
+
+
+        Vector2D distanceVec = this.position.subtract(gCore.getPosition());
+        Vector2D normalVector = distanceVec.normalize();
+
+        Vector2D relativeVelocity = this.velocity.subtract(gCore.getVelocity());
+
+        double speedAlongNormal = relativeVelocity.dotProduct(normalVector);
+
+        if (speedAlongNormal > 0) {
+            return;
+        }
+
+        double restitution = 1.0;
+        double massTerm = 1.0 / this.mass + 1.0 / gCore.getMass();
+        double impulseMagnitude = -(1 + restitution) * speedAlongNormal / massTerm;
+
+        Vector2D impulseVector = normalVector.scalarMultiply(impulseMagnitude);
+
+        this.velocity = this.velocity.add(impulseVector.scalarMultiply(1.0 / this.mass));
+        gCore.setVelocity(gCore.getVelocity().subtract(impulseVector.scalarMultiply(1.0 / gCore.getMass())));
+
     }
 }
