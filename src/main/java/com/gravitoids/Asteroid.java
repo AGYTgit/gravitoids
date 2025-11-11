@@ -7,9 +7,11 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Asteroid {
     private GCore gCore;
+    private Color color;
 
-    public Asteroid(GCore gCore) {
+    public Asteroid(GCore gCore, Color color) {
         this.gCore = gCore;
+        this.color = color;
     }
 
     public GCore getGCore() {
@@ -29,7 +31,7 @@ public class Asteroid {
     }
 
     public void draw(Graphics2D g2d) {
-        g2d.setColor(Color.CYAN);
+        g2d.setColor(this.color);
         g2d.fillOval((int) this.gCore.getPosition().getX(), (int) this.gCore.getPosition().getY(), (int) this.gCore.getRadius(), (int) this.gCore.getRadius());
     }
 }

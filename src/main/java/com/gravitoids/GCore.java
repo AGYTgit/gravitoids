@@ -5,15 +5,17 @@ public class GCore {
     private Vector2D position;
     private Vector2D velocity;
     private Vector2D acceleration;
-    private double mass;
     private boolean simulate;
-    private double radius = 30;
+    private final double mass;
+    private final double radius;
+    private final double G_CONSTANT = 6.6;
 
-    public GCore(Vector2D position, Vector2D velocity, Vector2D acceleration, double mass, boolean simulate) {
+    public GCore(Vector2D position, Vector2D velocity, Vector2D acceleration, double mass, double radius, boolean simulate) {
         this.position = position;
         this.velocity = velocity;
         this.acceleration = acceleration;
         this.mass = mass;
+        this.radius = radius;
         this.simulate = simulate;
     }
 
@@ -47,6 +49,7 @@ public class GCore {
         }
 
         this.velocity = this.velocity.add(this.acceleration);
+        this.acceleration = new Vector2D(0,0);
         this.position = this.position.add(this.velocity);
         // System.out.printf("%f %f %f %f\n", this.position.getX(), this.position.getY(), this.velocity.getX(), this.velocity.getY());
     }
@@ -68,8 +71,7 @@ public class GCore {
             distanceSquared = 32;
         }
 
-        final double G_CONSTANT = 6.6;
-        double forceMagnitude = (G_CONSTANT * this.mass * targetGCore.getMass()) / distanceSquared;
+        double forceMagnitude = (this.G_CONSTANT * this.mass * targetGCore.getMass()) / distanceSquared;
 
         double accelerationMagnitude = forceMagnitude / this.mass;
 
@@ -81,7 +83,7 @@ public class GCore {
     }
 
     public void handleCollisionFrom(GCore gCore) {
-        if (this.position.distance(gCore.getPosition()) > (this.radius + gCore.getRadius()) / 2) {
+        if (this.position.distance(gCore.getPosition()) >= (this.radius + gCore.getRadius()) / 2) {
             return;
         }
 

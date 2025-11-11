@@ -66,7 +66,6 @@ public class GameWindow {
         private static final int DELAY = 20;
         private final Timer gameTimer;
 
-        private ArrayList<GCore> gCoreList = new ArrayList<GCore>();
         private ArrayList<Asteroid> asteroidList = new ArrayList<Asteroid>();
 
         public GamePanel() {
@@ -77,8 +76,9 @@ public class GameWindow {
 
             gameTimer = new Timer(DELAY, this);
 
-            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(200,370), new Vector2D(0,0), new Vector2D(0,0), 2, true)));
-            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,370), new Vector2D(0,0), new Vector2D(0,0), 2, true)));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(250,370), new Vector2D(0,0), new Vector2D(0,0), 50, 50, true), Color.RED));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,570), new Vector2D(0,0), new Vector2D(0,0), 20, 30, true), Color.CYAN));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,170), new Vector2D(0,0), new Vector2D(0,0), 20, 30, true), Color.CYAN));
         }
 
         public void startGameLoop() {
@@ -102,8 +102,8 @@ public class GameWindow {
                     if (targetAsteroid == sourceAsteroid) {
                         continue;
                     }
-                    targetAsteroid.applyGForceFrom(sourceAsteroid.getGCore());
-                    targetAsteroid.handleCollisionFrom(sourceAsteroid.getGCore());
+                    targetAsteroid.getGCore().applyGForceFrom(sourceAsteroid.getGCore());
+                    targetAsteroid.getGCore().handleCollisionFrom(sourceAsteroid.getGCore());
                 }
             }
 
