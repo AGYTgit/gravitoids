@@ -1,0 +1,71 @@
+---
+config:
+  theme: dark
+  class:
+    hideEmptyMembersBox: true
+  layout: elk
+  look: neo
+---
+classDiagram
+
+class Game {
+    +new() Game
+    +start() void
+    +stop() void
+    +pause() void
+    +resume() void
+}
+
+class Asteroid {
+    +new(int health) Asteroid
+    +move() void
+    +getPCore() PCore
+    +applyGravityFrom(PCore pCore) void
+}
+
+class Player {
+    +new(int health, Vector2D position) Player
+    +move() void
+    +getPCore() PCore
+    +applyGravityFrom(PCore pCore) void
+    +thrust(int direction) void
+    +shoot() void
+}
+
+class Weapon {
+    +new(int damage, Vector2D position) void
+    +move() void
+    +getPCore() PCore
+    +applyGravityFrom(PCore pCore) void
+    +shoot() void
+}
+
+class Bullet {
+    +new(Vector2D position, Vector2D velocity) Bullet
+    +move() void
+    +getPCore() PCore
+    +applyGravityFrom(PCore pCore) void
+}
+
+class PCore {
+    +new(Vector2D position, Vector2D velocity, double mass, double radius) PCore
+    +move() void
+    +applyGravityFrom(PCore pCore) void
+    +detectCollisionFrom(PCore pCore) boolean
+    +handleCollisionFrom(PCore pCore) void
+    +getPosition() Vector2D
+    +setPosition(Vector2D position) void
+    +getVelocity() Vector2D
+    +setVelocity(Vector2D velocity) void
+    +getMass() double
+    +getRadius() double
+}
+
+Game --> Player
+Game --> "*" Asteroid
+Player *-- "2" Weapon
+Weapon --> "*" Bullet
+Asteroid *-- PCore
+Player *-- PCore
+Weapon *-- PCore
+Bullet *-- PCore

@@ -4,16 +4,15 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 public class GCore {
     private Vector2D position;
     private Vector2D velocity;
-    private Vector2D acceleration;
+    private Vector2D acceleration = new Vector2D(0,0);
     private boolean simulate;
     private final double mass;
     private final double radius;
     private final double G_CONSTANT = 6.6;
 
-    public GCore(Vector2D position, Vector2D velocity, Vector2D acceleration, double mass, double radius, boolean simulate) {
+    public GCore(Vector2D position, Vector2D velocity, double mass, double radius, boolean simulate) {
         this.position = position;
         this.velocity = velocity;
-        this.acceleration = acceleration;
         this.mass = mass;
         this.radius = radius;
         this.simulate = simulate;

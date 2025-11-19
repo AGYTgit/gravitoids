@@ -76,9 +76,9 @@ public class GameWindow {
 
             gameTimer = new Timer(DELAY, this);
 
-            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(250,370), new Vector2D(0,0), new Vector2D(0,0), 50, 50, true), Color.RED));
-            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,570), new Vector2D(0,0), new Vector2D(0,0), 20, 30, true), Color.CYAN));
-            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,170), new Vector2D(0,0), new Vector2D(0,0), 20, 30, true), Color.CYAN));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(250,370), new Vector2D(0,0), 50, 50, true), Color.RED));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,570), new Vector2D(0,0), 20, 30, true), Color.CYAN));
+            this.asteroidList.add(new Asteroid(new GCore(new Vector2D(570,170), new Vector2D(0,0), 20, 30, true), Color.CYAN));
         }
 
         public void startGameLoop() {
