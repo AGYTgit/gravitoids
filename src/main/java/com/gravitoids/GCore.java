@@ -67,8 +67,9 @@ public class GCore {
         }
 
         double distanceSquared = distance * distance;
-        if (distanceSquared < 32) {
-            distanceSquared = 32;
+        double combinedRadius = this.radius + targetGCore.getRadius();
+        if (distanceSquared < combinedRadius) {
+            distanceSquared = combinedRadius;
         }
 
         double forceMagnitude = (this.G_CONSTANT * this.mass * targetGCore.getMass()) / distanceSquared;
@@ -99,6 +100,10 @@ public class GCore {
         Vector2D normalVector = distanceVec.normalize();
 
         Vector2D relativeVelocity = this.velocity.subtract(gCore.getVelocity());
+
+        if (relativeVelocity.getX() + relativeVelocity.getY() > 1) {
+            relativeVelocity = new Vector2D(0,0);
+        }
 
         double speedAlongNormal = relativeVelocity.dotProduct(normalVector);
 

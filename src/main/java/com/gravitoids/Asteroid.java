@@ -32,6 +32,6 @@ public class Asteroid {
 
     public void draw(Graphics2D g2d) {
         g2d.setColor(this.color);
-        g2d.fillOval((int) this.gCore.getPosition().getX(), (int) this.gCore.getPosition().getY(), (int) this.gCore.getRadius(), (int) this.gCore.getRadius());
+        g2d.fillOval((int) (this.gCore.getPosition().getX() - this.gCore.getRadius()/2), (int) (this.gCore.getPosition().getY() - this.gCore.getRadius()/2), (int) this.gCore.getRadius(), (int) this.gCore.getRadius());
     }
 }
