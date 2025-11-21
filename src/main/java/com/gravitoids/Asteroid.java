@@ -6,32 +6,35 @@ import java.awt.Color;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Asteroid {
-    private GCore gCore;
+    private PCore pCore;
     private Color color;
 
-    public Asteroid(GCore gCore, Color color) {
-        this.gCore = gCore;
+    public Asteroid(PCore pCore, Color color) {
+        this.pCore = pCore;
         this.color = color;
     }
 
-    public GCore getGCore() {
-        return this.gCore;
+    public PCore getPCore() {
+        return this.pCore;
     }
 
     public void move() {
-        this.gCore.move();
+        this.pCore.move();
     }
 
-    public void applyGForceFrom(GCore gCore) {
-        this.gCore.applyGForceFrom(gCore);
+    public void applyGForceFrom(PCore pCore) {
+        this.pCore.applyGForceFrom(pCore);
     }
 
-    public void handleCollisionFrom(GCore gCore) {
-        this.gCore.handleCollisionFrom(gCore);
+    public void handleCollisionFrom(PCore pCore) {
+        this.pCore.handleCollisionFrom(pCore);
     }
 
     public void draw(Graphics2D g2d) {
+        int x = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
+        int y = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());
+        int diameter = (int) this.pCore.getRadius()*2;
         g2d.setColor(this.color);
-        g2d.fillOval((int) (this.gCore.getPosition().getX() - this.gCore.getRadius()/2), (int) (this.gCore.getPosition().getY() - this.gCore.getRadius()/2), (int) this.gCore.getRadius(), (int) this.gCore.getRadius());
+        g2d.fillOval(x, y, diameter, diameter);
     }
 }
