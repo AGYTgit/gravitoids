@@ -66,6 +66,7 @@ public class GameWindow {
         private static final int DELAY = 20;
         private final Timer gameTimer;
 
+        private Ship ship;
         private ArrayList<Asteroid> asteroidList = new ArrayList<Asteroid>();
 
         public GamePanel() {
@@ -75,6 +76,8 @@ public class GameWindow {
             addKeyListener(new GameKeyAdapter());
 
             gameTimer = new Timer(DELAY, this);
+
+            this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 50, 20, true), Color.WHITE, 10, 0);
 
             this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, true), Color.RED));
             this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 20, 16, true), Color.CYAN));
@@ -89,6 +92,8 @@ public class GameWindow {
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
             Graphics2D g2d = (Graphics2D) g;
+
+            this.ship.draw(g2d);
 
             for (Asteroid asteroid : this.asteroidList) {
                 asteroid.draw(g2d);
@@ -106,6 +111,8 @@ public class GameWindow {
                     targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
                 }
             }
+
+            this.ship.move();
 
             for (Asteroid asteroid : this.asteroidList) {
                 asteroid.move();
@@ -126,6 +133,7 @@ public class GameWindow {
                     }
                     case KeyEvent.VK_SPACE: {
                         System.out.println("Space key pressed! Ready for thrust logic.");
+                        // this.ship.thrustForward();
                         break;
                     }
                 }

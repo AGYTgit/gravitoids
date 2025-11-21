@@ -8,7 +8,7 @@ public class PCore {
     private boolean simulate;
     private final double mass;
     private final double radius;
-    private final double G_CONSTANT = 6.6;
+    private static final double G_CONSTANT = 6.6;
 
     public PCore(Vector2D position, Vector2D velocity, double mass, double radius, boolean simulate) {
         this.position = position;
