@@ -14,6 +14,7 @@ import java.awt.Toolkit;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
+import java.awt.Dimension;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -24,7 +25,7 @@ import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-public class GameWindow {
+public class Game {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Gravitoids");
@@ -77,7 +78,7 @@ public class GameWindow {
 
             gameTimer = new Timer(DELAY, this);
 
-            this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 50, 20, true), Color.WHITE, 10, 0);
+            this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 50, 20, true), Color.WHITE, new Dimension(8, 16), 45, 10);
 
             this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, true), Color.RED));
             this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 20, 16, true), Color.CYAN));

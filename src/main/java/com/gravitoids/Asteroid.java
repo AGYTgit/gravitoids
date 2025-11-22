@@ -22,14 +22,6 @@ public class Asteroid {
         this.pCore.move();
     }
 
-    public void applyGForceFrom(PCore pCore) {
-        this.pCore.applyGForceFrom(pCore);
-    }
-
-    public void handleCollisionFrom(PCore pCore) {
-        this.pCore.handleCollisionFrom(pCore);
-    }
-
     public void draw(Graphics2D g2d) {
         int x = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
         int y = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());

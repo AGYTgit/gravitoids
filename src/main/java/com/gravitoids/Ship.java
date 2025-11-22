@@ -2,6 +2,8 @@ package com.gravitoids;
 
 import java.awt.Graphics2D;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.geom.AffineTransform;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
@@ -10,12 +12,14 @@ public class Ship {
     private Color color;
     private double thrustStrength;
     private double rotation;
+    private Dimension dimension;
 
-    public Ship(PCore pCore, Color color, double thrustStrength, double rotation) {
+    public Ship(PCore pCore, Color color, Dimension dimension, double rotation, double thrustStrength) {
         this.pCore = pCore;
         this.color = color;
-        this.thrustStrength = thrustStrength;
+        this.dimension = dimension;
         this.rotation = rotation;
+        this.thrustStrength = thrustStrength;
     }
 
     public PCore getPCore() {
@@ -26,20 +30,23 @@ public class Ship {
         this.pCore.move();
     }
 
-    public void applyGForceFrom(PCore pCore) {
-        this.pCore.applyGForceFrom(pCore);
-    }
-
-    public void handleCollisionFrom(PCore pCore) {
-        this.pCore.handleCollisionFrom(pCore);
-    }
-
     public void draw(Graphics2D g2d) {
-        int x = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
-        int y = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());
-        int diameter = (int) this.pCore.getRadius()*2;
+        AffineTransform originalTransform = g2d.getTransform();
+
+        double centerX = this.pCore.getPosition().getX();
+        double centerY = this.pCore.getPosition().getY();
+
+        int drawX = (int) (-this.dimension.width / 2.0);
+        int drawY = (int) (-this.dimension.height / 2.0);
+
+        g2d.translate(centerX, centerY);
+
+        g2d.rotate(Math.toRadians(this.rotation));
+
         g2d.setColor(this.color);
-        g2d.fillOval(x, y, diameter, diameter);
+        g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
+
+        g2d.setTransform(originalTransform);
     }
 
     public void thrustForward() {
@@ -47,10 +54,10 @@ public class Ship {
     }
 
     public void rotateCW() {
-        this.rotation++;
+        this.rotation -= 0.1;
     }
 
     public void rotateCCW() {
-        this.rotation--;
+        this.rotation += 0.1;
     }
 }

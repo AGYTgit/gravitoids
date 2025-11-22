@@ -1,6 +1,6 @@
 com/gravitoids/PCore.class
-com/gravitoids/GameWindow$GamePanel.class
+com/gravitoids/Game$GamePanel$GameKeyAdapter.class
 com/gravitoids/Asteroid.class
-com/gravitoids/GameWindow$GamePanel$GameKeyAdapter.class
+com/gravitoids/Game$GamePanel.class
 com/gravitoids/Ship.class
-com/gravitoids/GameWindow.class
+com/gravitoids/Game.class
