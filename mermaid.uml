@@ -21,14 +21,14 @@ class Asteroid {
     +new(int health) Asteroid
     +getPCore() PCore
     +update() void
-    +draw(Graphics g2d) void
+    +draw(Graphics2D g2d) void
 }
 
 class Ship {
-    +new(int health, Vector2D position) Player
+    +new(int health) Player
     +getPCore() PCore
     +update() void
-    +draw(Graphics g2d) void
+    +draw(Graphics2D g2d) void
     +setThrust(boolean state) void
     +setBrake(boolean state) void
     +setRotatingCW(boolean state) void
@@ -38,17 +38,17 @@ class Ship {
 }
 
 class Weapon {
-    +new(PCore pCore, int rotation) void
-    +draw(Graphics g2d) void
+    +new(PCore pCore) void
+    +draw(Graphics2D g2d) void
     +shoot() void
     +reload() void
 }
 
 class Bullet {
-    +new(PCore pCore, Dimension dimension, Color color) Bullet
+    +new(PCore pCore) Bullet
     +getPCore() PCore
     +update() void
-    +draw(Graphics g2d) void
+    +draw(Graphics2D g2d) void
 }
 
 class PCore {
@@ -73,5 +73,5 @@ Ship *-- "2" Weapon
 Weapon --> "0..*" Bullet
 Asteroid *-- PCore
 Ship *-- PCore
-Weapon *-- PCore
+Weapon --> PCore
 Bullet *-- PCore
