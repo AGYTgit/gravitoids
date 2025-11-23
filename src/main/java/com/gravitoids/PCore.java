@@ -53,6 +53,10 @@ public class PCore {
     }
 
     public void applyDrag(final double dragMag) {
+        if (!this.simulate) {
+            return;
+        }
+
         if (this.velocity.getNorm() < 0.1) {
             this.velocity = new Vector2D(0,0);
             return;
@@ -93,6 +97,10 @@ public class PCore {
     }
 
     public void handleCollisionFrom(PCore pCore) {
+        if (!this.simulate) {
+            return;
+        }
+
         Vector2D distanceVec = this.position.subtract(pCore.getPosition());
         double distance = distanceVec.getNorm();
         double combinedRadius = this.radius + pCore.getRadius();
@@ -124,11 +132,11 @@ public class PCore {
         Vector2D relativeVelocity = this.velocity.subtract(pCore.getVelocity());
 
         if (relativeVelocity.getNorm() > 10) { 
-            System.out.printf("explosion\n");
+            // System.out.printf("explosion\n");
             return;
         }
 
-        System.out.printf("deflect\n");
+        // System.out.printf("deflect\n");
 
         double speedAlongNormal = relativeVelocity.dotProduct(normalVec);
 

@@ -57,9 +57,11 @@ public class Game extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        for (Asteroid targetAsteroid : this.asteroidList) {
-            this.ship.getPCore().applyGForceFrom(targetAsteroid.getPCore());
-            for (Asteroid sourceAsteroid : this.asteroidList) {
+        for (Asteroid sourceAsteroid : this.asteroidList) {
+            this.ship.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+            sourceAsteroid.getPCore().applyGForceFrom(this.ship.getPCore());
+            this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+            for (Asteroid targetAsteroid : this.asteroidList) {
                 if (targetAsteroid == sourceAsteroid) {
                     continue;
                 }
