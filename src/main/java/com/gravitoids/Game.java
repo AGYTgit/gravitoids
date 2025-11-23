@@ -34,7 +34,7 @@ public class Game extends JPanel implements ActionListener {
 
         this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 24, 8, true), Color.WHITE, new Dimension(16, 8), 270, 0.2);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, true), Color.RED));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, false), Color.RED));
         // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 20, 16, true), Color.CYAN));
         // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 20, 16, true), Color.CYAN));
     }
@@ -57,24 +57,37 @@ public class Game extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        // apply gravitational forces
         for (Asteroid sourceAsteroid : this.asteroidList) {
             this.ship.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
             sourceAsteroid.getPCore().applyGForceFrom(this.ship.getPCore());
-            this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+
             for (Asteroid targetAsteroid : this.asteroidList) {
                 if (targetAsteroid == sourceAsteroid) {
                     continue;
                 }
                 targetAsteroid.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+            }
+        }
+
+        // move
+        this.ship.move();
+        for (Asteroid asteroid : this.asteroidList) {
+            asteroid.move();
+        }
+
+        // handle collisions
+        for (Asteroid sourceAsteroid : this.asteroidList) {
+            this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+
+            for (Asteroid targetAsteroid : this.asteroidList) {
+                if (targetAsteroid == sourceAsteroid) {
+                    continue;
+                }
                 targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
             }
         }
 
-        this.ship.move();
-
-        for (Asteroid asteroid : this.asteroidList) {
-            asteroid.move();
-        }
 
         repaint();
     }

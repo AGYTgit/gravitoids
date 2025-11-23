@@ -42,6 +42,10 @@ public class PCore {
         return this.radius;
     }
 
+    public boolean isSimulated() {
+        return this.simulate;
+    }
+
     public void move() {
         if (!this.simulate) {
             return;
@@ -118,11 +122,15 @@ public class PCore {
 
         Vector2D correction = normalVec.scalarMultiply(overlap);
 
-        Vector2D correction1 = correction.scalarMultiply(invMass1 / invMassTotal);
-        this.position = this.position.add(correction1);
+        if (pCore.isSimulated()) {
+            Vector2D correction1 = correction.scalarMultiply(invMass1 / invMassTotal);
+            this.position = this.position.add(correction1);
 
-        Vector2D correction2 = correction.scalarMultiply(invMass2 / invMassTotal);
-        pCore.setPosition(pCore.getPosition().subtract(correction2));
+            Vector2D correction2 = correction.scalarMultiply(invMass2 / invMassTotal);
+            pCore.setPosition(pCore.getPosition().subtract(correction2));
+        } else {
+            this.position = this.position.add(correction);
+        }
 
 
         // Recalculate distance and normal vector after position adjustment
@@ -131,7 +139,7 @@ public class PCore {
 
         Vector2D relativeVelocity = this.velocity.subtract(pCore.getVelocity());
 
-        if (relativeVelocity.getNorm() > 10) { 
+        if (relativeVelocity.getNorm() > 10) {
             // System.out.printf("explosion\n");
             return;
         }
