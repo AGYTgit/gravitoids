@@ -89,6 +89,8 @@ public class Ship {
         this.rotatingCCW = state;
     }
 
+    public void shoot() {}
+
     private void thrustForward() {
         this.pCore.setVelocity(this.pCore.getVelocity().add(new Vector2D(
             Math.cos(Math.toRadians(this.rotation)),
@@ -97,10 +99,10 @@ public class Ship {
     }
 
     private void rotateCW() {
-        this.rotation -= 5;
+        this.rotation += 5;
     }
 
     private void rotateCCW() {
-        this.rotation += 5;
+        this.rotation -= 5;
     }
 }

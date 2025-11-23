@@ -108,10 +108,10 @@ public class Game extends JPanel implements ActionListener {
                     ship.setBrake(true);
                     break;
                 } case KeyEvent.VK_O: {
-                    ship.setRotatingCW(true);
+                    ship.setRotatingCCW(true);
                     break;
                 } case KeyEvent.VK_U: {
-                    ship.setRotatingCCW(true);
+                    ship.setRotatingCW(true);
                     break;
                 }
             }
@@ -129,10 +129,10 @@ public class Game extends JPanel implements ActionListener {
                     ship.setBrake(false);
                     break;
                 } case KeyEvent.VK_O: {
-                    ship.setRotatingCW(false);
+                    ship.setRotatingCCW(false);
                     break;
                 } case KeyEvent.VK_U: {
-                    ship.setRotatingCCW(false);
+                    ship.setRotatingCW(false);
                     break;
                 }
             }
