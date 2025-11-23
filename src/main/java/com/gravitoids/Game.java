@@ -34,7 +34,7 @@ public class Game extends JPanel implements ActionListener {
 
         this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 24, 8, true), Color.WHITE, new Dimension(16, 8), 270, 0.2);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, false), Color.RED));
+        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, false), Color.RED));
         // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 20, 16, true), Color.CYAN));
         // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 20, 16, true), Color.CYAN));
     }
@@ -101,6 +101,9 @@ public class Game extends JPanel implements ActionListener {
                 case KeyEvent.VK_ESCAPE: {
                     System.exit(0);
                     break;
+                } case KeyEvent.VK_SPACE: {
+                    ship.setShooting(true);
+                    break;
                 } case KeyEvent.VK_Y: {
                     ship.setThrust(true);
                     break;
@@ -122,7 +125,10 @@ public class Game extends JPanel implements ActionListener {
             int key = e.getKeyCode();
 
             switch (key) {
-                case KeyEvent.VK_Y: {
+                case KeyEvent.VK_SPACE: {
+                    ship.setShooting(false);
+                    break;
+                } case KeyEvent.VK_Y: {
                     ship.setThrust(false);
                     break;
                 } case KeyEvent.VK_E: {

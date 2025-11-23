@@ -11,14 +11,16 @@ public class Ship {
     private PCore pCore;
     private Color color;
     private double thrustStrength;
-    private double rotation;
+    private int rotation;
     private Dimension dimension;
+    private boolean isShooting = false;
     private boolean thrustOn = false;
     private boolean brakeOn = false;
     private boolean rotatingCW = false;
     private boolean rotatingCCW = false;
+    private Weapon weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,8));
 
-    public Ship(PCore pCore, Color color, Dimension dimension, double rotation, double thrustStrength) {
+    public Ship(PCore pCore, Color color, Dimension dimension, int rotation, double thrustStrength) {
         this.pCore = pCore;
         this.color = color;
         this.dimension = dimension;
@@ -45,6 +47,12 @@ public class Ship {
             this.pCore.applyDrag(0.05);
         }
 
+        if (this.isShooting) {
+            this.shoot();
+        }
+
+        this.weapon.move();
+
         this.pCore.move();
     }
 
@@ -65,6 +73,12 @@ public class Ship {
         g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
 
         g2d.setTransform(originalTransform);
+
+        this.weapon.draw(g2d);
+    }
+
+    public void setShooting(boolean state) {
+        this.isShooting = state;
     }
 
     public void setThrust(boolean state) {
@@ -89,7 +103,9 @@ public class Ship {
         this.rotatingCCW = state;
     }
 
-    public void shoot() {}
+    private void shoot() {
+        this.weapon.shoot(this.pCore, this.rotation);
+    }
 
     private void thrustForward() {
         this.pCore.setVelocity(this.pCore.getVelocity().add(new Vector2D(
