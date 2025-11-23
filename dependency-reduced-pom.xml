@@ -27,7 +27,7 @@
             <configuration>
               <transformers>
                 <transformer>
-                  <mainClass>com.gravitoids.Game</mainClass>
+                  <mainClass>com.gravitoids.Gravitoids</mainClass>
                 </transformer>
               </transformers>
               <finalName>${project.artifactId}-${project.version}</finalName>

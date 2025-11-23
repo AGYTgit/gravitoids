@@ -8,6 +8,8 @@ config:
 ---
 classDiagram
 
+class Gravitoids {}
+
 class Game {
     +new() Game
     +start() void
@@ -23,7 +25,7 @@ class Asteroid {
     +applyGravityFrom(PCore pCore) void
 }
 
-class Player {
+class Ship {
     +new(int health, Vector2D position) Player
     +move() void
     +getPCore() PCore
@@ -61,11 +63,12 @@ class PCore {
     +getRadius() double
 }
 
-Game --> Player
-Game --> "*" Asteroid
-Player *-- "2" Weapon
-Weapon --> "*" Bullet
+Gravitoids *-- Game
+Game *-- Ship
+Game *-- "0..*" Asteroid
+Ship *-- "2" Weapon
+Weapon --> "0..*" Bullet
 Asteroid *-- PCore
-Player *-- PCore
+Ship *-- PCore
 Weapon *-- PCore
 Bullet *-- PCore

@@ -13,6 +13,10 @@ public class Ship {
     private double thrustStrength;
     private double rotation;
     private Dimension dimension;
+    private boolean thrustOn = false;
+    private boolean brakeOn = false;
+    private boolean rotatingCW = false;
+    private boolean rotatingCCW = false;
 
     public Ship(PCore pCore, Color color, Dimension dimension, double rotation, double thrustStrength) {
         this.pCore = pCore;
@@ -27,6 +31,20 @@ public class Ship {
     }
 
     public void move() {
+        if (this.thrustOn) {
+            this.thrustForward();
+        }
+
+        if (this.rotatingCW) {
+            this.rotateCW();
+        } else if (this.rotatingCCW) {
+            this.rotateCCW();
+        }
+
+        if (this.brakeOn) {
+            this.pCore.applyDrag(0.05);
+        }
+
         this.pCore.move();
     }
 
@@ -49,15 +67,40 @@ public class Ship {
         g2d.setTransform(originalTransform);
     }
 
-    public void thrustForward() {
-        this.pCore.setVelocity(new Vector2D(this.thrustStrength, this.thrustStrength));
+    public void setThrust(boolean state) {
+        this.thrustOn = state;
     }
 
-    public void rotateCW() {
-        this.rotation -= 0.1;
+    public void setBrake(boolean state) {
+        this.brakeOn = state;
     }
 
-    public void rotateCCW() {
-        this.rotation += 0.1;
+    public void setRotatingCW(boolean state) {
+        if (state == true) {
+            this.rotatingCCW = false;
+        }
+        this.rotatingCW = state;
+    }
+
+    public void setRotatingCCW(boolean state) {
+        if (state == true) {
+            this.rotatingCW = false;
+        }
+        this.rotatingCCW = state;
+    }
+
+    private void thrustForward() {
+        this.pCore.setVelocity(this.pCore.getVelocity().add(new Vector2D(
+            Math.cos(Math.toRadians(this.rotation)),
+            Math.sin(Math.toRadians(this.rotation))
+        ).scalarMultiply(this.thrustStrength)));
+    }
+
+    private void rotateCW() {
+        this.rotation -= 5;
+    }
+
+    private void rotateCCW() {
+        this.rotation += 5;
     }
 }

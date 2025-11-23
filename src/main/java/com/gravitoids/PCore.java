@@ -50,7 +50,15 @@ public class PCore {
         this.velocity = this.velocity.add(this.acceleration);
         this.acceleration = new Vector2D(0,0);
         this.position = this.position.add(this.velocity);
-        // System.out.printf("%f %f %f %f\n", this.position.getX(), this.position.getY(), this.velocity.getX(), this.velocity.getY());
+    }
+
+    public void applyDrag(final double dragMag) {
+        if (this.velocity.getNorm() < 0.1) {
+            this.velocity = new Vector2D(0,0);
+            return;
+        }
+
+        this.velocity = this.velocity.scalarMultiply(1 - dragMag);
     }
 
     public void applyGForceFrom(PCore targetPCore) {
