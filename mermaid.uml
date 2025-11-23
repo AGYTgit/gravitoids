@@ -13,47 +13,49 @@ class Gravitoids {}
 class Game {
     +new() Game
     +start() void
-    +stop() void
     +pause() void
     +resume() void
 }
 
 class Asteroid {
     +new(int health) Asteroid
-    +move() void
     +getPCore() PCore
-    +applyGravityFrom(PCore pCore) void
+    +update() void
+    +draw(Graphics g2d) void
 }
 
 class Ship {
     +new(int health, Vector2D position) Player
-    +move() void
     +getPCore() PCore
-    +applyGravityFrom(PCore pCore) void
-    +thrust(int direction) void
-    +shoot() void
+    +update() void
+    +draw(Graphics g2d) void
+    +setThrust(boolean state) void
+    +setBrake(boolean state) void
+    +setRotatingCW(boolean state) void
+    +setRotatingCCW(boolean state) void
+    +shoot(int weaponIndex) void
+    +reload(int weaponIndex) void
 }
 
 class Weapon {
-    +new(int damage, Vector2D position) void
-    +move() void
-    +getPCore() PCore
-    +applyGravityFrom(PCore pCore) void
+    +new(PCore pCore, int rotation) void
+    +draw(Graphics g2d) void
     +shoot() void
+    +reload() void
 }
 
 class Bullet {
-    +new(Vector2D position, Vector2D velocity) Bullet
-    +move() void
+    +new(PCore pCore, Dimension dimension, Color color) Bullet
     +getPCore() PCore
-    +applyGravityFrom(PCore pCore) void
+    +update() void
+    +draw(Graphics g2d) void
 }
 
 class PCore {
-    +new(Vector2D position, Vector2D velocity, double mass, double radius) PCore
+    +new(Vector2D position, Vector2D velocity, double mass, double radius, boolean simulate) PCore
     +move() void
+    +applyDrap(double drag) void
     +applyGravityFrom(PCore pCore) void
-    +detectCollisionFrom(PCore pCore) boolean
     +handleCollisionFrom(PCore pCore) void
     +getPosition() Vector2D
     +setPosition(Vector2D position) void
@@ -61,6 +63,7 @@ class PCore {
     +setVelocity(Vector2D velocity) void
     +getMass() double
     +getRadius() double
+    +isSimulated() boolean
 }
 
 Gravitoids *-- Game
