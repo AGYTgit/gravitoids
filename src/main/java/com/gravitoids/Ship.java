@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.geom.AffineTransform;
 
+import java.util.ArrayList;
+
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Ship {
@@ -18,14 +20,17 @@ public class Ship {
     private boolean brakeOn = false;
     private boolean rotatingCW = false;
     private boolean rotatingCCW = false;
-    private Weapon weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,8));
+    private Weapon weapon;
+    private ArrayList<Bullet> bullets;
 
-    public Ship(PCore pCore, Color color, Dimension dimension, int rotation, double thrustStrength) {
+    public Ship(PCore pCore, Color color, Dimension dimension, int rotation, double thrustStrength, ArrayList<Bullet> bullets) {
         this.pCore = pCore;
         this.color = color;
         this.dimension = dimension;
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
+        this.bullets = bullets;
+        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,8), this.bullets);
     }
 
     public PCore getPCore() {
@@ -49,9 +54,8 @@ public class Ship {
 
         if (this.isShooting) {
             this.shoot();
+            this.isShooting = false;
         }
-
-        this.weapon.move();
 
         this.pCore.move();
     }
@@ -73,8 +77,6 @@ public class Ship {
         g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
 
         g2d.setTransform(originalTransform);
-
-        this.weapon.draw(g2d);
     }
 
     public void setShooting(boolean state) {

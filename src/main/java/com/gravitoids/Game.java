@@ -22,6 +22,7 @@ public class Game extends JPanel implements ActionListener {
     private final Timer gameTimer;
 
     private Ship ship;
+    private ArrayList<Bullet> bullets = new ArrayList<Bullet>();
     private final ArrayList<Asteroid> asteroidList = new ArrayList<Asteroid>();
 
     public Game() {
@@ -32,11 +33,11 @@ public class Game extends JPanel implements ActionListener {
 
         gameTimer = new Timer(DELAY, this);
 
-        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 24, 8, true), Color.WHITE, new Dimension(16, 8), 270, 0.2);
+        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 16, 8, true), Color.WHITE, new Dimension(16, 8), 270, 0.2, this.bullets);
 
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 50, 24, false), Color.RED));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 20, 16, true), Color.CYAN));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 20, 16, true), Color.CYAN));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 96*2, 24, false), Color.RED));
+        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 16, 16, true), Color.CYAN));
+        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 16, 16, true), Color.CYAN));
     }
 
     public void start() {
@@ -53,6 +54,10 @@ public class Game extends JPanel implements ActionListener {
         for (Asteroid asteroid : this.asteroidList) {
             asteroid.draw(g2d);
         }
+
+        for (Bullet bullet : this.bullets) {
+            bullet.draw(g2d);
+        }
     }
 
     @Override
@@ -68,6 +73,22 @@ public class Game extends JPanel implements ActionListener {
                 }
                 targetAsteroid.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
             }
+
+            for (Bullet targetBullet : this.bullets) {
+                targetBullet.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+                sourceAsteroid.getPCore().applyGForceFrom(targetBullet.getPCore());
+            }
+        }
+        for (Bullet sourceBullet : this.bullets) {
+            this.ship.getPCore().applyGForceFrom(sourceBullet.getPCore());
+            sourceBullet.getPCore().applyGForceFrom(this.ship.getPCore());
+
+            for (Bullet targetBullet : this.bullets) {
+                if (targetBullet == sourceBullet) {
+                    continue;
+                }
+                targetBullet.getPCore().applyGForceFrom(sourceBullet.getPCore());
+            }
         }
 
         // move
@@ -75,19 +96,37 @@ public class Game extends JPanel implements ActionListener {
         for (Asteroid asteroid : this.asteroidList) {
             asteroid.move();
         }
+        for (Bullet bullet : this.bullets) {
+            bullet.move();
+        }
 
         // handle collisions
         for (Asteroid sourceAsteroid : this.asteroidList) {
             this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
 
+            // NOTE: possible optimization, skip collision handling for secord loop
             for (Asteroid targetAsteroid : this.asteroidList) {
                 if (targetAsteroid == sourceAsteroid) {
                     continue;
                 }
                 targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
             }
-        }
 
+            for (Bullet targetBullet : this.bullets) {
+                targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+            }
+        }
+        for (Bullet sourceBullet : this.bullets) {
+            this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+
+            // NOTE: possible optimization, skip collision handling for secord loop
+            for (Bullet targetBullet : this.bullets) {
+                if (targetBullet == sourceBullet) {
+                    continue;
+                }
+                targetBullet.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+            }
+        }
 
         repaint();
     }
