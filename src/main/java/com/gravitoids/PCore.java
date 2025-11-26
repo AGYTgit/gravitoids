@@ -1,4 +1,5 @@
 package com.gravitoids;
+
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class PCore {
@@ -139,10 +140,10 @@ public class PCore {
 
         Vector2D relativeVelocity = this.velocity.subtract(pCore.getVelocity());
 
-        if (relativeVelocity.getNorm() > 10) {
-            // System.out.printf("explosion\n");
-            return;
-        }
+        // if (relativeVelocity.getNorm() > 10) {
+        //     // System.out.printf("explosion\n");
+        //     return;
+        // }
 
         // System.out.printf("deflect\n");
 
