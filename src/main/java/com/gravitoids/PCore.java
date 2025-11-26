@@ -78,7 +78,7 @@ public class PCore {
         Vector2D distanceVec = targetPCore.getPosition().subtract(this.position);
 
         double distance = distanceVec.getNorm();
-        if (distance == 0) {
+        if (distance < 1) {
             return;
         }
 
@@ -159,7 +159,6 @@ public class PCore {
 
         final double IMPULSE_THRESHOLD = 0.1;
         if (impulseMag < IMPULSE_THRESHOLD) {
-            impulseMag = 0;
             return;
         }
 

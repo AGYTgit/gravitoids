@@ -29,7 +29,7 @@ public class Game extends JPanel implements ActionListener {
         setBackground(Color.BLACK);
         setFocusable(true);
 
-        addKeyListener(new GameKeyAdapter());
+        addKeyListener(new GameKeyAdapter(this));
 
         gameTimer = new Timer(DELAY, this);
 
@@ -132,6 +132,12 @@ public class Game extends JPanel implements ActionListener {
     }
 
     private class GameKeyAdapter extends KeyAdapter {
+        private Game game;
+
+        public GameKeyAdapter(Game game) {
+            this.game = game;
+        }
+
         @Override
         public void keyPressed(KeyEvent e) {
             int key = e.getKeyCode();
@@ -141,19 +147,19 @@ public class Game extends JPanel implements ActionListener {
                     System.exit(0);
                     break;
                 } case KeyEvent.VK_SPACE: {
-                    ship.setShooting(true);
+                    this.game.ship.setShooting(true);
                     break;
                 } case KeyEvent.VK_Y: {
-                    ship.setThrust(true);
+                    this.game.ship.setThrust(true);
                     break;
                 } case KeyEvent.VK_E: {
-                    ship.setBrake(true);
+                    this.game.ship.setBrake(true);
                     break;
                 } case KeyEvent.VK_O: {
-                    ship.setRotatingCCW(true);
+                    this.game.ship.setRotatingCCW(true);
                     break;
                 } case KeyEvent.VK_U: {
-                    ship.setRotatingCW(true);
+                    this.game.ship.setRotatingCW(true);
                     break;
                 }
             }
@@ -165,19 +171,19 @@ public class Game extends JPanel implements ActionListener {
 
             switch (key) {
                 case KeyEvent.VK_SPACE: {
-                    ship.setShooting(false);
+                    this.game.ship.setShooting(false);
                     break;
                 } case KeyEvent.VK_Y: {
-                    ship.setThrust(false);
+                    this.game.ship.setThrust(false);
                     break;
                 } case KeyEvent.VK_E: {
-                    ship.setBrake(false);
+                    this.game.ship.setBrake(false);
                     break;
                 } case KeyEvent.VK_O: {
-                    ship.setRotatingCCW(false);
+                    this.game.ship.setRotatingCCW(false);
                     break;
                 } case KeyEvent.VK_U: {
-                    ship.setRotatingCW(false);
+                    this.game.ship.setRotatingCW(false);
                     break;
                 }
             }
