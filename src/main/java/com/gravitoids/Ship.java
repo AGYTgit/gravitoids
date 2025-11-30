@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.Dimension;
 import java.awt.Color;
+import java.awt.Image;
+import java.awt.Toolkit;
 
 import java.util.ArrayList;
 
@@ -22,6 +24,7 @@ public class Ship {
     private boolean rotatingCCW = false;
     private Weapon weapon;
     private ArrayList<Bullet> bullets;
+    private Image shipImg;
 
     public Ship(PCore pCore, Color color, Dimension dimension, int rotation, double thrustStrength, ArrayList<Bullet> bullets) {
         this.pCore = pCore;
@@ -31,13 +34,15 @@ public class Ship {
         this.thrustStrength = thrustStrength;
         this.bullets = bullets;
         this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,8), this.bullets);
+        this.shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
+        this.shipImg = this.shipImg.getScaledInstance(this.dimension.width, this.dimension.height, 0);
     }
 
     public PCore getPCore() {
         return this.pCore;
     }
 
-    public void move() {
+    public void update() {
         if (this.thrustOn) {
             this.thrustForward();
         }
@@ -61,6 +66,23 @@ public class Ship {
     }
 
     public void draw(Graphics2D g2d) {
+        // AffineTransform originalTransform = g2d.getTransform();
+        //
+        // double centerX = this.pCore.getPosition().getX();
+        // double centerY = this.pCore.getPosition().getY();
+        //
+        // int drawX = (int) (-this.dimension.width / 2.0);
+        // int drawY = (int) (-this.dimension.height / 2.0);
+        //
+        // g2d.translate(centerX, centerY);
+        //
+        // g2d.rotate(Math.toRadians(this.rotation));
+        //
+        // g2d.setColor(this.color);
+        // g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
+        //
+        // g2d.setTransform(originalTransform);
+
         AffineTransform originalTransform = g2d.getTransform();
 
         double centerX = this.pCore.getPosition().getX();
@@ -71,10 +93,9 @@ public class Ship {
 
         g2d.translate(centerX, centerY);
 
-        g2d.rotate(Math.toRadians(this.rotation));
+        g2d.rotate(Math.toRadians(this.rotation + 90));
 
-        g2d.setColor(this.color);
-        g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
+        g2d.drawImage(this.shipImg, drawX, drawY, null);
 
         g2d.setTransform(originalTransform);
     }

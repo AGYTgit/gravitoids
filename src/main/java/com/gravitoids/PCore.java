@@ -7,15 +7,17 @@ public class PCore {
     private Vector2D velocity;
     private Vector2D acceleration = new Vector2D(0,0);
     private boolean simulate;
+    private double gravityResistance;
     private final double mass;
     private final double radius;
     private static final double G_CONSTANT = 6.6;
 
-    public PCore(Vector2D position, Vector2D velocity, double mass, double radius, boolean simulate) {
+    public PCore(Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean simulate) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
         this.radius = radius;
+        this.gravityResistance = gravityResistance;
         this.simulate = simulate;
     }
 
@@ -90,7 +92,7 @@ public class PCore {
             distanceSquared = combinedRadiusSquared;
         }
 
-        double forceMag = (this.G_CONSTANT * this.mass * targetPCore.getMass()) / distanceSquared;
+        double forceMag = (this.G_CONSTANT * this.mass * targetPCore.getMass()) / distanceSquared * (1 - this.gravityResistance);
 
         double accelerationMag = forceMag / this.mass;
 

@@ -17,9 +17,9 @@ import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
-public class Game extends JPanel implements ActionListener {
-    private static final int DELAY = 20;
-    private final Timer gameTimer;
+public class Game extends JPanel {
+    private Thread gameLoop;
+    private boolean isRunning = false;
 
     private Ship ship;
     private ArrayList<Bullet> bullets = new ArrayList<Bullet>();
@@ -31,17 +31,18 @@ public class Game extends JPanel implements ActionListener {
 
         addKeyListener(new GameKeyAdapter(this));
 
-        gameTimer = new Timer(DELAY, this);
+        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 100, 8, 0.5, true), Color.WHITE, new Dimension(16, 16), 270, 0.2, this.bullets);
 
-        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 200, 8, true), Color.WHITE, new Dimension(16, 8), 270, 0.2, this.bullets);
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 500, 24, 0, false), Color.RED));
+        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 200, 12, 0, true), Color.CYAN));
+        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 200, 12, 0, true), Color.CYAN));
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 500, 24, false), Color.RED));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 16, 16, true), Color.CYAN));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 16, 16, true), Color.CYAN));
+        this.setupGameLoop();
     }
 
     public void start() {
-        gameTimer.start();
+        this.isRunning = true;
+        this.gameLoop.start();
     }
 
     @Override
@@ -58,77 +59,6 @@ public class Game extends JPanel implements ActionListener {
         for (Bullet bullet : this.bullets) {
             bullet.draw(g2d);
         }
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        // apply gravitational forces
-        for (Asteroid sourceAsteroid : this.asteroidList) {
-            this.ship.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-            sourceAsteroid.getPCore().applyGForceFrom(this.ship.getPCore());
-
-            for (Asteroid targetAsteroid : this.asteroidList) {
-                if (targetAsteroid == sourceAsteroid) {
-                    continue;
-                }
-                targetAsteroid.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-            }
-
-            for (Bullet targetBullet : this.bullets) {
-                targetBullet.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-                // sourceAsteroid.getPCore().applyGForceFrom(targetBullet.getPCore());
-            }
-        }
-        // for (Bullet sourceBullet : this.bullets) {
-        //     this.ship.getPCore().applyGForceFrom(sourceBullet.getPCore());
-        //     sourceBullet.getPCore().applyGForceFrom(this.ship.getPCore());
-        //
-        //     for (Bullet targetBullet : this.bullets) {
-        //         if (targetBullet == sourceBullet) {
-        //             continue;
-        //         }
-        //         targetBullet.getPCore().applyGForceFrom(sourceBullet.getPCore());
-        //     }
-        // }
-
-        // move
-        this.ship.move();
-        for (Asteroid asteroid : this.asteroidList) {
-            asteroid.move();
-        }
-        for (Bullet bullet : this.bullets) {
-            bullet.move();
-        }
-
-        // handle collisions
-        for (Asteroid sourceAsteroid : this.asteroidList) {
-            this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
-
-            // NOTE: possible optimization, skip collision handling for secord loop
-            for (Asteroid targetAsteroid : this.asteroidList) {
-                if (targetAsteroid == sourceAsteroid) {
-                    continue;
-                }
-                targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
-            }
-
-            for (Bullet targetBullet : this.bullets) {
-                targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
-            }
-        }
-        for (Bullet sourceBullet : this.bullets) {
-            this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
-
-            // NOTE: possible optimization, skip collision handling for secord loop
-            for (Bullet targetBullet : this.bullets) {
-                if (targetBullet == sourceBullet) {
-                    continue;
-                }
-                targetBullet.getPCore().handleCollisionFrom(sourceBullet.getPCore());
-            }
-        }
-
-        repaint();
     }
 
     private class GameKeyAdapter extends KeyAdapter {
@@ -188,5 +118,108 @@ public class Game extends JPanel implements ActionListener {
                 }
             }
         }
+    }
+
+    private void applyGravityBetweenObjects() {
+        for (Asteroid sourceAsteroid : this.asteroidList) {
+            this.ship.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+            sourceAsteroid.getPCore().applyGForceFrom(this.ship.getPCore());
+
+            for (Asteroid targetAsteroid : this.asteroidList) {
+                if (targetAsteroid == sourceAsteroid) {
+                    continue;
+                }
+                targetAsteroid.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+            }
+
+            for (Bullet targetBullet : this.bullets) {
+                targetBullet.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
+                // sourceAsteroid.getPCore().applyGForceFrom(targetBullet.getPCore());
+            }
+        }
+        // for (Bullet sourceBullet : this.bullets) {
+        //     this.ship.getPCore().applyGForceFrom(sourceBullet.getPCore());
+        //     sourceBullet.getPCore().applyGForceFrom(this.ship.getPCore());
+        //
+        //     for (Bullet targetBullet : this.bullets) {
+        //         if (targetBullet == sourceBullet) {
+        //             continue;
+        //         }
+        //         targetBullet.getPCore().applyGForceFrom(sourceBullet.getPCore());
+        //     }
+        // }
+    }
+
+    private void updateObjects() {
+        this.ship.update();
+        for (Asteroid asteroid : this.asteroidList) {
+            asteroid.update();
+        }
+        for (Bullet bullet : this.bullets) {
+            bullet.update();
+        }
+    }
+
+    private void handleCollisionBetweenObjects() {
+        for (Asteroid sourceAsteroid : this.asteroidList) {
+            this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+
+            // NOTE: possible optimization, skip collision handling for secord loop
+            for (Asteroid targetAsteroid : this.asteroidList) {
+                if (targetAsteroid == sourceAsteroid) {
+                    continue;
+                }
+                targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+            }
+
+            for (Bullet targetBullet : this.bullets) {
+                targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+            }
+        }
+        for (Bullet sourceBullet : this.bullets) {
+            this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+
+            // NOTE: possible optimization, skip collision handling for secord loop
+            // for (Bullet targetBullet : this.bullets) {
+            //     if (targetBullet == sourceBullet) {
+            //         continue;
+            //     }
+            //     targetBullet.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+            // }
+        }
+    }
+
+    private void setupGameLoop() {
+        this.gameLoop = new Thread(() -> {
+            long tickStartTime = 0;
+            long tickDeltaTime = 0;
+            long frameStartTime = 0;
+            long frameDeltaTime = 0;
+
+            int TPS = 50;
+            double tickDelay = 1000000000 / TPS;
+            int FPS = 1000;
+            double frameDelay = 1000000000 / FPS;
+
+            while (this.isRunning) {
+                tickDeltaTime = System.nanoTime() - tickStartTime;
+                frameDeltaTime = System.nanoTime() - frameStartTime;
+
+                if (frameDeltaTime >= frameDelay) {
+                    System.out.printf("FPS: %f\n", 1 / (frameDeltaTime / (double) 1000000000));
+                    frameStartTime = System.nanoTime();
+
+                    this.repaint();
+                }
+
+                if (tickDeltaTime >= tickDelay) {
+                    tickStartTime = System.nanoTime();
+
+                    this.applyGravityBetweenObjects();
+                    this.updateObjects();
+                    this.handleCollisionBetweenObjects();
+                }
+            }
+        });
     }
 }

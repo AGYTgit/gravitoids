@@ -36,7 +36,7 @@ public class Weapon {
             Math.sin(Math.toRadians(rotation + 90)),
             (-1) * Math.cos(Math.toRadians(rotation + 90))
         ).scalarMultiply(velocityMultiplier).add(pCore.getVelocity());
-        this.bullets.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, true), this.bulletDimension, this.bulletColor));
+        this.bullets.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, -3, true), this.bulletDimension, this.bulletColor));
         this.currentAmma--;
     }
 

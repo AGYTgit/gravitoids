@@ -18,7 +18,7 @@ public class Asteroid {
         return this.pCore;
     }
 
-    public void move() {
+    public void update() {
         this.pCore.move();
     }
 
