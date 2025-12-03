@@ -3,7 +3,6 @@ package com.gravitoids;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.Dimension;
-import java.awt.Color;
 import java.awt.Image;
 import java.awt.Toolkit;
 
@@ -13,7 +12,6 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Ship {
     private PCore pCore;
-    private Color color;
     private double thrustStrength;
     private int rotation;
     private Dimension dimension;
@@ -24,17 +22,15 @@ public class Ship {
     private boolean rotatingCCW = false;
     private Weapon weapon;
     private ArrayList<Bullet> bullets;
-    private Image shipImg;
+    private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");;
 
-    public Ship(PCore pCore, Color color, Dimension dimension, int rotation, double thrustStrength, ArrayList<Bullet> bullets) {
+    public Ship(PCore pCore, Dimension dimension, int rotation, double thrustStrength, ArrayList<Bullet> bullets) {
         this.pCore = pCore;
-        this.color = color;
         this.dimension = dimension;
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
         this.bullets = bullets;
-        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,8), this.bullets);
-        this.shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
+        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,4), this.bullets);
         this.shipImg = this.shipImg.getScaledInstance(this.dimension.width, this.dimension.height, 0);
     }
 
@@ -131,10 +127,14 @@ public class Ship {
     }
 
     private void thrustForward() {
-        this.pCore.setVelocity(this.pCore.getVelocity().add(new Vector2D(
+        Vector2D directionVec = new Vector2D(
             Math.cos(Math.toRadians(this.rotation)),
             Math.sin(Math.toRadians(this.rotation))
-        ).scalarMultiply(this.thrustStrength)));
+        );
+
+        Vector2D velocity = directionVec.scalarMultiply(this.thrustStrength);
+
+        this.pCore.addVelocity(velocity);
     }
 
     private void rotateCW() {

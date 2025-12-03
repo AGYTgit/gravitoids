@@ -31,11 +31,11 @@ public class Game extends JPanel {
 
         addKeyListener(new GameKeyAdapter(this));
 
-        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 100, 8, 0.5, true), Color.WHITE, new Dimension(16, 16), 270, 0.2, this.bullets);
+        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY), new Dimension(16, 16), 270, 0.2, this.bullets);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 500, 24, 0, false), Color.RED));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 200, 12, 0, true), Color.CYAN));
-        // this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 200, 12, 0, true), Color.CYAN));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
 
         this.setupGameLoop();
     }
@@ -172,8 +172,15 @@ public class Game extends JPanel {
                 targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
             }
 
+            ArrayList<Bullet> bulletsToBeRemoved = new ArrayList<Bullet>();
             for (Bullet targetBullet : this.bullets) {
-                targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+                if (targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore())) {
+                    bulletsToBeRemoved.add(targetBullet);
+                }
+            }
+
+            for (Bullet bullet : bulletsToBeRemoved) {
+                this.bullets.remove(bullet);
             }
         }
         for (Bullet sourceBullet : this.bullets) {
@@ -198,7 +205,7 @@ public class Game extends JPanel {
 
             int TPS = 50;
             double tickDelay = 1000000000 / TPS;
-            int FPS = 1000;
+            int FPS = 60;
             double frameDelay = 1000000000 / FPS;
 
             while (this.isRunning) {

@@ -2,7 +2,6 @@ package com.gravitoids;
 
 import java.awt.Graphics2D;
 import java.awt.Dimension;
-import java.awt.Color;
 
 import java.util.ArrayList;
 
@@ -15,7 +14,6 @@ public class Weapon {
     private final int maxAmma;
     private int currentAmma;
     private Dimension bulletDimension;
-    private Color bulletColor = Color.ORANGE;
     private ArrayList<Bullet> bullets;
 
     public Weapon(Vector2D positionOffset, int damage, int fireRate, int maxAmma, Dimension bulletDimension, ArrayList<Bullet> bullets) {
@@ -36,7 +34,7 @@ public class Weapon {
             Math.sin(Math.toRadians(rotation + 90)),
             (-1) * Math.cos(Math.toRadians(rotation + 90))
         ).scalarMultiply(velocityMultiplier).add(pCore.getVelocity());
-        this.bullets.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, -3, true), this.bulletDimension, this.bulletColor));
+        this.bullets.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, -3, true, PCoreSimulationStates.NO_PULL), this.bulletDimension));
         this.currentAmma--;
     }
 

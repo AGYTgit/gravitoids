@@ -1,17 +1,28 @@
 package com.gravitoids;
 
 import java.awt.Graphics2D;
-import java.awt.Color;
+import java.awt.Image;
+import java.awt.Toolkit;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Asteroid {
     private PCore pCore;
-    private Color color;
+    private static Image asteroid1Img = Toolkit.getDefaultToolkit().createImage("src/sprites/asteroid1.png");;
+    private static Image asteroid2Img = Toolkit.getDefaultToolkit().createImage("src/sprites/asteroid2.png");;
+    private Image asteroidImg;
 
-    public Asteroid(PCore pCore, Color color) {
+    public Asteroid(PCore pCore) {
         this.pCore = pCore;
-        this.color = color;
+
+        int radius2 = (int) this.pCore.getRadius() * 2;
+
+        if (this.pCore.getRadius() < 16) {
+            this.asteroidImg = this.asteroid2Img.getScaledInstance(radius2, radius2, 0);
+            return;
+        }
+
+        this.asteroidImg = this.asteroid1Img.getScaledInstance(radius2, radius2, 0);
     }
 
     public PCore getPCore() {
@@ -23,10 +34,8 @@ public class Asteroid {
     }
 
     public void draw(Graphics2D g2d) {
-        int x = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
-        int y = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());
-        int diameter = (int) this.pCore.getRadius()*2;
-        g2d.setColor(this.color);
-        g2d.fillOval(x, y, diameter, diameter);
+        int drawX = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
+        int drawY = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());
+        g2d.drawImage(this.asteroidImg, drawX, drawY, null);
     }
 }
