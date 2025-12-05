@@ -3,6 +3,7 @@ package com.gravitoids;
 import java.awt.Graphics2D;
 import java.awt.Dimension;
 
+import java.util.List;
 import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
@@ -14,27 +15,27 @@ public class Weapon {
     private final int maxAmma;
     private int currentAmma;
     private Dimension bulletDimension;
-    private ArrayList<Bullet> bullets;
+    private List<Bullet> bulletList;
 
-    public Weapon(Vector2D positionOffset, int damage, int fireRate, int maxAmma, Dimension bulletDimension, ArrayList<Bullet> bullets) {
+    public Weapon(Vector2D positionOffset, int damage, int fireRate, int maxAmma, Dimension bulletDimension, List<Bullet> bulletList) {
         this.positionOffset = positionOffset;
         this.damage = damage;
         this.fireRate = fireRate;
         this.maxAmma = maxAmma;
         this.currentAmma = maxAmma;
         this.bulletDimension = bulletDimension;
-        this.bullets = bullets;
+        this.bulletList = bulletList;
     }
 
     public void shoot(PCore pCore, int rotation) {
-        // :TODO add position offset to bullet position
+        // TODO: add position offset to bullet position
         int velocityMultiplier = 10;
 
         Vector2D velocity = new Vector2D(
             Math.sin(Math.toRadians(rotation + 90)),
             (-1) * Math.cos(Math.toRadians(rotation + 90))
         ).scalarMultiply(velocityMultiplier).add(pCore.getVelocity());
-        this.bullets.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, -3, true, PCoreSimulationStates.NO_PULL), this.bulletDimension));
+        this.bulletList.add(new Bullet(new PCore(pCore.getPosition(), velocity, 1, 2, -3, true, PCoreSimulationStates.NO_PULL), this.bulletDimension));
         this.currentAmma--;
     }
 

@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
 
+import java.util.List;
 import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
@@ -21,16 +22,16 @@ public class Ship {
     private boolean rotatingCW = false;
     private boolean rotatingCCW = false;
     private Weapon weapon;
-    private ArrayList<Bullet> bullets;
+    private List<Bullet> bulletList;
     private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");;
 
-    public Ship(PCore pCore, Dimension dimension, int rotation, double thrustStrength, ArrayList<Bullet> bullets) {
+    public Ship(PCore pCore, Dimension dimension, int rotation, double thrustStrength, List<Bullet> bulletList) {
         this.pCore = pCore;
         this.dimension = dimension;
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
-        this.bullets = bullets;
-        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,4), this.bullets);
+        this.bulletList = bulletList;
+        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,4), this.bulletList);
         this.shipImg = this.shipImg.getScaledInstance(this.dimension.width, this.dimension.height, 0);
     }
 
@@ -55,7 +56,7 @@ public class Ship {
 
         if (this.isShooting) {
             this.shoot();
-            this.isShooting = false;
+            // this.isShooting = false;
         }
 
         this.pCore.move();
@@ -100,11 +101,11 @@ public class Ship {
         this.isShooting = state;
     }
 
-    public void setThrust(boolean state) {
+    public void setThrusting(boolean state) {
         this.thrustOn = state;
     }
 
-    public void setBrake(boolean state) {
+    public void setBraking(boolean state) {
         this.brakeOn = state;
     }
 
