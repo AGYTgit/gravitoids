@@ -24,17 +24,23 @@ public class Game extends JPanel {
     private List<Bullet> bulletList = Collections.synchronizedList(new ArrayList<Bullet>());
     private final List<Asteroid> asteroidList = Collections.synchronizedList(new ArrayList<Asteroid>());
 
+    private static final int TPS_CAP = 50;
+    private static final double TICK_DELAY = 1000000000.0 / TPS_CAP;
+    private static final int FPS_CAP = 240;
+    private static final double FRAME_DELAY = 1000000000.0 / FPS_CAP;
+
+
     public Game() {
         setBackground(Color.BLACK);
         setFocusable(true);
 
         addKeyListener(new GameKeyAdapter(this));
 
-        this.ship = new Ship(new PCore(new Vector2D(390,390), new Vector2D(0,0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY), new Dimension(16, 16), 270, 0.2, this.bulletList);
+        this.ship = new Ship(new PCore(new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY), new Dimension(16, 16), 270, 0.2, this.bulletList);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250,370), new Vector2D(0,0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,570), new Vector2D(0,0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570,170), new Vector2D(0,0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
 
         this.setupGameLoop();
     }
@@ -47,7 +53,7 @@ public class Game extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
+        Graphics2D g2d = (Graphics2D)g;
 
         this.ship.draw(g2d);
 
@@ -67,7 +73,7 @@ public class Game extends JPanel {
     private class GameKeyAdapter extends KeyAdapter {
         private Game game;
 
-        public GameKeyAdapter(Game game) {
+        GameKeyAdapter(Game game) {
             this.game = game;
         }
 
@@ -218,11 +224,6 @@ public class Game extends JPanel {
             double pFps = 0;
             double fps = 0;
 
-            final int TPS_CAP = 50;
-            final double TICK_DELAY = 1000000000.0 / TPS_CAP;
-            final int FPS_CAP = 240;
-            final double FRAME_DELAY = 1000000000.0 / FPS_CAP;
-
             while (this.isRunning) {
                 long currentTimeNanos = System.nanoTime();
                 tickDeltaTime = currentTimeNanos - tickStartTime;
@@ -230,7 +231,7 @@ public class Game extends JPanel {
 
                 if (frameDeltaTime > 0) {
                     pFps = fps;
-                    fps = 1 / (frameDeltaTime / (double) 1000000000);
+                    fps = 1 / (frameDeltaTime / (double)1000000000);
                 } else {
                     fps = FPS_CAP;
                 }

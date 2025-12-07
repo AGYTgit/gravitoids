@@ -7,7 +7,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 
 import java.util.List;
-import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
@@ -23,7 +22,7 @@ public class Ship {
     private boolean rotatingCCW = false;
     private Weapon weapon;
     private List<Bullet> bulletList;
-    private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");;
+    private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
 
     public Ship(PCore pCore, Dimension dimension, int rotation, double thrustStrength, List<Bullet> bulletList) {
         this.pCore = pCore;
@@ -31,7 +30,7 @@ public class Ship {
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
         this.bulletList = bulletList;
-        this.weapon = new Weapon(new Vector2D(0,0), 10, 10, 10, new Dimension(4,4), this.bulletList);
+        this.weapon = new Weapon(new Vector2D(0, 0), 10, 10, 10, new Dimension(4, 4), this.bulletList);
         this.shipImg = this.shipImg.getScaledInstance(this.dimension.width, this.dimension.height, 0);
     }
 
@@ -85,8 +84,8 @@ public class Ship {
         double centerX = this.pCore.getPosition().getX();
         double centerY = this.pCore.getPosition().getY();
 
-        int drawX = (int) (-this.dimension.width / 2.0);
-        int drawY = (int) (-this.dimension.height / 2.0);
+        int drawX = (int)(-this.dimension.width / 2.0);
+        int drawY = (int)(-this.dimension.height / 2.0);
 
         g2d.translate(centerX, centerY);
 
@@ -110,14 +109,14 @@ public class Ship {
     }
 
     public void setRotatingCW(boolean state) {
-        if (state == true) {
+        if (state) {
             this.rotatingCCW = false;
         }
         this.rotatingCW = state;
     }
 
     public void setRotatingCCW(boolean state) {
-        if (state == true) {
+        if (state) {
             this.rotatingCW = false;
         }
         this.rotatingCCW = state;

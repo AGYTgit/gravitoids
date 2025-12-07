@@ -5,7 +5,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 public class PCore {
     private Vector2D position;
     private Vector2D velocity;
-    private Vector2D acceleration = new Vector2D(0,0);
+    private Vector2D acceleration = new Vector2D(0, 0);
     private final double gravityResistance;
     private final double mass;
     private final double radius;
@@ -45,7 +45,7 @@ public class PCore {
         }
 
         this.velocity = this.velocity.add(this.acceleration);
-        this.acceleration = new Vector2D(0,0);
+        this.acceleration = new Vector2D(0, 0);
         this.position = this.position.add(this.velocity);
     }
 
@@ -55,7 +55,7 @@ public class PCore {
         }
 
         if (this.velocity.getNorm() < 0.1) {
-            this.velocity = new Vector2D(0,0);
+            this.velocity = new Vector2D(0, 0);
             return;
         }
 
@@ -94,7 +94,7 @@ public class PCore {
     }
 
     public boolean handleCollisionFrom(PCore pCore) {
-        if (this.isCollision == false) {
+        if (!this.isCollision) {
             return false;
         }
 

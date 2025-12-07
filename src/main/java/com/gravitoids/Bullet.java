@@ -5,12 +5,10 @@ import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
 
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
-
 public class Bullet {
     private PCore pCore;
     private Dimension dimension;
-    private static Image bulletImg = Toolkit.getDefaultToolkit().createImage("src/sprites/bullet.png");;
+    private static Image bulletImg = Toolkit.getDefaultToolkit().createImage("src/sprites/bullet.png");
 
     public Bullet(PCore pCore, Dimension dimension) {
         this.pCore = pCore;
@@ -33,8 +31,8 @@ public class Bullet {
     }
 
     public void draw(Graphics2D g2d) {
-        int drawX = (int) (this.pCore.getPosition().getX() - this.pCore.getRadius());
-        int drawY = (int) (this.pCore.getPosition().getY() - this.pCore.getRadius());
+        int drawX = (int)(this.pCore.getPosition().getX() - this.pCore.getRadius());
+        int drawY = (int)(this.pCore.getPosition().getY() - this.pCore.getRadius());
         g2d.drawImage(this.bulletImg, drawX, drawY, null);
     }
 }

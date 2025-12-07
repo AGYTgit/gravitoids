@@ -1,10 +1,8 @@
 package com.gravitoids;
 
-import java.awt.Graphics2D;
 import java.awt.Dimension;
 
 import java.util.List;
-import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
