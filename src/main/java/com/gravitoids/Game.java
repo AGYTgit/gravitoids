@@ -36,11 +36,11 @@ public class Game extends JPanel {
 
         addKeyListener(new GameKeyAdapter(this));
 
-        this.ship = new Ship(new PCore(new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY), new Dimension(16, 16), 270, 0.2, this.bulletList);
+        this.ship = new Ship(new PCore(new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY, 10, 10), new Dimension(16, 16), 270, 0.2, this.bulletList);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY, 3, 1)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
+        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
 
         this.setupGameLoop();
     }
@@ -195,22 +195,38 @@ public class Game extends JPanel {
                 ArrayList<Bullet> bulletListToBeRemoved = new ArrayList<Bullet>();
                 synchronized (this.bulletList) {
                     for (Bullet targetBullet : this.bulletList) {
-                        if (targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore())) {
-                            bulletListToBeRemoved.add(targetBullet);
-                        }
+                        targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
                     }
-                }
-
-                synchronized (this.bulletList) {
-                    this.bulletList.removeAll(bulletListToBeRemoved);
                 }
             }
         }
 
-        synchronized (this.bulletList) {
-            for (Bullet sourceBullet : this.bulletList) {
-                this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+        // synchronized (this.bulletList) {
+        //     for (Bullet sourceBullet : this.bulletList) {
+        //         this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
+        //     }
+        // }
+    }
+
+    public void removeDeadObjects() {
+        synchronized (this.asteroidList) {
+            ArrayList<Asteroid> AsteroidListToBeRemoved = new ArrayList<Asteroid>();
+            for (Asteroid asteroid : this.asteroidList) {
+                if (asteroid.getPCore().isDead()) {
+                    AsteroidListToBeRemoved.add(asteroid);
+                }
             }
+            this.asteroidList.removeAll(AsteroidListToBeRemoved);
+        }
+
+        synchronized (this.bulletList) {
+            ArrayList<Bullet> bulletListToBeRemoved = new ArrayList<Bullet>();
+            for (Bullet bullet : this.bulletList) {
+                if (bullet.getPCore().isDead()) {
+                    bulletListToBeRemoved.add(bullet);
+                }
+            }
+            this.bulletList.removeAll(bulletListToBeRemoved);
         }
     }
 
@@ -249,6 +265,13 @@ public class Game extends JPanel {
                     this.applyGravityBetweenObjects();
                     this.updateObjects();
                     this.handleCollisionBetweenObjects();
+
+                    if (this.ship.getPCore().isDead()) {
+                        this.isRunning = false;
+                        System.out.printf("game over\n");
+                    }
+
+                    this.removeDeadObjects();
                 }
             }
         });

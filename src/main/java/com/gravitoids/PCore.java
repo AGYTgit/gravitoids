@@ -13,7 +13,10 @@ public class PCore {
     private final PCoreSimulationStates simulationState;
     private static final double G_CONSTANT = 6.6;
 
-    public PCore(Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState) {
+    private int health;
+    private int damage;
+
+    public PCore(Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
@@ -21,6 +24,9 @@ public class PCore {
         this.gravityResistance = gravityResistance;
         this.isCollision = isCollision;
         this.simulationState = simulationState;
+
+        this.health = health;
+        this.damage = damage;
     }
 
     public Vector2D getPosition() {
@@ -37,6 +43,22 @@ public class PCore {
 
     public double getRadius() {
         return this.radius;
+    }
+
+    public boolean takeDamage(int damage) {
+        this.health -= damage;
+        if (this.health <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isDead() {
+        return this.health <= 0;
+    }
+
+    public int getHealth() { // NOTE: used for testing only
+        return this.health;
     }
 
     public void move() {
@@ -93,44 +115,51 @@ public class PCore {
         this.acceleration = this.acceleration.add(accelerationVec);
     }
 
-    public boolean handleCollisionFrom(PCore pCore) {
+    public boolean handleCollisionFrom(PCore targetPCore) {
         if (!this.isCollision) {
             return false;
         }
 
-        Vector2D distanceVec = this.position.subtract(pCore.position);
+        Vector2D distanceVec = this.position.subtract(targetPCore.position);
         double distance = distanceVec.getNorm();
-        double combinedRadius = this.radius + pCore.radius;
+        double combinedRadius = this.radius + targetPCore.radius;
 
         if (distance > combinedRadius) {
             return false;
+        }
+
+        // deal damage
+        boolean thisIsDead = this.takeDamage(targetPCore.damage);
+        boolean targetIsDead = targetPCore.takeDamage(this.damage);
+        if (thisIsDead || targetIsDead) {
+            return true; // NOTE: maybe add bounce after destruction
         }
 
         double overlap = combinedRadius - distance;
         Vector2D normalVec = distanceVec.normalize();
 
         double invMass1 = 1.0 / this.mass;
-        double invMass2 = 1.0 / pCore.mass;
+        double invMass2 = 1.0 / targetPCore.mass;
         double invMassTotal = invMass1 + invMass2;
 
         Vector2D correction = normalVec.scalarMultiply(overlap);
 
-        if (pCore.simulationState != PCoreSimulationStates.STATIONARY) {
+        if (targetPCore.simulationState != PCoreSimulationStates.STATIONARY) {
             Vector2D correction1 = correction.scalarMultiply(invMass1 / invMassTotal);
             this.position = this.position.add(correction1);
 
             Vector2D correction2 = correction.scalarMultiply(invMass2 / invMassTotal);
-            pCore.position = pCore.position.subtract(correction2);
+            targetPCore.position = targetPCore.position.subtract(correction2);
         } else {
             this.position = this.position.add(correction);
         }
 
 
         // Recalculate distance and normal vector after position adjustment
-        distanceVec = this.position.subtract(pCore.position);
+        distanceVec = this.position.subtract(targetPCore.position);
         normalVec = distanceVec.normalize();
 
-        Vector2D relativeVelocity = this.velocity.subtract(pCore.velocity);
+        Vector2D relativeVelocity = this.velocity.subtract(targetPCore.velocity);
 
         if (relativeVelocity.getNorm() > 10) {
             // System.out.printf("explosion\n");
@@ -159,6 +188,6 @@ public class PCore {
         // Vector2D impulseVec = normalVec.scalarMultiply(impulseMag);
         //
         // this.velocity = this.velocity.add(impulseVec.scalarMultiply(invMass1));
-        // pCore.velocity = pCore.velocity.subtract(impulseVec.scalarMultiply(invMass2));
+        // targetPCore.velocity = targetPCore.velocity.subtract(impulseVec.scalarMultiply(invMass2));
     }
 }
