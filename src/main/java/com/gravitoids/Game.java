@@ -24,6 +24,8 @@ public class Game extends JPanel {
     private List<Bullet> bulletList = Collections.synchronizedList(new ArrayList<Bullet>());
     private final List<Asteroid> asteroidList = Collections.synchronizedList(new ArrayList<Asteroid>());
 
+    private final AsteroidSpawner spawner = new AsteroidSpawner(this.asteroidList, 1000000000, 0.99, 600, 4); // NOTE: temporary distance, needs to use screen size
+
     private static final int TPS_CAP = 50;
     private static final double TICK_DELAY = 1000000000.0 / TPS_CAP;
     private static final int FPS_CAP = 240;
@@ -36,11 +38,11 @@ public class Game extends JPanel {
 
         addKeyListener(new GameKeyAdapter(this));
 
-        this.ship = new Ship(new PCore(new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY, 10, 10), new Dimension(16, 16), 270, 0.2, this.bulletList);
+        this.ship = new Ship(new PCore(ObjectType.SHIP, new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY, 1000000, 10), new Dimension(16, 16), 270, 0.2, this.bulletList);
 
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY, 3, 1)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
-        this.asteroidList.add(new Asteroid(new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
+        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY, 3, 1)));
+        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
+        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
 
         this.setupGameLoop();
     }
@@ -201,7 +203,7 @@ public class Game extends JPanel {
             }
         }
 
-        // synchronized (this.bulletList) {
+        // synchronized (this.bulletList) { // BUG: bullet collides with ship on it's spawn
         //     for (Bullet sourceBullet : this.bulletList) {
         //         this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
         //     }
@@ -262,8 +264,9 @@ public class Game extends JPanel {
                 if (tickDeltaTime >= TICK_DELAY) {
                     tickStartTime = System.nanoTime();
 
-                    this.applyGravityBetweenObjects();
                     this.updateObjects();
+                    this.spawner.spawn(tickStartTime);
+                    this.applyGravityBetweenObjects();
                     this.handleCollisionBetweenObjects();
 
                     if (this.ship.getPCore().isDead()) {

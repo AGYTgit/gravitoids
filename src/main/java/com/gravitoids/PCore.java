@@ -3,6 +3,8 @@ package com.gravitoids;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class PCore {
+    private ObjectType type;
+
     private Vector2D position;
     private Vector2D velocity;
     private Vector2D acceleration = new Vector2D(0, 0);
@@ -11,12 +13,14 @@ public class PCore {
     private final double radius;
     private final boolean isCollision;
     private final PCoreSimulationStates simulationState;
-    private static final double G_CONSTANT = 6.6;
+    private static final double G_CONSTANT = 6;
 
     private int health;
     private int damage;
 
-    public PCore(Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
+    public PCore(ObjectType type, Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
+        this.type = type;
+
         this.position = position;
         this.velocity = velocity;
         this.mass = mass;
@@ -128,11 +132,13 @@ public class PCore {
             return false;
         }
 
-        // deal damage
-        boolean thisIsDead = this.takeDamage(targetPCore.damage);
-        boolean targetIsDead = targetPCore.takeDamage(this.damage);
-        if (thisIsDead || targetIsDead) {
-            return true; // NOTE: maybe add bounce after destruction
+        if (this.type != ObjectType.ASTEROID || targetPCore.type != ObjectType.ASTEROID) {
+            // deal damage
+            boolean thisIsDead = this.takeDamage(targetPCore.damage);
+            boolean targetIsDead = targetPCore.takeDamage(this.damage);
+            if (thisIsDead || targetIsDead) {
+                return true; // NOTE: maybe add bounce after destruction
+            }
         }
 
         double overlap = combinedRadius - distance;
@@ -161,33 +167,35 @@ public class PCore {
 
         Vector2D relativeVelocity = this.velocity.subtract(targetPCore.velocity);
 
-        if (relativeVelocity.getNorm() > 10) {
-            // System.out.printf("explosion\n");
-            return true;
-        }
+        // if (relativeVelocity.getNorm() > 10) {
+        //     // System.out.printf("explosion\n");
+        //     return true;
+        // }
 
-        return false;
+        // return false;
 
         // System.out.printf("deflect\n");
 
-        // double speedAlongNormal = relativeVelocity.dotProduct(normalVec);
-        //
-        // if (speedAlongNormal >= 0) {
-        //     return;
-        // }
-        //
-        // double restitution = 0.8;
-        //
-        // double impulseMag = -(1 + restitution) * speedAlongNormal / invMassTotal;
-        //
-        // final double IMPULSE_THRESHOLD = 0.1;
-        // if (impulseMag < IMPULSE_THRESHOLD) {
-        //     return;
-        // }
-        //
-        // Vector2D impulseVec = normalVec.scalarMultiply(impulseMag);
-        //
-        // this.velocity = this.velocity.add(impulseVec.scalarMultiply(invMass1));
-        // targetPCore.velocity = targetPCore.velocity.subtract(impulseVec.scalarMultiply(invMass2));
+        double speedAlongNormal = relativeVelocity.dotProduct(normalVec);
+
+        if (speedAlongNormal >= 0) {
+            return true;
+        }
+
+        double restitution = 1.2;
+
+        double impulseMag = -(1 + restitution) * speedAlongNormal / invMassTotal;
+
+        final double IMPULSE_THRESHOLD = 0.1;
+        if (impulseMag < IMPULSE_THRESHOLD) {
+            return true;
+        }
+
+        Vector2D impulseVec = normalVec.scalarMultiply(impulseMag);
+
+        this.velocity = this.velocity.add(impulseVec.scalarMultiply(invMass1));
+        targetPCore.velocity = targetPCore.velocity.subtract(impulseVec.scalarMultiply(invMass2));
+
+        return true;
     }
 }
