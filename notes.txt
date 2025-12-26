@@ -1,0 +1,8 @@
+weapons:
+    machine gun
+    submachine gun
+    minigun
+    shotgun
+    cannon (with explosive bullets?)
+    burst machine gun
+    lazer

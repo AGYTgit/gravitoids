@@ -2,7 +2,6 @@ package com.gravitoids;
 
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
-import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
 
@@ -11,10 +10,12 @@ import java.util.List;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Ship {
+    private Vector2D screenSize;
+
     private PCore pCore;
     private double thrustStrength;
     private int rotation;
-    private Dimension dimension;
+    private Vector2D size;
     private boolean isShooting = false;
     private boolean thrustOn = false;
     private boolean brakeOn = false;
@@ -24,14 +25,15 @@ public class Ship {
     private List<Bullet> bulletList;
     private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
 
-    public Ship(PCore pCore, Dimension dimension, int rotation, double thrustStrength, List<Bullet> bulletList) {
+    public Ship(Vector2D screenSize, PCore pCore, Vector2D size, int rotation, double thrustStrength, List<Bullet> bulletList) {
+        this.screenSize = screenSize;
         this.pCore = pCore;
-        this.dimension = dimension;
+        this.size = size;
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
         this.bulletList = bulletList;
-        this.weapon = new Weapon(new Vector2D(0, 0), 10, 10, 10, new Dimension(4, 4), this.bulletList);
-        this.shipImg = this.shipImg.getScaledInstance(this.dimension.width, this.dimension.height, 0);
+        this.weapon = new Weapon(this.screenSize, new Vector2D(0, 0), 10, 10, 10, 2, this.bulletList);
+        this.shipImg = this.shipImg.getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
     }
 
     public PCore getPCore() {
@@ -55,7 +57,7 @@ public class Ship {
 
         if (this.isShooting) {
             this.shoot();
-            this.isShooting = false;
+            this.isShooting = true;
         }
 
         this.pCore.move();
@@ -67,15 +69,15 @@ public class Ship {
         // double centerX = this.pCore.getPosition().getX();
         // double centerY = this.pCore.getPosition().getY();
         //
-        // int drawX = (int) (-this.dimension.width / 2.0);
-        // int drawY = (int) (-this.dimension.height / 2.0);
+        // int drawX = (int) (-this.size.getX() / 2.0);
+        // int drawY = (int) (-this.size.getY() / 2.0);
         //
         // g2d.translate(centerX, centerY);
         //
         // g2d.rotate(Math.toRadians(this.rotation));
         //
         // g2d.setColor(this.color);
-        // g2d.fillRect(drawX, drawY, this.dimension.width, this.dimension.height);
+        // g2d.fillRect(drawX, drawY, this.size.getX(), this.size.getY());
         //
         // g2d.setTransform(originalTransform);
 
@@ -84,8 +86,8 @@ public class Ship {
         double centerX = this.pCore.getPosition().getX();
         double centerY = this.pCore.getPosition().getY();
 
-        int drawX = (int)(-this.dimension.width / 2.0);
-        int drawY = (int)(-this.dimension.height / 2.0);
+        int drawX = (int)(-this.size.getX() / 2.0);
+        int drawY = (int)(-this.size.getY() / 2.0);
 
         g2d.translate(centerX, centerY);
 

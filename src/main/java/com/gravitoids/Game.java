@@ -4,11 +4,7 @@ import javax.swing.JPanel;
 
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Dimension;
 import java.awt.Color;
-
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,11 +16,13 @@ public class Game extends JPanel {
     private Thread gameLoop;
     private boolean isRunning = false;
 
-    private Ship ship;
+    private Vector2D screenSize;
+
     private List<Bullet> bulletList = Collections.synchronizedList(new ArrayList<Bullet>());
     private final List<Asteroid> asteroidList = Collections.synchronizedList(new ArrayList<Asteroid>());
 
-    private final AsteroidSpawner spawner = new AsteroidSpawner(this.asteroidList, 1000000000, 0.99, 600, 4); // NOTE: temporary distance, needs to use screen size
+    private Ship ship;
+    private AsteroidSpawner spawner;
 
     private static final int TPS_CAP = 50;
     private static final double TICK_DELAY = 1000000000.0 / TPS_CAP;
@@ -32,19 +30,45 @@ public class Game extends JPanel {
     private static final double FRAME_DELAY = 1000000000.0 / FPS_CAP;
 
 
-    public Game() {
+    public Game(Vector2D screenSize) {
+        this.screenSize = screenSize;
+
+        this.createShip();
+        this.createSpawner();
+
         setBackground(Color.BLACK);
         setFocusable(true);
-
-        addKeyListener(new GameKeyAdapter(this));
-
-        this.ship = new Ship(new PCore(ObjectType.SHIP, new Vector2D(390, 390), new Vector2D(0, 0), 100, 8, 0.5, true, PCoreSimulationStates.PULL_ONLY, 1000000, 10), new Dimension(16, 16), 270, 0.2, this.bulletList);
-
-        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(250, 370), new Vector2D(0, 0), 500, 24, 0, true, PCoreSimulationStates.STATIONARY, 3, 1)));
-        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(570, 570), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
-        // this.asteroidList.add(new Asteroid(ObjectType.ASTEROID, new PCore(new Vector2D(570, 170), new Vector2D(0, 0), 200, 12, 0, true, PCoreSimulationStates.STATIONARY, 1, 1)));
+        addKeyListener(new GameKeyAdapter(this.ship));
 
         this.setupGameLoop();
+    }
+
+    private void createShip() {
+        Vector2D shipSize = new Vector2D(16, 16);
+        Vector2D shipPosition = this.screenSize.subtract(shipSize).scalarMultiply(0.5);
+        Vector2D shipVelocity = new Vector2D(0, 0);
+        double shipMass = 100;
+        double shipCollisionManifoldRadius = 8;
+        double shipGravitiResistance = 0.5;
+        boolean shipIsCollision = true;
+        PCoreSimulationStates shipPCoreSimulationState = PCoreSimulationStates.PULL_ONLY;
+        int shipHealth = 1000000;
+        int shipDamage = 10;
+        PCore shipPCore = new PCore(this.screenSize, ObjectType.SHIP, shipPosition, shipVelocity, shipMass, shipCollisionManifoldRadius, shipGravitiResistance, shipIsCollision, shipPCoreSimulationState, shipHealth, shipDamage);
+
+        int shipRotation = 270;
+        double shipThrustStrenght = 0.2;
+        this.ship = new Ship(this.screenSize, shipPCore, shipSize, shipRotation, shipThrustStrenght, this.bulletList);
+    }
+
+    private void createSpawner() {
+        this.spawner = new AsteroidSpawner(
+            this.screenSize,
+            this.asteroidList,
+            1000,
+            0.99,
+            4
+        );
     }
 
     public void start() {
@@ -68,65 +92,6 @@ public class Game extends JPanel {
         synchronized (this.bulletList) {
             for (Bullet bullet : this.bulletList) {
                 bullet.draw(g2d);
-            }
-        }
-    }
-
-    private class GameKeyAdapter extends KeyAdapter {
-        private Game game;
-
-        GameKeyAdapter(Game game) {
-            this.game = game;
-        }
-
-        @Override
-        public void keyPressed(KeyEvent e) {
-            int key = e.getKeyCode();
-
-            switch (key) {
-                case KeyEvent.VK_ESCAPE: {
-                    System.exit(0);
-                    break;
-                } case KeyEvent.VK_SPACE: {
-                    this.game.ship.setShooting(true);
-                    break;
-                } case KeyEvent.VK_Y: {
-                    this.game.ship.setThrusting(true);
-                    break;
-                } case KeyEvent.VK_E: {
-                    this.game.ship.setBraking(true);
-                    break;
-                } case KeyEvent.VK_O: {
-                    this.game.ship.setRotatingCCW(true);
-                    break;
-                } case KeyEvent.VK_U: {
-                    this.game.ship.setRotatingCW(true);
-                    break;
-                }
-            }
-        }
-
-        @Override
-        public void keyReleased(KeyEvent e) {
-            int key = e.getKeyCode();
-
-            switch (key) {
-                case KeyEvent.VK_SPACE: {
-                    this.game.ship.setShooting(false);
-                    break;
-                } case KeyEvent.VK_Y: {
-                    this.game.ship.setThrusting(false);
-                    break;
-                } case KeyEvent.VK_E: {
-                    this.game.ship.setBraking(false);
-                    break;
-                } case KeyEvent.VK_O: {
-                    this.game.ship.setRotatingCCW(false);
-                    break;
-                } case KeyEvent.VK_U: {
-                    this.game.ship.setRotatingCW(false);
-                    break;
-                }
             }
         }
     }
@@ -194,7 +159,6 @@ public class Game extends JPanel {
                     targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
                 }
 
-                ArrayList<Bullet> bulletListToBeRemoved = new ArrayList<Bullet>();
                 synchronized (this.bulletList) {
                     for (Bullet targetBullet : this.bulletList) {
                         targetBullet.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());

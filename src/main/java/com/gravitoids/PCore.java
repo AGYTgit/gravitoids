@@ -3,8 +3,12 @@ package com.gravitoids;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class PCore {
-    private ObjectType type;
+    private static final double G_CONSTANT = 6.6;
 
+    private final Vector2D screenSize;
+    private final double despawnDistance;
+
+    private ObjectType type;
     private Vector2D position;
     private Vector2D velocity;
     private Vector2D acceleration = new Vector2D(0, 0);
@@ -13,12 +17,14 @@ public class PCore {
     private final double radius;
     private final boolean isCollision;
     private final PCoreSimulationStates simulationState;
-    private static final double G_CONSTANT = 6;
 
     private int health;
     private int damage;
 
-    public PCore(ObjectType type, Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
+    public PCore(Vector2D screenSize, ObjectType type, Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
+        this.screenSize = screenSize;
+        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+
         this.type = type;
 
         this.position = position;
@@ -61,10 +67,6 @@ public class PCore {
         return this.health <= 0;
     }
 
-    public int getHealth() { // NOTE: used for testing only
-        return this.health;
-    }
-
     public void move() {
         if (this.simulationState == PCoreSimulationStates.STATIONARY) {
             return;
@@ -73,6 +75,10 @@ public class PCore {
         this.velocity = this.velocity.add(this.acceleration);
         this.acceleration = new Vector2D(0, 0);
         this.position = this.position.add(this.velocity);
+
+        if (this.position.subtract(this.screenSize.scalarMultiply(0.5)).getNorm() >= this.despawnDistance) {
+            this.health = 0;
+        }
     }
 
     public void applyDrag(final double dragMag) {
