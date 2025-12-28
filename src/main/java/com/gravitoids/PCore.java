@@ -138,6 +138,10 @@ public class PCore {
             return false;
         }
 
+        if (distance < 1) {
+            distance = 1;
+        }
+
         if (this.type != ObjectType.ASTEROID || targetPCore.type != ObjectType.ASTEROID) {
             // deal damage
             boolean thisIsDead = this.takeDamage(targetPCore.damage);

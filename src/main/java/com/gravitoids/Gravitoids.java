@@ -27,8 +27,6 @@ public class Gravitoids {
             showFrameOnScreen(frame, 1);
 
             frame.setVisible(true);
-
-            game.start();
         });
     }
 

@@ -4,8 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.Image;
 import java.awt.Toolkit;
-
-import java.util.List;
+import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
@@ -22,10 +21,10 @@ public class Ship {
     private boolean rotatingCW = false;
     private boolean rotatingCCW = false;
     private Weapon weapon;
-    private List<Bullet> bulletList;
+    private ArrayList<Bullet> bulletList;
     private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
 
-    public Ship(Vector2D screenSize, PCore pCore, Vector2D size, int rotation, double thrustStrength, List<Bullet> bulletList) {
+    public Ship(Vector2D screenSize, PCore pCore, Vector2D size, int rotation, double thrustStrength, ArrayList<Bullet> bulletList) {
         this.screenSize = screenSize;
         this.pCore = pCore;
         this.size = size;
@@ -64,22 +63,23 @@ public class Ship {
     }
 
     public void draw(Graphics2D g2d) {
-        // AffineTransform originalTransform = g2d.getTransform();
+        // Graphics2D gCopy = (Graphics2D) g2d.create();
         //
-        // double centerX = this.pCore.getPosition().getX();
-        // double centerY = this.pCore.getPosition().getY();
+        // try {
+        //     double centerX = this.pCore.getPosition().getX();
+        //     double centerY = this.pCore.getPosition().getY();
         //
-        // int drawX = (int) (-this.size.getX() / 2.0);
-        // int drawY = (int) (-this.size.getY() / 2.0);
+        //     int drawX = (int)(-this.size.getX() / 2.0);
+        //     int drawY = (int)(-this.size.getY() / 2.0);
         //
-        // g2d.translate(centerX, centerY);
+        //     gCopy.translate(centerX, centerY);
+        //     gCopy.rotate(Math.toRadians(this.rotation + 90));
         //
-        // g2d.rotate(Math.toRadians(this.rotation));
+        //     gCopy.drawImage(this.shipImg, drawX, drawY, null);
         //
-        // g2d.setColor(this.color);
-        // g2d.fillRect(drawX, drawY, this.size.getX(), this.size.getY());
-        //
-        // g2d.setTransform(originalTransform);
+        // } finally {
+        //     gCopy.dispose();
+        // }
 
         AffineTransform originalTransform = g2d.getTransform();
 
@@ -97,6 +97,7 @@ public class Ship {
 
         g2d.setTransform(originalTransform);
     }
+
 
     public void setShooting(boolean state) {
         this.isShooting = state;
