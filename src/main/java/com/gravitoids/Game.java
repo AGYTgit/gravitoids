@@ -42,10 +42,12 @@ public class Game extends JPanel {
         this.createSpawner();
         this.spawner.setActive(true);
         this.createStartMenu();
+        this.createPauseMenu();
         this.startMenu.setVisibility(true);
+        // this.pauseMenu.setVisibility(true);
 
         this.addMouseListener(new GameMouseAdapter(this, this.startMenu, this.pauseMenu));
-        this.addKeyListener(new GameKeyAdapter(this.ship));
+        this.addKeyListener(new GameKeyAdapter(this.ship, this.startMenu, this.pauseMenu));
 
         this.setupGameLoop();
         this.start();
@@ -81,20 +83,54 @@ public class Game extends JPanel {
 
     private void createStartMenu() {
         this.startMenu.addButton(new Button(
-            new Vector2D(10, 10),
+            new Vector2D(
+                (this.screenSize.getX() - 270) / 2,
+                (this.screenSize.getY() - 63) / 2 - 80
+            ),
             new Vector2D(270, 63),
             "src/sprites/startButton.png",
             "src/sprites/startButtonPressed.png"
         ));
         this.startMenu.addButton(new Button(
-            new Vector2D(10, 83),
+            new Vector2D(
+                (this.screenSize.getX() - 270) / 2,
+                (this.screenSize.getY() - 63) / 2
+            ),
+            new Vector2D(270, 63),
+            "src/sprites/startButton.png",
+            "src/sprites/startButtonPressed.png"
+        ));
+        this.startMenu.addButton(new Button(
+            new Vector2D(
+                (this.screenSize.getX() - 270) / 2,
+                (this.screenSize.getY() - 63) / 2 + 80
+            ),
+            new Vector2D(270, 63),
+            "src/sprites/startButton.png",
+            "src/sprites/startButtonPressed.png"
+        ));
+    }
+
+    private void createPauseMenu() {
+        this.pauseMenu.addButton(new Button(
+            new Vector2D(
+                (this.screenSize.getX() - 270) / 2,
+                (this.screenSize.getY() - 63) / 2 - 40
+            ),
+            new Vector2D(270, 63),
+            "src/sprites/startButtonPressed.png",
+            "src/sprites/startButton.png"
+        ));
+        this.pauseMenu.addButton(new Button(
+            new Vector2D(
+                (this.screenSize.getX() - 270) / 2,
+                (this.screenSize.getY() - 63) / 2 + 40
+            ),
             new Vector2D(270, 63),
             "src/sprites/startButtonPressed.png",
             "src/sprites/startButton.png"
         ));
     }
-
-    private void createPauseMenu() {}
 
     public void start() {
         this.isRunning = true;
@@ -107,6 +143,7 @@ public class Game extends JPanel {
         Graphics2D g2d = (Graphics2D)g;
 
         this.startMenu.draw(g2d);
+        this.pauseMenu.draw(g2d);
 
         if (this.startMenu.getVisibility() ||
             this.pauseMenu.getVisibility()) {

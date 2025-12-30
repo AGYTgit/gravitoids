@@ -5,8 +5,12 @@ import java.awt.event.KeyEvent;
 
 public class GameKeyAdapter extends KeyAdapter {
     private Ship ship;
+    private Menu startMenu;
+    private Menu pauseMenu;
 
-    GameKeyAdapter(Ship ship) {
+    GameKeyAdapter(Ship ship, Menu startMenu, Menu pauseMenu) {
+        this.startMenu = startMenu;
+        this.pauseMenu = pauseMenu;
         this.ship = ship;
     }
 
@@ -16,7 +20,10 @@ public class GameKeyAdapter extends KeyAdapter {
 
         switch (key) {
             case KeyEvent.VK_ESCAPE: {
-                System.exit(0);
+                System.out.printf("%b %b\n", this.startMenu.getVisibility(), this.pauseMenu.getVisibility());
+                if (!this.startMenu.getVisibility()) {
+                    this.pauseMenu.setVisibility(!this.pauseMenu.getVisibility());
+                }
                 break;
             } case KeyEvent.VK_SPACE: {
                 this.ship.setShooting(true);
