@@ -8,10 +8,12 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 public class Menu {
     private ArrayList<Button> buttonList = new ArrayList<Button>();
     private boolean isVisible = false;
-    private Integer pressedButtonIndex;
+    private int pressedButtonIndex = -1;
 
-    public Menu(Integer pressedButtonIndex) {
-        this.pressedButtonIndex = pressedButtonIndex;
+    public int getAndResetPressedButtonIndex() {
+        int temp = this.pressedButtonIndex;
+        this.pressedButtonIndex = -1;
+        return temp;
     }
 
     public void setVisibility(boolean state) {

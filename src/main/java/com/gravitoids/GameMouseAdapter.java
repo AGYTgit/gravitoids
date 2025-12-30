@@ -20,6 +20,8 @@ public class GameMouseAdapter extends MouseAdapter {
 
     @Override
     public void mousePressed(MouseEvent event) {
+        this.panel.requestFocusInWindow();
+
         if (event.getButton() == MouseEvent.BUTTON1) {
             this.startMenu.getPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
         }
@@ -27,6 +29,8 @@ public class GameMouseAdapter extends MouseAdapter {
 
     @Override
     public void mouseReleased(MouseEvent event) {
+        this.panel.requestFocusInWindow();
+
         if (event.getButton() == MouseEvent.BUTTON1) {
             this.startMenu.getReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
         }
