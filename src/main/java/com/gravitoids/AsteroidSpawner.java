@@ -13,6 +13,7 @@ public class AsteroidSpawner {
     private double delayAcceleration;
     private double spawnDistance;
     private double initialVelocityMultiplier;
+    private boolean isActive = false;
 
     private long lastSpawnTime = 0;
 
@@ -27,7 +28,15 @@ public class AsteroidSpawner {
         this.initialVelocityMultiplier = initialVelocityMultiplier;
     }
 
+    public void setActive(boolean state) {
+        this.isActive = state;
+    }
+
     public void spawn(long tickStartTime) {
+        if (!isActive) {
+            return;
+        }
+
         if (this.lastSpawnTime + this.delay >= tickStartTime) {
             return;
         }

@@ -45,21 +45,19 @@ public class Weapon {
         ).scalarMultiply(velocityMultiplier).add(shipPCore.getVelocity());
 
         this.bulletList.add(
-            new Bullet(
-                new PCore(
-                    this.screenSize,
-                    ObjectType.BULLET,
-                    shipPCore.getPosition(),
-                    velocity,
-                    1,
-                    2,
-                    -3,
-                    true,
-                    PCoreSimulationStates.NO_PULL,
-                    1,
-                    1
-                ),
-            this.bulletRadius
+            new Bullet(new PCore(
+                this.screenSize,
+                ObjectType.BULLET,
+                shipPCore.getPosition(),
+                velocity,
+                1,
+                this.bulletRadius,
+                -3,
+                true,
+                PCoreSimulationStates.NO_PULL,
+                1,
+                1
+            )
         ));
     }
 }

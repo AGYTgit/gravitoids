@@ -8,19 +8,16 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Bullet {
     private PCore pCore;
-    private int radius;
-    private static Image bulletImg = Toolkit.getDefaultToolkit().createImage("src/sprites/bullet.png");
+    private static int imageDiameter = 32;
+    private static Image bulletImg = Toolkit.getDefaultToolkit().createImage("src/sprites/bullet.png").getScaledInstance(imageDiameter, imageDiameter, 0);
 
-    public Bullet(PCore pCore, int radius) {
+    public Bullet(PCore pCore) {
         this.pCore = pCore;
-        this.radius = radius;
 
-        if (this.pCore.getRadius() < 16) {
-            this.bulletImg = this.bulletImg.getScaledInstance(this.radius * 2, this.radius * 2, 0);
-            return;
+        if (this.pCore.getRadius() * 2 != this.imageDiameter) {
+            this.imageDiameter = (int)this.pCore.getRadius() * 2;
+            this.bulletImg = this.bulletImg.getScaledInstance(this.imageDiameter, this.imageDiameter, 0);
         }
-
-        this.bulletImg = this.bulletImg.getScaledInstance(this.radius * 2, this.radius * 2, 0);
     }
 
     public PCore getPCore() {
@@ -32,8 +29,8 @@ public class Bullet {
     }
 
     public void draw(Graphics2D g2d) {
-        int drawX = (int)(this.pCore.getPosition().getX() - this.radius);
-        int drawY = (int)(this.pCore.getPosition().getY() - this.radius);
+        int drawX = (int)(this.pCore.getPosition().getX() - this.imageDiameter / 2);
+        int drawY = (int)(this.pCore.getPosition().getY() - this.imageDiameter / 2);
         g2d.drawImage(this.bulletImg, drawX, drawY, null);
     }
 }

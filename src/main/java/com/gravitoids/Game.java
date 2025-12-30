@@ -40,6 +40,7 @@ public class Game extends JPanel {
 
         this.createShip();
         this.createSpawner();
+        this.spawner.setActive(true);
         this.createStartMenu();
         this.startMenu.setVisibility(true);
 
@@ -101,7 +102,7 @@ public class Game extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics g) { // TODO: make a manual lock on lists (global variable) make it wait until it's unlocket
+    protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D)g;
 
@@ -115,48 +116,29 @@ public class Game extends JPanel {
 
         this.ship.draw(g2d);
 
-        if (!this.asteroidListLock) {
-            this.asteroidListLock = true;
-            for (Asteroid asteroid : this.asteroidList) {
-                asteroid.draw(g2d);
-            }
-            this.asteroidListLock = false;
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
+            this.asteroidList.get(i).draw(g2d);
         }
 
-        if (!this.bulletListLock) {
-            this.bulletListLock = true;
-            for (Bullet bullet : this.bulletList) {
-                bullet.draw(g2d);
-            }
-            this.bulletListLock = false;
+        for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
+            this.bulletList.get(i).draw(g2d);
         }
 
         g2d.dispose();
     }
 
     private void applyGravityBetweenObjects() {
-        if (!this.asteroidListLock) {
-            this.asteroidListLock = true;
-            for (Asteroid sourceAsteroid : this.asteroidList) {
-                this.ship.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-                sourceAsteroid.getPCore().applyGForceFrom(this.ship.getPCore());
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
+            this.ship.getPCore().applyGForceFrom(this.asteroidList.get(i).getPCore());
+            this.asteroidList.get(i).getPCore().applyGForceFrom(this.ship.getPCore());
 
-                for (Asteroid targetAsteroid : this.asteroidList) {
-                    if (targetAsteroid == sourceAsteroid) {
-                        continue;
-                    }
-                    targetAsteroid.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-                }
-
-                if (!this.bulletListLock) {
-                    this.bulletListLock = true;
-                    for (Bullet bullet : this.bulletList) {
-                        bullet.getPCore().applyGForceFrom(sourceAsteroid.getPCore());
-                    }
-                    this.bulletListLock = false;
-                }
+            for (int j = i + 1; j < this.asteroidList.size() && this.asteroidList.get(j) != null; ++j) {
+                this.asteroidList.get(j).getPCore().applyGForceFrom(this.asteroidList.get(i).getPCore());
             }
-            this.asteroidListLock = false;
+
+            for (int j = 0; j < this.bulletList.size() && this.bulletList.get(j) != null; ++j) {
+                this.bulletList.get(j).getPCore().applyGForceFrom(this.asteroidList.get(i).getPCore());
+            }
         }
 
         // for (Bullet sourceBullet : this.bulletList) {
@@ -173,47 +155,29 @@ public class Game extends JPanel {
     }
 
     private void updateObjects() {
-        if (!this.asteroidListLock) {
-            this.asteroidListLock = true;
-            for (Asteroid asteroid : this.asteroidList) {
-                asteroid.update();
-            }
-            this.asteroidListLock = false;
+        this.ship.update();
+
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; i++) {
+            this.asteroidList.get(i).update();
         }
 
-        if (!this.bulletListLock) {
-            this.bulletListLock = true;
-            this.ship.update();
-
-            for (int i = 0; i < bulletList.size(); i++) {
-                this.bulletList.get(i).update();
-            }
-            this.bulletListLock = false;
+        for (int i = 0; i < bulletList.size() && this.bulletList.get(i) != null; i++) {
+            this.bulletList.get(i).update();
         }
+
     }
 
     private void handleCollisionBetweenObjects() {
-        if (!this.asteroidListLock) {
-            this.asteroidListLock = true;
-            for (Asteroid sourceAsteroid : this.asteroidList) {
-                this.ship.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; i++) {
+            this.ship.getPCore().handleCollisionFrom(this.asteroidList.get(i).getPCore());
 
-                for (Asteroid targetAsteroid : this.asteroidList) {
-                    if (targetAsteroid == sourceAsteroid) {
-                        continue;
-                    }
-                    targetAsteroid.getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
-                }
-
-                if (!this.bulletListLock) {
-                    this.bulletListLock = true;
-                    for (int i = 0; i < bulletList.size(); i++) {
-                        this.bulletList.get(i).getPCore().handleCollisionFrom(sourceAsteroid.getPCore());
-                    }
-                    this.bulletListLock = false;
-                }
+            for (int j = i + 1; j < this.asteroidList.size() && this.asteroidList.get(j) != null; j++) {
+                this.asteroidList.get(j).getPCore().handleCollisionFrom(this.asteroidList.get(i).getPCore());
             }
-            this.asteroidListLock = false;
+
+            for (int j = 0; j < bulletList.size() && this.bulletList.get(j) != null; j++) {
+                this.bulletList.get(j).getPCore().handleCollisionFrom(this.asteroidList.get(i).getPCore());
+            }
         }
 
         // synchronized (this.bulletList) { // BUG: bullet collides with ship on it's spawn
