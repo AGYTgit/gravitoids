@@ -14,6 +14,8 @@ public class Game extends JPanel {
     private boolean isRunning = false;
 
     private Vector2D screenSize;
+    private Vector2D newScreenSize;
+    private boolean shouldUpdateScreenSize = false;
 
     private ArrayList<Bullet> bulletList = new ArrayList<Bullet>();
     private final ArrayList<Asteroid> asteroidList = new ArrayList<Asteroid>();
@@ -76,22 +78,17 @@ public class Game extends JPanel {
         );
     }
 
-    // TODO: add highlight after pressing a button with keyboard (i.e. space for resume/back)
     private void createStartMenu() {
         this.startMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 300) / 2,
-                (this.screenSize.getY() - 121) / 2 - 82
-            ),
+            this.screenSize,
+            new Vector2D(0, (-1) * 82), // positionOffset
             new Vector2D(300, 121),
             "src/sprites/menu/startButton25x11.png",
             "src/sprites/menu/startButton25x11Highlight.png"
         ));
         this.startMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 300) / 2,
-                (this.screenSize.getY() - 121) / 2 + 82
-            ),
+            this.screenSize,
+            new Vector2D(0, 82), // positionOffset
             new Vector2D(300, 121),
             "src/sprites/menu/exitButton25x11.png",
             "src/sprites/menu/exitButton25x11Highlight.png"
@@ -100,19 +97,15 @@ public class Game extends JPanel {
 
     private void createPauseMenu() {
         this.pauseMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 372) / 2,
-                (this.screenSize.getY() - 121) / 2 - 82
-            ),
+            this.screenSize,
+            new Vector2D(0, (-1) * 82), // positionOffset
             new Vector2D(372, 121),
             "src/sprites/menu/resumeButton31x11.png",
             "src/sprites/menu/resumeButton31x11Highlight.png"
         ));
         this.pauseMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 300) / 2,
-                (this.screenSize.getY() - 121) / 2 + 82
-            ),
+            this.screenSize,
+            new Vector2D(0, 82), // positionOffset
             new Vector2D(300, 121),
             "src/sprites/menu/backButton25x11.png",
             "src/sprites/menu/backButton25x11Highlight.png"
@@ -121,14 +114,32 @@ public class Game extends JPanel {
 
     private void createGameOverMenu() { // TODO: add GAME OVER text above button
         this.gameOverMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 300) / 2,
-                (this.screenSize.getY() - 121) / 2 + 82
-            ),
-            new Vector2D(300, 121),
+            this.screenSize,
+            new Vector2D(0, 82), // positionOffset
+            new Vector2D(300, 121), // size
             "src/sprites/menu/backButton25x11.png",
             "src/sprites/menu/backButton25x11Highlight.png"
         ));
+    }
+
+    private void updateScreenSize() {
+        this.screenSize = this.newScreenSize;
+        this.ship.updateScreenSize(this.newScreenSize);
+        this.spawner.updateScreenSize(this.newScreenSize);
+        this.startMenu.updateScreenSize(this.newScreenSize);
+        this.pauseMenu.updateScreenSize(this.newScreenSize);
+        this.gameOverMenu.updateScreenSize(this.newScreenSize);
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
+            this.asteroidList.get(i).updateScreenSize(this.newScreenSize);
+        }
+        for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
+            this.bulletList.get(i).updateScreenSize(this.newScreenSize);
+        }
+    }
+
+    public void requestUpdateScreenSize(Vector2D screenSize) {
+        this.newScreenSize = screenSize;
+        this.shouldUpdateScreenSize = true;
     }
 
     public Ship getShip() {
@@ -267,6 +278,12 @@ public class Game extends JPanel {
                         fps = (double)1000000000 / (frameDeltaTime);
                     } else {
                         fps = FPS_CAP;
+                    }
+
+                    if (this.shouldUpdateScreenSize) {
+                        System.out.printf("uss\n");
+                        this.updateScreenSize();
+                        this.shouldUpdateScreenSize = false;
                     }
 
                     int startMenuPressedButtonIndex = this.startMenu.getAndResetPressedButtonIndex();

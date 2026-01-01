@@ -48,6 +48,12 @@ public class Ship {
         );
     }
 
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+        this.pCore.updateScreenSize(screenSize);
+        this.weapon.updateScreenSize(screenSize);
+    }
+
     public PCore getPCore() {
         return this.pCore;
     }

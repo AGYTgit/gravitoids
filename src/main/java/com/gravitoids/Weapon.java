@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Weapon {
-    private final Vector2D screenSize;
+    private Vector2D screenSize;
 
     private Vector2D positionOffset;
     private final int damage;
@@ -24,6 +24,10 @@ public class Weapon {
         this.currentAmma = maxAmma;
         this.bulletRadius = bulletRadius;
         this.bulletList = bulletList;
+    }
+
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
     }
 
     public void shoot(PCore shipPCore, int shipRotation) {

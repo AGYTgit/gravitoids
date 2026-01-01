@@ -20,6 +20,10 @@ public class Bullet {
         }
     }
 
+    public void updateScreenSize(Vector2D screenSize) {
+        this.pCore.updateScreenSize(screenSize);
+    }
+
     public PCore getPCore() {
         return this.pCore;
     }

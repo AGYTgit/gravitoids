@@ -22,15 +22,20 @@ public class GameKeyAdapter extends KeyAdapter {
 
         switch (key) {
             case KeyEvent.VK_ESCAPE: {
-                if (this.gameOverMenu.getVisibility()) {
-                    System.out.printf("back\n");
-                    this.gameOverMenu.pressedButtonIndexOverride(0);
+                if (this.startMenu.getVisibility()) {
+                    System.out.printf("exit\n");
+                    this.startMenu.pressButtonAt(1);
                     break;
                 }
 
-                if (!this.startMenu.getVisibility()) {
-                    System.out.printf("%s\n", this.pauseMenu.getVisibility() ? "resume" : "pause");
-                    this.pauseMenu.setVisibility(!this.pauseMenu.getVisibility());
+                if (this.pauseMenu.getVisibility()) {
+                    this.pauseMenu.pressButtonAt(0);
+                    break;
+                }
+
+                if (this.gameOverMenu.getVisibility()) {
+                    this.gameOverMenu.pressButtonAt(0);
+                    break;
                 }
                 break;
             } case KeyEvent.VK_SPACE: {
@@ -57,7 +62,28 @@ public class GameKeyAdapter extends KeyAdapter {
         int key = e.getKeyCode();
 
         switch (key) {
-            case KeyEvent.VK_SPACE: {
+            case KeyEvent.VK_ESCAPE: {
+                if (this.startMenu.getVisibility()) {
+                    System.out.printf("exit\n");
+                    this.startMenu.releaseButtonAt(1);
+                    break;
+                }
+
+                if (this.gameOverMenu.getVisibility()) {
+                    System.out.printf("back\n");
+                    this.gameOverMenu.releaseButtonAt(0);
+                    break;
+                }
+
+                if (this.pauseMenu.getVisibility()) {
+                    System.out.printf("resume\n");
+                    this.pauseMenu.releaseButtonAt(0);
+                } else {
+                    System.out.printf("pasue\n");
+                    this.pauseMenu.setVisibility(true);
+                }
+                break;
+            } case KeyEvent.VK_SPACE: {
                 this.game.getShip().setShooting(false);
                 break;
             } case KeyEvent.VK_Y: {

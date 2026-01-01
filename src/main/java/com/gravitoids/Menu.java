@@ -14,6 +14,12 @@ public class Menu {
         this.isVisible = state;
     }
 
+    public void updateScreenSize(Vector2D screenSize) {
+        for (int i = 0; i < this.buttonList.size() && this.buttonList.get(i) != null; ++i) {
+            this.buttonList.get(i).updateScreenSize(screenSize);
+        }
+    }
+
     public boolean getVisibility() {
         return this.isVisible;
     }
@@ -47,13 +53,24 @@ public class Menu {
         }
     }
 
-    public void pressedButtonIndexOverride(int index) {
+    public void pressButtonAt(int index) {
         if (index >= this.buttonList.size()) {
             return;
         }
 
         this.buttonList.get(index).isBeingPressedOverride(true);
+        System.out.printf("press\n");
+    }
+
+    public void releaseButtonAt(int index) {
+        if (index >= this.buttonList.size()) {
+            return;
+        }
+
+        this.buttonList.get(index).isBeingPressedOverride(false);
         this.pressedButtonIndex = index;
+
+        System.out.printf("release\n");
     }
 
     public int getAndResetPressedButtonIndex() {
@@ -67,8 +84,8 @@ public class Menu {
             return;
         }
 
-        for (Button button : this.buttonList) {
-            button.draw(g2d);
+        for (int i = 0; i < this.buttonList.size() && this.buttonList.get(i) != null; ++i) {
+            this.buttonList.get(i).draw(g2d);
         }
     }
 }

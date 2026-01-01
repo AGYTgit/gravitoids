@@ -5,8 +5,8 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 public class PCore {
     private static final double G_CONSTANT = 6.6;
 
-    private final Vector2D screenSize;
-    private final double despawnDistance;
+    private Vector2D screenSize;
+    private double despawnDistance;
 
     private ObjectType type;
     private Vector2D position;
@@ -23,7 +23,7 @@ public class PCore {
 
     public PCore(Vector2D screenSize, ObjectType type, Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health, int damage) {
         this.screenSize = screenSize;
-        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+        this.calculateDespawnDistance();
 
         this.type = type;
 
@@ -37,6 +37,15 @@ public class PCore {
 
         this.health = health;
         this.damage = damage;
+    }
+
+    private void calculateDespawnDistance() {
+        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+    }
+
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+        this.calculateDespawnDistance();
     }
 
     public Vector2D getPosition() {

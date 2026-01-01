@@ -6,7 +6,7 @@ import java.util.Random;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class AsteroidSpawner {
-    private final Vector2D screenSize;
+    private Vector2D screenSize;
 
     private List<Asteroid> asteroidList;
     private long delay;
@@ -16,7 +16,7 @@ public class AsteroidSpawner {
     private boolean isActive = false;
 
     private final int INITIAL_DELAY_MS = 2000; // min/start difficulty
-    private final int MIN_DELAY_MS = 400; // max difficulty
+    private final int MIN_DELAY_MS = 200; // max difficulty
     private final int DELAY_RANGE_MS = this.INITIAL_DELAY_MS - this.MIN_DELAY_MS;
     private final double NEGATIVE_DECAY_RATE_MS = -0.00002; // difficulty ramp up rate
 
@@ -27,9 +27,18 @@ public class AsteroidSpawner {
 
     public AsteroidSpawner(Vector2D screenSize, List<Asteroid> asteroidList, double initialVelocityMultiplier) {
         this.screenSize = screenSize;
-        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+        this.calculateSpawnDistance();
         this.asteroidList = asteroidList;
         this.initialVelocityMultiplier = initialVelocityMultiplier;
+    }
+
+    private void calculateSpawnDistance() {
+        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+    }
+
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
     }
 
     public void setActive(boolean state) {

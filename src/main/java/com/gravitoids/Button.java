@@ -7,18 +7,31 @@ import java.awt.Toolkit;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Button {
+    private Vector2D screenSize;
     private Vector2D position;
+    private Vector2D positionOffset;
     private Vector2D size;
     private Image image;
     private Image imagePressed;
     private boolean isBeingPressed;
 
-    public Button(Vector2D position, Vector2D size, String imagePath, String imagePressedPath) {
-        this.position = position;
+    public Button(Vector2D screenSize, Vector2D positionOffset, Vector2D size, String imagePath, String imagePressedPath) {
+        this.screenSize = screenSize;
+        this.positionOffset = positionOffset;
         this.size = size;
+        this.position = this.screenSize.subtract(this.size).scalarMultiply(0.5).add(positionOffset);
 
         this.image = Toolkit.getDefaultToolkit().createImage(imagePath).getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
         this.imagePressed = Toolkit.getDefaultToolkit().createImage(imagePressedPath).getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
+    }
+
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+        this.position = new Vector2D(
+            (this.screenSize.getX() - size.getX()) / 2 + this.positionOffset.getX(),
+            (this.screenSize.getY() - size.getY()) / 2 + this.positionOffset.getY()
+        );
+        System.out.printf("%d %d\n", (int)this.position.getX(), (int)this.position.getY());
     }
 
     public boolean wasPressed(Vector2D mousePos) {
