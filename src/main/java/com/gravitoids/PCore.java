@@ -40,15 +40,6 @@ public class PCore {
         this.damage = damage;
     }
 
-    private void calculateDespawnDistance() {
-        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
-    }
-
-    public void updateScreenSize(Vector2D screenSize) {
-        this.screenSize = screenSize;
-        this.calculateDespawnDistance();
-    }
-
     public Vector2D getPosition() {
         return this.position;
     }
@@ -57,20 +48,17 @@ public class PCore {
         return this.velocity;
     }
 
-    public void addVelocity(Vector2D velocity) {
-        this.velocity = this.velocity.add(velocity);
-    }
-
     public double getRadius() {
         return this.radius;
     }
 
-    public boolean takeDamage(int damage) {
-        this.health -= damage;
-        if (this.health <= 0) {
-            return true;
-        }
-        return false;
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+        this.calculateDespawnDistance();
+    }
+
+    public void addVelocity(Vector2D velocity) {
+        this.velocity = this.velocity.add(velocity);
     }
 
     public boolean isDead() {
@@ -153,7 +141,6 @@ public class PCore {
         }
 
         if (this.type != ObjectType.ASTEROID || targetPCore.type != ObjectType.ASTEROID) {
-            // deal damage
             boolean thisIsDead = this.takeDamage(targetPCore.damage);
             boolean targetIsDead = targetPCore.takeDamage(this.damage);
             if (thisIsDead || targetIsDead) {
@@ -181,7 +168,6 @@ public class PCore {
         }
 
 
-        // Recalculate distance and normal vector after position adjustment
         distanceVec = this.position.subtract(targetPCore.position);
         normalVec = distanceVec.normalize();
 
@@ -191,8 +177,6 @@ public class PCore {
         //     // System.out.printf("explosion\n");
         //     return true;
         // }
-
-        // return false;
 
         // System.out.printf("deflect\n");
 
@@ -216,5 +200,17 @@ public class PCore {
         targetPCore.velocity = targetPCore.velocity.subtract(impulseVec.scalarMultiply(invMass2));
 
         return true;
+    }
+
+    private void calculateDespawnDistance() {
+        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
+    }
+
+    private boolean takeDamage(int damage) {
+        this.health -= damage;
+        if (this.health <= 0) {
+            return true;
+        }
+        return false;
     }
 }

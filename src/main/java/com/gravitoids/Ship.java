@@ -36,16 +36,8 @@ public class Ship {
         this.createWeapon();
     }
 
-    private void createWeapon() {
-        this.weapon = new Weapon(
-            this.screenSize,     // screenSize
-            new Vector2D(0, 0),  // positionOffset
-            10,                  // damage
-            10,                  // firerate
-            10,                  // maxAmma
-            2,                   // bulletRadius
-            this.bulletList      // bulletList
-        );
+    public PCore getPCore() {
+        return this.pCore;
     }
 
     public void updateScreenSize(Vector2D screenSize) {
@@ -54,8 +46,30 @@ public class Ship {
         this.weapon.updateScreenSize(screenSize);
     }
 
-    public PCore getPCore() {
-        return this.pCore;
+    public void setShooting(boolean state) {
+        this.isShooting = state;
+    }
+
+    public void setThrusting(boolean state) {
+        this.thrustOn = state;
+    }
+
+    public void setBraking(boolean state) {
+        this.brakeOn = state;
+    }
+
+    public void setRotatingCW(boolean state) {
+        if (state) {
+            this.rotatingCCW = false;
+        }
+        this.rotatingCW = state;
+    }
+
+    public void setRotatingCCW(boolean state) {
+        if (state) {
+            this.rotatingCW = false;
+        }
+        this.rotatingCCW = state;
     }
 
     public void update() {
@@ -82,24 +96,6 @@ public class Ship {
     }
 
     public void draw(Graphics2D g2d) {
-        // Graphics2D gCopy = (Graphics2D) g2d.create();
-        //
-        // try {
-        //     double centerX = this.pCore.getPosition().getX();
-        //     double centerY = this.pCore.getPosition().getY();
-        //
-        //     int drawX = (int)(-this.size.getX() / 2.0);
-        //     int drawY = (int)(-this.size.getY() / 2.0);
-        //
-        //     gCopy.translate(centerX, centerY);
-        //     gCopy.rotate(Math.toRadians(this.rotation + 90));
-        //
-        //     gCopy.drawImage(this.shipImg, drawX, drawY, null);
-        //
-        // } finally {
-        //     gCopy.dispose();
-        // }
-
         AffineTransform originalTransform = g2d.getTransform();
 
         double centerX = this.pCore.getPosition().getX();
@@ -117,31 +113,16 @@ public class Ship {
         g2d.setTransform(originalTransform);
     }
 
-
-    public void setShooting(boolean state) {
-        this.isShooting = state;
-    }
-
-    public void setThrusting(boolean state) {
-        this.thrustOn = state;
-    }
-
-    public void setBraking(boolean state) {
-        this.brakeOn = state;
-    }
-
-    public void setRotatingCW(boolean state) {
-        if (state) {
-            this.rotatingCCW = false;
-        }
-        this.rotatingCW = state;
-    }
-
-    public void setRotatingCCW(boolean state) {
-        if (state) {
-            this.rotatingCW = false;
-        }
-        this.rotatingCCW = state;
+    private void createWeapon() {
+        this.weapon = new Weapon(
+            this.screenSize,     // screenSize
+            new Vector2D(0, 0),  // positionOffset
+            10,                  // damage
+            10,                  // firerate
+            10,                  // maxAmma
+            2,                   // bulletRadius
+            this.bulletList      // bulletList
+        );
     }
 
     private void shoot() {

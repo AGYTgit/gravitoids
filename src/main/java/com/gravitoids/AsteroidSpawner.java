@@ -32,10 +32,6 @@ public class AsteroidSpawner {
         this.initialVelocityMultiplier = initialVelocityMultiplier;
     }
 
-    private void calculateSpawnDistance() {
-        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
-    }
-
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
         this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
@@ -53,7 +49,7 @@ public class AsteroidSpawner {
         long nowMs = System.currentTimeMillis();
         long elapsedTimeMs = nowMs - this.gameStartTimeMs;
 
-        // NOTE: this formula for expenencial decay was created with the help of AI
+        // NOTE: this formula for exponential decay was created with the help of AI
         long currentSpawnDelay = (long)(this.minDelayMs + (this.delayRangeMs * Math.exp(this.negativeDecayRateMs * elapsedTimeMs)));
 
         if (nowMs - this.lastSpawnTimeMs < currentSpawnDelay) {
@@ -63,6 +59,10 @@ public class AsteroidSpawner {
         System.out.printf("spawn\n");
         this.lastSpawnTimeMs = nowMs;
         this.spawn();
+    }
+
+    private void calculateSpawnDistance() {
+        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
     }
 
     private void spawn() {

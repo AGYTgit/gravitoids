@@ -15,6 +15,7 @@ public class Weapon {
     private int bulletRadius;
     private ArrayList<Bullet> bulletList;
 
+    // TODO: implement ammo and firerate logic
     public Weapon(Vector2D screenSize, Vector2D positionOffset, int damage, int fireRate, int maxAmma, int bulletRadius, ArrayList<Bullet> bulletList) {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;

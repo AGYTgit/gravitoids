@@ -25,9 +25,9 @@ public class GameMouseAdapter extends MouseAdapter {
         this.panel.requestFocusInWindow();
 
         if (event.getButton() == MouseEvent.BUTTON1) {
-            this.startMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.pauseMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.gameOverMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.startMenu.checkForButtonPress(new Vector2D(event.getX(), event.getY()));
+            this.pauseMenu.checkForButtonPress(new Vector2D(event.getX(), event.getY()));
+            this.gameOverMenu.checkForButtonPress(new Vector2D(event.getX(), event.getY()));
         }
     }
 
@@ -36,9 +36,9 @@ public class GameMouseAdapter extends MouseAdapter {
         this.panel.requestFocusInWindow();
 
         if (event.getButton() == MouseEvent.BUTTON1) {
-            this.startMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.pauseMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.gameOverMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.startMenu.checkForButtonRelease(new Vector2D(event.getX(), event.getY()));
+            this.pauseMenu.checkForButtonRelease(new Vector2D(event.getX(), event.getY()));
+            this.gameOverMenu.checkForButtonRelease(new Vector2D(event.getX(), event.getY()));
         }
     }
 }

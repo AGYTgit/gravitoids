@@ -28,7 +28,6 @@ public class Button {
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
         this.position = this.screenSize.subtract(this.size).scalarMultiply(0.5).add(this.positionOffset);
-        System.out.printf("%d %d\n", (int)this.position.getX(), (int)this.position.getY());
     }
 
     public boolean wasPressed(Vector2D mousePos) {
@@ -38,7 +37,6 @@ public class Button {
         }
 
         this.isBeingPressed = true;
-        // System.out.println("pressed");
         return true;
     }
 
@@ -53,7 +51,6 @@ public class Button {
             return false;
         }
 
-        // System.out.println("Released");
         return true;
     }
 

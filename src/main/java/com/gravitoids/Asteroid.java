@@ -25,12 +25,12 @@ public class Asteroid {
         this.asteroidImg = this.asteroid1Img.getScaledInstance(radius2, radius2, 0);
     }
 
-    public void updateScreenSize(Vector2D screenSize) {
-        this.pCore.updateScreenSize(screenSize);
-    }
-
     public PCore getPCore() {
         return this.pCore;
+    }
+
+    public void updateScreenSize(Vector2D screenSize) {
+        this.pCore.updateScreenSize(screenSize);
     }
 
     public void update() {

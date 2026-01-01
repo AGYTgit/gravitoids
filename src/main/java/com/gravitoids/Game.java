@@ -20,9 +20,6 @@ public class Game extends JPanel {
     private ArrayList<Bullet> bulletList = new ArrayList<Bullet>();
     private final ArrayList<Asteroid> asteroidList = new ArrayList<Asteroid>();
 
-    private boolean bulletListLock = false;
-    private boolean asteroidListLock = false;
-
     private Ship ship;
     private AsteroidSpawner spawner;
 
@@ -50,6 +47,54 @@ public class Game extends JPanel {
 
         this.setupGameLoop();
         this.start();
+    }
+
+    public Ship getShip() {
+        return this.ship;
+    }
+
+    public void requestUpdateScreenSize(Vector2D screenSize) {
+        this.newScreenSize = screenSize;
+        this.shouldUpdateScreenSize = true;
+    }
+
+    public void start() {
+        this.createShip();
+        this.createSpawner();
+        this.spawner.setActive(true);
+        this.startMenu.setVisibility(true);
+
+        this.isRunning = true;
+        this.gameLoop.start();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D)g;
+
+        this.startMenu.draw(g2d);
+        this.pauseMenu.draw(g2d);
+        this.gameOverMenu.draw(g2d);
+
+        if (this.startMenu.getVisibility() ||
+            this.pauseMenu.getVisibility() ||
+            this.gameOverMenu.getVisibility()) {
+            g2d.dispose();
+            return;
+        }
+
+        this.ship.draw(g2d);
+
+        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
+            this.asteroidList.get(i).draw(g2d);
+        }
+
+        for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
+            this.bulletList.get(i).draw(g2d);
+        }
+
+        g2d.dispose();
     }
 
     private void createShip() {
@@ -137,54 +182,6 @@ public class Game extends JPanel {
         }
     }
 
-    public void requestUpdateScreenSize(Vector2D screenSize) {
-        this.newScreenSize = screenSize;
-        this.shouldUpdateScreenSize = true;
-    }
-
-    public Ship getShip() {
-        return this.ship;
-    }
-
-    public void start() {
-        this.createShip();
-        this.createSpawner();
-        this.spawner.setActive(true);
-        this.startMenu.setVisibility(true);
-
-        this.isRunning = true;
-        this.gameLoop.start();
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D)g;
-
-        this.startMenu.draw(g2d);
-        this.pauseMenu.draw(g2d);
-        this.gameOverMenu.draw(g2d);
-
-        if (this.startMenu.getVisibility() ||
-            this.pauseMenu.getVisibility() ||
-            this.gameOverMenu.getVisibility()) {
-            g2d.dispose();
-            return;
-        }
-
-        this.ship.draw(g2d);
-
-        for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
-            this.asteroidList.get(i).draw(g2d);
-        }
-
-        for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
-            this.bulletList.get(i).draw(g2d);
-        }
-
-        g2d.dispose();
-    }
-
     private void applyGravityBetweenObjects() {
         for (int i = 0; i < this.asteroidList.size() && this.asteroidList.get(i) != null; ++i) {
             this.ship.getPCore().applyGForceFrom(this.asteroidList.get(i).getPCore());
@@ -199,6 +196,7 @@ public class Game extends JPanel {
             }
         }
 
+        // NOTE: unused gravity logic
         // for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
         //     this.ship.getPCore().applyGForceFrom(this.bulletList.get(i).getPCore());
         //     this.bulletList.get(i).getPCore().applyGForceFrom(this.ship.getPCore());
@@ -235,17 +233,17 @@ public class Game extends JPanel {
             }
         }
 
-        // synchronized (this.bulletList) { // BUG: bullet collides with ship on it's spawn
-        //     for (Bullet sourceBullet : this.bulletList) {
-        //         this.ship.getPCore().handleCollisionFrom(sourceBullet.getPCore());
-        //     }
+        // NOTE: unused collision logic
+        // for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; i++) { // BUG: bullet collides with ship on it's spawn
+        //     this.ship.getPCore().handleCollisionFrom(this.bulletList.get(i).getPCore());
         // }
     }
 
-    public void removeDeadObjects() {
-        this.asteroidList.removeIf(asteroid -> asteroid.getPCore().isDead()); // TODO: fiqure out how this works
+    private void removeDeadObjects() {
+        this.asteroidList.removeIf(asteroid -> asteroid.getPCore().isDead());
         this.bulletList.removeIf(asteroid -> asteroid.getPCore().isDead());
     }
+
 
     private void setupGameLoop() {
         this.gameLoop = new Thread(() -> {
@@ -281,7 +279,6 @@ public class Game extends JPanel {
                     }
 
                     if (this.shouldUpdateScreenSize) {
-                        System.out.printf("uss\n");
                         this.updateScreenSize();
                         this.shouldUpdateScreenSize = false;
                     }

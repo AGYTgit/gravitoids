@@ -10,6 +10,10 @@ public class Menu {
     private boolean isVisible = false;
     private int pressedButtonIndex = -1;
 
+    public boolean getVisibility() {
+        return this.isVisible;
+    }
+
     public void setVisibility(boolean state) {
         this.isVisible = state;
     }
@@ -20,15 +24,11 @@ public class Menu {
         }
     }
 
-    public boolean getVisibility() {
-        return this.isVisible;
-    }
-
     public void addButton(Button button) {
         this.buttonList.add(button);
     }
 
-    public void setPressedButtonIndex(Vector2D mousePos) {
+    public void checkForButtonPress(Vector2D mousePos) {
         if (!this.isVisible) {
             return;
         }
@@ -40,7 +40,7 @@ public class Menu {
         }
     }
 
-    public void setReleasedButtonIndex(Vector2D mousePos) {
+    public void checkForButtonRelease(Vector2D mousePos) {
         if (!this.isVisible) {
             return;
         }
@@ -59,7 +59,6 @@ public class Menu {
         }
 
         this.buttonList.get(index).isBeingPressedOverride(true);
-        System.out.printf("press\n");
     }
 
     public void releaseButtonAt(int index) {
@@ -69,8 +68,6 @@ public class Menu {
 
         this.buttonList.get(index).isBeingPressedOverride(false);
         this.pressedButtonIndex = index;
-
-        System.out.printf("release\n");
     }
 
     public int getAndResetPressedButtonIndex() {
