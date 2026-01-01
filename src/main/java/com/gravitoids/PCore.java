@@ -4,6 +4,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class PCore {
     private static final double G_CONSTANT = 6.6;
+    private static final double IMPULSE_THRESHOLD = 0.1;
 
     private Vector2D screenSize;
     private double despawnDistance;
@@ -40,7 +41,7 @@ public class PCore {
     }
 
     private void calculateDespawnDistance() {
-        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+        this.despawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
     }
 
     public void updateScreenSize(Vector2D screenSize) {
@@ -156,7 +157,7 @@ public class PCore {
             boolean thisIsDead = this.takeDamage(targetPCore.damage);
             boolean targetIsDead = targetPCore.takeDamage(this.damage);
             if (thisIsDead || targetIsDead) {
-                return true; // NOTE: maybe add bounce after destruction
+                return true;
             }
         }
 
@@ -205,7 +206,6 @@ public class PCore {
 
         double impulseMag = -(1 + restitution) * speedAlongNormal / invMassTotal;
 
-        final double IMPULSE_THRESHOLD = 0.1;
         if (impulseMag < IMPULSE_THRESHOLD) {
             return true;
         }

@@ -19,7 +19,7 @@ public class Button {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;
         this.size = size;
-        this.position = this.screenSize.subtract(this.size).scalarMultiply(0.5).add(positionOffset);
+        this.position = this.screenSize.subtract(this.size).scalarMultiply(0.5).add(this.positionOffset);
 
         this.image = Toolkit.getDefaultToolkit().createImage(imagePath).getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
         this.imagePressed = Toolkit.getDefaultToolkit().createImage(imagePressedPath).getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
@@ -27,10 +27,7 @@ public class Button {
 
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
-        this.position = new Vector2D(
-            (this.screenSize.getX() - size.getX()) / 2 + this.positionOffset.getX(),
-            (this.screenSize.getY() - size.getY()) / 2 + this.positionOffset.getY()
-        );
+        this.position = this.screenSize.subtract(this.size).scalarMultiply(0.5).add(this.positionOffset);
         System.out.printf("%d %d\n", (int)this.position.getX(), (int)this.position.getY());
     }
 

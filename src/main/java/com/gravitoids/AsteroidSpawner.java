@@ -15,10 +15,10 @@ public class AsteroidSpawner {
     private double initialVelocityMultiplier;
     private boolean isActive = false;
 
-    private final int INITIAL_DELAY_MS = 2000; // min/start difficulty
-    private final int MIN_DELAY_MS = 200; // max difficulty
-    private final int DELAY_RANGE_MS = this.INITIAL_DELAY_MS - this.MIN_DELAY_MS;
-    private final double NEGATIVE_DECAY_RATE_MS = -0.00002; // difficulty ramp up rate
+    private final int initialDelayMs = 2000; // min/start difficulty
+    private final int minDelayMs = 200; // max difficulty
+    private final int delayRangeMs = this.initialDelayMs - this.minDelayMs;
+    private final double negativeDecayRateMs = -0.00002; // difficulty ramp up rate
 
     private long gameStartTimeMs = System.currentTimeMillis();
     private long lastSpawnTimeMs = this.gameStartTimeMs;
@@ -33,12 +33,12 @@ public class AsteroidSpawner {
     }
 
     private void calculateSpawnDistance() {
-        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
     }
 
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
-        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
+        this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY()) / 2 * 1.5;
     }
 
     public void setActive(boolean state) {
@@ -46,7 +46,7 @@ public class AsteroidSpawner {
     }
 
     public void update() {
-        if (!isActive) {
+        if (!this.isActive) {
             return;
         }
 
@@ -54,7 +54,7 @@ public class AsteroidSpawner {
         long elapsedTimeMs = nowMs - this.gameStartTimeMs;
 
         // NOTE: this formula for expenencial decay was created with the help of AI
-        long currentSpawnDelay = (long)(this.MIN_DELAY_MS + (this.DELAY_RANGE_MS * Math.exp(this.NEGATIVE_DECAY_RATE_MS * elapsedTimeMs)));
+        long currentSpawnDelay = (long)(this.minDelayMs + (this.delayRangeMs * Math.exp(this.negativeDecayRateMs * elapsedTimeMs)));
 
         if (nowMs - this.lastSpawnTimeMs < currentSpawnDelay) {
             return;

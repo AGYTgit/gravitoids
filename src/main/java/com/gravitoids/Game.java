@@ -26,10 +26,10 @@ public class Game extends JPanel {
     private Ship ship;
     private AsteroidSpawner spawner;
 
-    private final int TPS_CAP = 50;
-    private final double TICK_DELAY = 1000000000.0 / TPS_CAP;
-    private final int FPS_CAP = 240;
-    private final double FRAME_DELAY = 1000000000.0 / FPS_CAP;
+    private static final int TPS_CAP = 50;
+    private static final double TICK_DELAY = 1000000000.0 / TPS_CAP;
+    private static final int FPS_CAP = 240;
+    private static final double FRAME_DELAY = 1000000000.0 / FPS_CAP;
 
     private final Menu startMenu = new Menu();
     private final Menu pauseMenu = new Menu();
@@ -216,7 +216,7 @@ public class Game extends JPanel {
             this.asteroidList.get(i).update();
         }
 
-        for (int i = 0; i < bulletList.size() && this.bulletList.get(i) != null; i++) {
+        for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; i++) {
             this.bulletList.get(i).update();
         }
 
@@ -230,7 +230,7 @@ public class Game extends JPanel {
                 this.asteroidList.get(j).getPCore().handleCollisionFrom(this.asteroidList.get(i).getPCore());
             }
 
-            for (int j = 0; j < bulletList.size() && this.bulletList.get(j) != null; j++) {
+            for (int j = 0; j < this.bulletList.size() && this.bulletList.get(j) != null; j++) {
                 this.bulletList.get(j).getPCore().handleCollisionFrom(this.asteroidList.get(i).getPCore());
             }
         }
