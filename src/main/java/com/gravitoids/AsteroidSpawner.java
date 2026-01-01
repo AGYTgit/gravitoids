@@ -15,16 +15,20 @@ public class AsteroidSpawner {
     private double initialVelocityMultiplier;
     private boolean isActive = false;
 
-    private long lastSpawnTime = 0;
+    private final int INITIAL_DELAY_MS = 2000; // min/start difficulty
+    private final int MIN_DELAY_MS = 400; // max difficulty
+    private final int DELAY_RANGE_MS = this.INITIAL_DELAY_MS - this.MIN_DELAY_MS;
+    private final double NEGATIVE_DECAY_RATE_MS = -0.00002; // difficulty ramp up rate
+
+    private long gameStartTimeMs = System.currentTimeMillis();
+    private long lastSpawnTimeMs = this.gameStartTimeMs;
 
     private Random r = new Random();
 
-    public AsteroidSpawner(Vector2D screenSize, List<Asteroid> asteroidList, long delay, double delayAcceleration, double initialVelocityMultiplier) {
+    public AsteroidSpawner(Vector2D screenSize, List<Asteroid> asteroidList, double initialVelocityMultiplier) {
         this.screenSize = screenSize;
         this.spawnDistance = Math.max(this.screenSize.getX(), this.screenSize.getY())/2*1.5;
         this.asteroidList = asteroidList;
-        this.delay = delay;
-        this.delayAcceleration = delayAcceleration;
         this.initialVelocityMultiplier = initialVelocityMultiplier;
     }
 
@@ -32,61 +36,69 @@ public class AsteroidSpawner {
         this.isActive = state;
     }
 
-    public void spawn(long tickStartTime) {
+    public void update() {
         if (!isActive) {
             return;
         }
 
-        if (this.lastSpawnTime + this.delay >= tickStartTime) {
+        long nowMs = System.currentTimeMillis();
+        long elapsedTimeMs = nowMs - this.gameStartTimeMs;
+
+        // NOTE: this formula for expenencial decay was created with the help of AI
+        long currentSpawnDelay = (long)(this.MIN_DELAY_MS + (this.DELAY_RANGE_MS * Math.exp(this.NEGATIVE_DECAY_RATE_MS * elapsedTimeMs)));
+
+        if (nowMs - this.lastSpawnTimeMs < currentSpawnDelay) {
             return;
         }
-        this.delay *= this.delayAcceleration;
-        this.lastSpawnTime = tickStartTime;
 
+        System.out.printf("spawn\n");
+        this.lastSpawnTimeMs = nowMs;
+        this.spawn();
+    }
+
+    private void spawn() {
         double angle = this.r.nextDouble(2 * Math.PI);
 
-        Vector2D direction = new Vector2D(
+        Vector2D spawnDirection = new Vector2D(
             Math.sin(angle),
             (-1) * Math.cos(angle)
         );
 
-        Vector2D velocity = direction.scalarMultiply((-1) * this.initialVelocityMultiplier);
-        Vector2D position = direction.scalarMultiply(this.spawnDistance).add(new Vector2D(
+        Vector2D velocity = spawnDirection.scalarMultiply((-1) * this.initialVelocityMultiplier);
+        Vector2D position = spawnDirection.scalarMultiply(this.spawnDistance).add(new Vector2D(
             this.screenSize.getX() / 2,
             this.screenSize.getY() / 2
-        )); // BUG:
+        ));
 
         int asteroidType = this.r.nextInt(10);
-        synchronized (this.asteroidList) {
-            if (asteroidType == 0) {
-                this.asteroidList.add(new Asteroid(new PCore(
-                    this.screenSize,
-                    ObjectType.ASTEROID,
-                    position,
-                    velocity,
-                    500,
-                    24,
-                    0.5,
-                    true,
-                    PCoreSimulationStates.FULL,
-                    2,
-                    2
-                )));
-            } else {
-                this.asteroidList.add(new Asteroid(new PCore(
-                    this.screenSize,
-                    ObjectType.ASTEROID,
-                    position,
-                    velocity,
-                    200,
-                    12,
-                    0.5,
-                    true,
-                    PCoreSimulationStates.FULL,
-                    1,
-                    1
-                )));
-            }
+        if (asteroidType == 0) {
+            this.asteroidList.add(new Asteroid(new PCore(
+                this.screenSize,
+                ObjectType.ASTEROID,
+                position,
+                velocity,
+                500,
+                24,
+                0.5,
+                true,
+                PCoreSimulationStates.FULL,
+                2,
+                2
+            )));
+        } else {
+            this.asteroidList.add(new Asteroid(new PCore(
+                this.screenSize,
+                ObjectType.ASTEROID,
+                position,
+                velocity,
+                200,
+                12,
+                0.5,
+                true,
+                PCoreSimulationStates.FULL,
+                1,
+                1
+            )));
         }
     }
 }

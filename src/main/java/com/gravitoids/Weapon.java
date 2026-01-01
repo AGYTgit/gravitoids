@@ -27,6 +27,7 @@ public class Weapon {
     }
 
     public void shoot(PCore shipPCore, int shipRotation) {
+        System.out.printf("shoot\n");
         this.addBullet(shipPCore, shipRotation);
         this.currentAmma--;
     }

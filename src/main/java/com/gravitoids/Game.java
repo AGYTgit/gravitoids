@@ -72,8 +72,6 @@ public class Game extends JPanel {
         this.spawner = new AsteroidSpawner(
             this.screenSize,
             this.asteroidList,
-            1000000000,
-            0.99,
             4
         );
     }
@@ -190,15 +188,12 @@ public class Game extends JPanel {
             }
         }
 
-        // for (Bullet sourceBullet : this.bulletList) {
-        //     this.ship.getPCore().applyGForceFrom(sourceBullet.getPCore());
-        //     sourceBullet.getPCore().applyGForceFrom(this.ship.getPCore());
+        // for (int i = 0; i < this.bulletList.size() && this.bulletList.get(i) != null; ++i) {
+        //     this.ship.getPCore().applyGForceFrom(this.bulletList.get(i).getPCore());
+        //     this.bulletList.get(i).getPCore().applyGForceFrom(this.ship.getPCore());
         //
-        //     for (Bullet targetBullet : this.bulletList) {
-        //         if (targetBullet == sourceBullet) {
-        //             continue;
-        //         }
-        //         targetBullet.getPCore().applyGForceFrom(sourceBullet.getPCore());
+        //     for (int j = i + 1; j < this.bulletList.size() && this.bulletList.get(j) != null; ++j) {
+        //         this.bulletList.get(j).getPCore().applyGForceFrom(this.bulletList.get(i).getPCore());
         //     }
         // }
     }
@@ -334,7 +329,7 @@ public class Game extends JPanel {
                     tickStartTime = System.nanoTime();
 
                     this.updateObjects();
-                    this.spawner.spawn(tickStartTime);
+                    this.spawner.update();
                     this.applyGravityBetweenObjects();
                     this.handleCollisionBetweenObjects();
 
