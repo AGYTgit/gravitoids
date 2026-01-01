@@ -10,12 +10,6 @@ public class Menu {
     private boolean isVisible = false;
     private int pressedButtonIndex = -1;
 
-    public int getAndResetPressedButtonIndex() {
-        int temp = this.pressedButtonIndex;
-        this.pressedButtonIndex = -1;
-        return temp;
-    }
-
     public void setVisibility(boolean state) {
         this.isVisible = state;
     }
@@ -28,7 +22,7 @@ public class Menu {
         this.buttonList.add(button);
     }
 
-    public void getPressedButtonIndex(Vector2D mousePos) {
+    public void setPressedButtonIndex(Vector2D mousePos) {
         if (!this.isVisible) {
             return;
         }
@@ -40,7 +34,7 @@ public class Menu {
         }
     }
 
-    public void getReleasedButtonIndex(Vector2D mousePos) {
+    public void setReleasedButtonIndex(Vector2D mousePos) {
         if (!this.isVisible) {
             return;
         }
@@ -48,13 +42,24 @@ public class Menu {
         for (int i = 0; i < this.buttonList.size(); ++i) {
             if (this.buttonList.get(i).wasReleased(mousePos)) {
                 this.pressedButtonIndex = i;
-                System.out.printf("i: %d\n", this.pressedButtonIndex);
                 return;
             }
         }
+    }
 
+    public void pressedButtonIndexOverride(int index) {
+        if (index >= this.buttonList.size()) {
+            return;
+        }
+
+        this.buttonList.get(index).isBeingPressedOverride(true);
+        this.pressedButtonIndex = index;
+    }
+
+    public int getAndResetPressedButtonIndex() {
+        int temp = this.pressedButtonIndex;
         this.pressedButtonIndex = -1;
-        System.out.printf("i: %d\n", this.pressedButtonIndex);
+        return temp;
     }
 
     public void draw(Graphics2D g2d) {

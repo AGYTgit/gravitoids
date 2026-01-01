@@ -31,8 +31,21 @@ public class Ship {
         this.rotation = rotation;
         this.thrustStrength = thrustStrength;
         this.bulletList = bulletList;
-        this.weapon = new Weapon(this.screenSize, new Vector2D(0, 0), 10, 10, 10, 2, this.bulletList);
         this.shipImg = this.shipImg.getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
+
+        this.createWeapon();
+    }
+
+    private void createWeapon() {
+        this.weapon = new Weapon(
+            this.screenSize,     // screenSize
+            new Vector2D(0, 0),  // positionOffset
+            10,                  // damage
+            10,                  // firerate
+            10,                  // maxAmma
+            2,                   // bulletRadius
+            this.bulletList      // bulletList
+        );
     }
 
     public PCore getPCore() {

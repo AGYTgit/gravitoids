@@ -31,6 +31,7 @@ public class Game extends JPanel {
 
     private final Menu startMenu = new Menu();
     private final Menu pauseMenu = new Menu();
+    private final Menu gameOverMenu = new Menu();
 
     public Game(Vector2D screenSize) {
         this.screenSize = screenSize;
@@ -38,16 +39,12 @@ public class Game extends JPanel {
         this.setBackground(Color.BLACK);
         this.setFocusable(true);
 
-        this.createShip();
-        this.createSpawner();
-        this.spawner.setActive(true);
         this.createStartMenu();
         this.createPauseMenu();
-        this.startMenu.setVisibility(true);
-        // this.pauseMenu.setVisibility(true);
+        this.createGameOverMenu();
 
-        this.addMouseListener(new GameMouseAdapter(this, this.startMenu, this.pauseMenu));
-        this.addKeyListener(new GameKeyAdapter(this.ship, this.startMenu, this.pauseMenu));
+        this.addMouseListener(new GameMouseAdapter(this, this.startMenu, this.pauseMenu, this.gameOverMenu));
+        this.addKeyListener(new GameKeyAdapter(this, this.startMenu, this.pauseMenu, this.gameOverMenu));
 
         this.setupGameLoop();
         this.start();
@@ -62,12 +59,12 @@ public class Game extends JPanel {
         double shipGravitiResistance = 0.5;
         boolean shipIsCollision = true;
         PCoreSimulationStates shipPCoreSimulationState = PCoreSimulationStates.PULL_ONLY;
-        int shipHealth = 1000000;
+        int shipHealth = 5;
         int shipDamage = 10;
         PCore shipPCore = new PCore(this.screenSize, ObjectType.SHIP, shipPosition, shipVelocity, shipMass, shipCollisionManifoldRadius, shipGravitiResistance, shipIsCollision, shipPCoreSimulationState, shipHealth, shipDamage);
 
         int shipRotation = 270;
-        double shipThrustStrenght = 0.2;
+        double shipThrustStrenght = 0.1;
         this.ship = new Ship(this.screenSize, shipPCore, shipSize, shipRotation, shipThrustStrenght, this.bulletList);
     }
 
@@ -81,58 +78,71 @@ public class Game extends JPanel {
         );
     }
 
+    // TODO: add highlight after pressing a button with keyboard (i.e. space for resume/back)
     private void createStartMenu() {
         this.startMenu.addButton(new Button(
             new Vector2D(
-                (this.screenSize.getX() - 270) / 2,
-                (this.screenSize.getY() - 63) / 2 - 80
+                (this.screenSize.getX() - 300) / 2,
+                (this.screenSize.getY() - 121) / 2 - 82
             ),
-            new Vector2D(270, 63),
-            "src/sprites/startButton.png",
-            "src/sprites/startButtonPressed.png"
+            new Vector2D(300, 121),
+            "src/sprites/menu/startButton25x11.png",
+            "src/sprites/menu/startButton25x11Highlight.png"
         ));
         this.startMenu.addButton(new Button(
             new Vector2D(
-                (this.screenSize.getX() - 270) / 2,
-                (this.screenSize.getY() - 63) / 2
+                (this.screenSize.getX() - 300) / 2,
+                (this.screenSize.getY() - 121) / 2 + 82
             ),
-            new Vector2D(270, 63),
-            "src/sprites/startButton.png",
-            "src/sprites/startButtonPressed.png"
-        ));
-        this.startMenu.addButton(new Button(
-            new Vector2D(
-                (this.screenSize.getX() - 270) / 2,
-                (this.screenSize.getY() - 63) / 2 + 80
-            ),
-            new Vector2D(270, 63),
-            "src/sprites/startButton.png",
-            "src/sprites/startButtonPressed.png"
+            new Vector2D(300, 121),
+            "src/sprites/menu/exitButton25x11.png",
+            "src/sprites/menu/exitButton25x11Highlight.png"
         ));
     }
 
     private void createPauseMenu() {
         this.pauseMenu.addButton(new Button(
             new Vector2D(
-                (this.screenSize.getX() - 270) / 2,
-                (this.screenSize.getY() - 63) / 2 - 40
+                (this.screenSize.getX() - 372) / 2,
+                (this.screenSize.getY() - 121) / 2 - 82
             ),
-            new Vector2D(270, 63),
-            "src/sprites/startButtonPressed.png",
-            "src/sprites/startButton.png"
+            new Vector2D(372, 121),
+            "src/sprites/menu/resumeButton31x11.png",
+            "src/sprites/menu/resumeButton31x11Highlight.png"
         ));
         this.pauseMenu.addButton(new Button(
             new Vector2D(
-                (this.screenSize.getX() - 270) / 2,
-                (this.screenSize.getY() - 63) / 2 + 40
+                (this.screenSize.getX() - 300) / 2,
+                (this.screenSize.getY() - 121) / 2 + 82
             ),
-            new Vector2D(270, 63),
-            "src/sprites/startButtonPressed.png",
-            "src/sprites/startButton.png"
+            new Vector2D(300, 121),
+            "src/sprites/menu/backButton25x11.png",
+            "src/sprites/menu/backButton25x11Highlight.png"
         ));
     }
 
+    private void createGameOverMenu() { // TODO: add GAME OVER text above button
+        this.gameOverMenu.addButton(new Button(
+            new Vector2D(
+                (this.screenSize.getX() - 300) / 2,
+                (this.screenSize.getY() - 121) / 2 + 82
+            ),
+            new Vector2D(300, 121),
+            "src/sprites/menu/backButton25x11.png",
+            "src/sprites/menu/backButton25x11Highlight.png"
+        ));
+    }
+
+    public Ship getShip() {
+        return this.ship;
+    }
+
     public void start() {
+        this.createShip();
+        this.createSpawner();
+        this.spawner.setActive(true);
+        this.startMenu.setVisibility(true);
+
         this.isRunning = true;
         this.gameLoop.start();
     }
@@ -144,9 +154,11 @@ public class Game extends JPanel {
 
         this.startMenu.draw(g2d);
         this.pauseMenu.draw(g2d);
+        this.gameOverMenu.draw(g2d);
 
         if (this.startMenu.getVisibility() ||
-            this.pauseMenu.getVisibility()) {
+            this.pauseMenu.getVisibility() ||
+            this.gameOverMenu.getVisibility()) {
             g2d.dispose();
             return;
         }
@@ -225,47 +237,86 @@ public class Game extends JPanel {
     }
 
     public void removeDeadObjects() {
-        this.asteroidList.removeIf(a -> a.getPCore().isDead()); // TODO: fiqure out how this works
-        this.bulletList.removeIf(b -> b.getPCore().isDead());
+        this.asteroidList.removeIf(asteroid -> asteroid.getPCore().isDead()); // TODO: fiqure out how this works
+        this.bulletList.removeIf(asteroid -> asteroid.getPCore().isDead());
     }
 
     private void setupGameLoop() {
         this.gameLoop = new Thread(() -> {
             long tickStartTime = System.nanoTime();
             long frameStartTime = System.nanoTime();
+            long fpsStartTime = System.nanoTime();
             long tickDeltaTime = 0;
             long frameDeltaTime = 0;
+            long fpsDeltaTime = 0;
 
-            double pFps = 0;
             double fps = 0;
 
             while (this.isRunning) {
                 long currentTimeNanos = System.nanoTime();
                 tickDeltaTime = currentTimeNanos - tickStartTime;
                 frameDeltaTime = currentTimeNanos - frameStartTime;
+                fpsDeltaTime = currentTimeNanos - fpsStartTime;
 
-                if (frameDeltaTime > 0) {
-                    pFps = fps;
-                    fps = 1 / (frameDeltaTime / (double)1000000000);
-                } else {
-                    fps = FPS_CAP;
+
+                if (fpsDeltaTime >= 1000000000) {
+                    fpsStartTime = System.nanoTime();
+
+                    System.out.printf("FPS: %.0f\n", fps);
                 }
 
                 if (frameDeltaTime >= FRAME_DELAY) {
-                    // System.out.printf("FPS: %.0f\n", fps);
                     frameStartTime = System.nanoTime();
 
-                    int pressedButtonIndex = this.startMenu.getAndResetPressedButtonIndex();
-                    switch (pressedButtonIndex) {
+                    if (frameDeltaTime > 0) {
+                        fps = (double)1000000000 / (frameDeltaTime);
+                    } else {
+                        fps = FPS_CAP;
+                    }
+
+                    int startMenuPressedButtonIndex = this.startMenu.getAndResetPressedButtonIndex();
+                    switch (startMenuPressedButtonIndex) {
                         case 0: {
-                            System.out.printf("i out: %d\n", pressedButtonIndex);
                             System.out.printf("start\n");
+
+                            this.createShip();
+                            this.createSpawner();
+                            this.spawner.setActive(true);
+                            this.startMenu.setVisibility(true);
+
                             this.startMenu.setVisibility(false);
                             break;
                         } case 1: {
-                            System.out.printf("i out: %d\n", pressedButtonIndex);
                             System.out.printf("exit\n");
                             System.exit(0);
+                            break;
+                        }
+                    }
+
+                    int pauseMenuPressedButtonIndex = this.pauseMenu.getAndResetPressedButtonIndex();
+                    switch (pauseMenuPressedButtonIndex) {
+                        case 0: {
+                            System.out.printf("resume\n");
+                            this.pauseMenu.setVisibility(false);
+                            break;
+                        } case 1: {
+                            System.out.printf("back\n");
+
+                            this.asteroidList.clear();
+                            this.bulletList.clear();
+
+                            this.pauseMenu.setVisibility(false);
+                            this.startMenu.setVisibility(true);
+                            break;
+                        }
+                    }
+
+                    int gameOverMenuPressedButtonIndex = this.gameOverMenu.getAndResetPressedButtonIndex();
+                    switch (gameOverMenuPressedButtonIndex) {
+                        case 0: {
+                            System.out.printf("back\n");
+                            this.gameOverMenu.setVisibility(false);
+                            this.startMenu.setVisibility(true);
                             break;
                         }
                     }
@@ -274,7 +325,8 @@ public class Game extends JPanel {
                 }
 
                 if (this.startMenu.getVisibility() ||
-                    this.pauseMenu.getVisibility()) {
+                    this.pauseMenu.getVisibility() ||
+                    this.gameOverMenu.getVisibility()) {
                     continue;
                 }
 
@@ -287,8 +339,12 @@ public class Game extends JPanel {
                     this.handleCollisionBetweenObjects();
 
                     if (this.ship.getPCore().isDead()) {
-                        this.isRunning = false;
                         System.out.printf("game over\n");
+
+                        this.asteroidList.clear();
+                        this.bulletList.clear();
+
+                        this.gameOverMenu.setVisibility(true);
                     }
 
                     this.removeDeadObjects();

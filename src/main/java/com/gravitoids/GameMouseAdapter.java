@@ -11,11 +11,13 @@ public class GameMouseAdapter extends MouseAdapter {
     private JPanel panel;
     private Menu startMenu;
     private Menu pauseMenu;
+    private Menu gameOverMenu;
 
-    public GameMouseAdapter(JPanel panel, Menu startMenu, Menu pauseMenu) {
+    public GameMouseAdapter(JPanel panel, Menu startMenu, Menu pauseMenu, Menu gameOverMenu) {
         this.panel = panel;
         this.startMenu = startMenu;
         this.pauseMenu = pauseMenu;
+        this.gameOverMenu = gameOverMenu;
     }
 
     @Override
@@ -23,8 +25,9 @@ public class GameMouseAdapter extends MouseAdapter {
         this.panel.requestFocusInWindow();
 
         if (event.getButton() == MouseEvent.BUTTON1) {
-            this.startMenu.getPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.pauseMenu.getPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.startMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.pauseMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.gameOverMenu.setPressedButtonIndex(new Vector2D(event.getX(), event.getY()));
         }
     }
 
@@ -33,8 +36,9 @@ public class GameMouseAdapter extends MouseAdapter {
         this.panel.requestFocusInWindow();
 
         if (event.getButton() == MouseEvent.BUTTON1) {
-            this.startMenu.getReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
-            this.pauseMenu.getReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.startMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.pauseMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
+            this.gameOverMenu.setReleasedButtonIndex(new Vector2D(event.getX(), event.getY()));
         }
     }
 }

@@ -47,6 +47,10 @@ public class Button {
         return true;
     }
 
+    public void isBeingPressedOverride(boolean state) {
+        this.isBeingPressed = state;
+    }
+
     public void draw(Graphics2D g2d) {
         if (this.isBeingPressed) {
             g2d.drawImage(this.imagePressed, (int)this.position.getX(), (int)this.position.getY(), null);

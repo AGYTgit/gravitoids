@@ -4,14 +4,16 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class GameKeyAdapter extends KeyAdapter {
-    private Ship ship;
+    private Game game;
     private Menu startMenu;
     private Menu pauseMenu;
+    private Menu gameOverMenu;
 
-    GameKeyAdapter(Ship ship, Menu startMenu, Menu pauseMenu) {
+    GameKeyAdapter(Game game, Menu startMenu, Menu pauseMenu, Menu gameOverMenu) {
+        this.game = game;
         this.startMenu = startMenu;
         this.pauseMenu = pauseMenu;
-        this.ship = ship;
+        this.gameOverMenu = gameOverMenu;
     }
 
     @Override
@@ -20,25 +22,31 @@ public class GameKeyAdapter extends KeyAdapter {
 
         switch (key) {
             case KeyEvent.VK_ESCAPE: {
-                System.out.printf("%b %b\n", this.startMenu.getVisibility(), this.pauseMenu.getVisibility());
+                if (this.gameOverMenu.getVisibility()) {
+                    System.out.printf("back\n");
+                    this.gameOverMenu.pressedButtonIndexOverride(0);
+                    break;
+                }
+
                 if (!this.startMenu.getVisibility()) {
+                    System.out.printf("%s\n", this.pauseMenu.getVisibility() ? "resume" : "pause");
                     this.pauseMenu.setVisibility(!this.pauseMenu.getVisibility());
                 }
                 break;
             } case KeyEvent.VK_SPACE: {
-                this.ship.setShooting(true);
+                this.game.getShip().setShooting(true);
                 break;
             } case KeyEvent.VK_Y: {
-                this.ship.setThrusting(true);
+                this.game.getShip().setThrusting(true);
                 break;
             } case KeyEvent.VK_E: {
-                this.ship.setBraking(true);
+                this.game.getShip().setBraking(true);
                 break;
             } case KeyEvent.VK_O: {
-                this.ship.setRotatingCCW(true);
+                this.game.getShip().setRotatingCCW(true);
                 break;
             } case KeyEvent.VK_U: {
-                this.ship.setRotatingCW(true);
+                this.game.getShip().setRotatingCW(true);
                 break;
             }
         }
@@ -50,19 +58,19 @@ public class GameKeyAdapter extends KeyAdapter {
 
         switch (key) {
             case KeyEvent.VK_SPACE: {
-                this.ship.setShooting(false);
+                this.game.getShip().setShooting(false);
                 break;
             } case KeyEvent.VK_Y: {
-                this.ship.setThrusting(false);
+                this.game.getShip().setThrusting(false);
                 break;
             } case KeyEvent.VK_E: {
-                this.ship.setBraking(false);
+                this.game.getShip().setBraking(false);
                 break;
             } case KeyEvent.VK_O: {
-                this.ship.setRotatingCCW(false);
+                this.game.getShip().setRotatingCCW(false);
                 break;
             } case KeyEvent.VK_U: {
-                this.ship.setRotatingCW(false);
+                this.game.getShip().setRotatingCW(false);
                 break;
             }
         }
