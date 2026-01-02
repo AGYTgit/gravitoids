@@ -11,7 +11,7 @@ public class Weapon {
     private final int damage;
     private final int fireRate;
     private final int maxAmma;
-    private int currentAmma;
+    private int currentAmmo;
     private int bulletRadius;
     private ArrayList<Bullet> bulletList;
 
@@ -22,7 +22,7 @@ public class Weapon {
         this.damage = damage;
         this.fireRate = fireRate;
         this.maxAmma = maxAmma;
-        this.currentAmma = maxAmma;
+        this.currentAmmo = maxAmma;
         this.bulletRadius = bulletRadius;
         this.bulletList = bulletList;
     }
@@ -31,14 +31,21 @@ public class Weapon {
         this.screenSize = screenSize;
     }
 
+    public int getAmmo() {
+        return this.currentAmmo;
+    }
+
     public void shoot(PCore shipPCore, int shipRotation) {
+        if (currentAmmo <= 0) {
+            return;
+        }
         System.out.printf("shoot\n");
         this.addBullet(shipPCore, shipRotation);
-        this.currentAmma--;
+        this.currentAmmo--;
     }
 
     public void reload() {
-        this.currentAmma = this.maxAmma;
+        this.currentAmmo = this.maxAmma;
     }
 
     private void addBullet(PCore shipPCore, int shipRotation) {

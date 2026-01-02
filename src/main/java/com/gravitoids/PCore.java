@@ -52,6 +52,10 @@ public class PCore {
         return this.radius;
     }
 
+    public int getHealth() {
+        return this.health;
+    }
+
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
         this.calculateDespawnDistance();

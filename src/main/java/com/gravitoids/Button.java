@@ -64,6 +64,5 @@ public class Button {
             return;
         }
         g2d.drawImage(this.image, (int)this.position.getX(), (int)this.position.getY(), null);
-
     }
 }

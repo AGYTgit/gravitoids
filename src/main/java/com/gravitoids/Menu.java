@@ -7,6 +7,7 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
 public class Menu {
     private ArrayList<Button> buttonList = new ArrayList<Button>();
+    private ArrayList<MenuImage> imageList = new ArrayList<MenuImage>();
     private boolean isVisible = false;
     private int pressedButtonIndex = -1;
 
@@ -22,10 +23,17 @@ public class Menu {
         for (int i = 0; i < this.buttonList.size() && this.buttonList.get(i) != null; ++i) {
             this.buttonList.get(i).updateScreenSize(screenSize);
         }
+        for (int i = 0; i < this.imageList.size() && this.imageList.get(i) != null; ++i) {
+            this.imageList.get(i).updateScreenSize(screenSize);
+        }
     }
 
     public void addButton(Button button) {
         this.buttonList.add(button);
+    }
+
+    public void addImage(MenuImage image) {
+        this.imageList.add(image);
     }
 
     public void checkForButtonPress(Vector2D mousePos) {
@@ -83,6 +91,10 @@ public class Menu {
 
         for (int i = 0; i < this.buttonList.size() && this.buttonList.get(i) != null; ++i) {
             this.buttonList.get(i).draw(g2d);
+        }
+
+        for (int i = 0; i < this.imageList.size() && this.imageList.get(i) != null; ++i) {
+            this.imageList.get(i).draw(g2d);
         }
     }
 }

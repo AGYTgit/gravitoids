@@ -24,6 +24,9 @@ public class Ship {
     private ArrayList<Bullet> bulletList;
     private static Image shipImg = Toolkit.getDefaultToolkit().createImage("src/sprites/ship.png");
 
+    private ResourceBar hpBar;
+    private ResourceBar ammoBar;
+
     public Ship(Vector2D screenSize, PCore pCore, Vector2D size, int rotation, double thrustStrength, ArrayList<Bullet> bulletList) {
         this.screenSize = screenSize;
         this.pCore = pCore;
@@ -34,6 +37,8 @@ public class Ship {
         this.shipImg = this.shipImg.getScaledInstance((int)this.size.getX(), (int)this.size.getY(), 0);
 
         this.createWeapon();
+        this.createHpBar();
+        this.createAmmoBar();
     }
 
     public PCore getPCore() {
@@ -44,6 +49,8 @@ public class Ship {
         this.screenSize = screenSize;
         this.pCore.updateScreenSize(screenSize);
         this.weapon.updateScreenSize(screenSize);
+        this.hpBar.updateScreenSize(screenSize);
+        this.ammoBar.updateScreenSize(screenSize);
     }
 
     public void setShooting(boolean state) {
@@ -93,6 +100,9 @@ public class Ship {
         }
 
         this.pCore.move();
+
+        this.hpBar.update(this.pCore.getHealth());
+        this.ammoBar.update(this.weapon.getAmmo());
     }
 
     public void draw(Graphics2D g2d) {
@@ -111,6 +121,9 @@ public class Ship {
         g2d.drawImage(this.shipImg, drawX, drawY, null);
 
         g2d.setTransform(originalTransform);
+
+        this.hpBar.draw(g2d);
+        this.ammoBar.draw(g2d);
     }
 
     private void createWeapon() {
@@ -122,6 +135,32 @@ public class Ship {
             10,                  // maxAmma
             2,                   // bulletRadius
             this.bulletList      // bulletList
+        );
+    }
+
+    private void createHpBar() {
+        this.hpBar = new ResourceBar(
+            this.screenSize,                                         // screenSize
+            new Vector2D(3, (-1) * 3),                               // positionOffset
+            new Vector2D(10, 10),                                    // size
+            new Vector2D(8, 8),                                      // cellSize
+            3,                                                       // sizeMultiplier
+            this.pCore.getHealth(),                                  // length
+            "src/sprites/hpBar/bg10x10.png",                         // bgImagePath
+            "src/sprites/hpBar/hpCell8x8.png"                        // cellImagePath
+        );
+    }
+
+    private void createAmmoBar() {
+        this.ammoBar = new ResourceBar(
+            this.screenSize,                                         // screenSize
+            new Vector2D(3, (-1) * (3 + 11)),                        // positionOffset
+            new Vector2D(10, 10),                                    // size
+            new Vector2D(8, 8),                                      // cellSize
+            3,                                                       // sizeMultiplier
+            this.weapon.getAmmo(),                                   // length
+            "src/sprites/hpBar/bg10x10.png",                         // bgImagePath
+            "src/sprites/hpBar/hpCell8x8.png"                        // cellImagePath
         );
     }
 

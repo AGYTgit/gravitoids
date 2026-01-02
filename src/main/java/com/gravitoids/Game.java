@@ -157,13 +157,20 @@ public class Game extends JPanel {
         ));
     }
 
-    private void createGameOverMenu() { // TODO: add GAME OVER text above button
+    private void createGameOverMenu() {
         this.gameOverMenu.addButton(new Button(
             this.screenSize,
             new Vector2D(0, 82), // positionOffset
             new Vector2D(300, 121), // size
             "src/sprites/menu/backButton25x11.png",
             "src/sprites/menu/backButton25x11Highlight.png"
+        ));
+
+        this.gameOverMenu.addImage(new MenuImage(
+            this.screenSize,                           // screenSize
+            new Vector2D(0, (-1) * 82),                // positionOffset
+            new Vector2D(480, 100),                    // size
+            "src/sprites/menu/gameOverImage40x10.png"  // imagePath
         ));
     }
 
