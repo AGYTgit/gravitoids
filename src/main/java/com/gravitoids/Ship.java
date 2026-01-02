@@ -147,6 +147,7 @@ public class Ship {
             new Vector2D(10, 10),                                    // size
             new Vector2D(8, 8),                                      // cellSize
             3,                                                       // sizeMultiplier
+            0,                                                       // horizontalOffset
             this.pCore.getHealth(),                                  // length
             "src/sprites/hpBar/bg10x10.png",                         // bgImagePath
             "src/sprites/hpBar/hpCell8x8.png"                        // cellImagePath
@@ -160,6 +161,7 @@ public class Ship {
             new Vector2D(10, 10),                                    // size
             new Vector2D(8, 8),                                      // cellSize
             3,                                                       // sizeMultiplier
+            0,                                                       // horizontalOffset
             this.weapon.getAmmo(),                                   // length
             "src/sprites/hpBar/bg10x10.png",                         // bgImagePath
             "src/sprites/hpBar/hpCell8x8.png"                        // cellImagePath

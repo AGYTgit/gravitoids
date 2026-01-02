@@ -16,19 +16,21 @@ public class ResourceBar {
     private Vector2D cellSize;
     private int sizeMultiplier;
 
+    private int horizontalOffset;
+
     private int length;
     private int currentLength;
 
     private Image bgImage;
     private Image cellImage;
 
-    // TODO: add horizontal offset instead of using size difference
-    public ResourceBar(Vector2D screenSize, Vector2D positionOffset, Vector2D bgSize, Vector2D cellSize, int sizeMultiplier, int length, String bgImagePath, String cellImagePath) {
+    public ResourceBar(Vector2D screenSize, Vector2D positionOffset, Vector2D bgSize, Vector2D cellSize, int sizeMultiplier, int horizontalOffset, int length, String bgImagePath, String cellImagePath) {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;
         this.bgSize = bgSize;
         this.cellSize = cellSize;
         this.sizeMultiplier = sizeMultiplier;
+        this.horizontalOffset = horizontalOffset;
         this.length = length;
         this.currentLength = length;
         this.calculatePosition();
@@ -63,12 +65,12 @@ public class ResourceBar {
 
     public void draw(Graphics2D g2d) {
         for (int i = 0; i < this.length; ++i) {
-            int bgPosX = (int)(this.position.getX() + i * this.bgSize.getX() * this.sizeMultiplier - this.sizeMultiplier);
+            int bgPosX = (int)(this.position.getX() + i * (this.bgSize.getX() + this.horizontalOffset) * this.sizeMultiplier );
             int bgPosY = (int)this.position.getY();
             g2d.drawImage(this.bgImage, bgPosX, bgPosY, null);
         }
         for (int i = 0; i < this.currentLength; ++i) {
-            int cellPosX = (int)(this.position.getX() + ((this.bgSize.getY() - this.cellSize.getY()) / 2 + i * this.bgSize.getX()) * this.sizeMultiplier - this.sizeMultiplier);
+            int cellPosX = (int)(this.position.getX() + ((this.bgSize.getY() - this.cellSize.getY()) / 2 + i * (this.bgSize.getX() + this.horizontalOffset)) * this.sizeMultiplier);
             int cellPosY = (int)(this.position.getY() + (this.bgSize.getY() - this.cellSize.getY()) / 2 * this.sizeMultiplier);
             g2d.drawImage(this.cellImage, cellPosX, cellPosY, null);
         }
