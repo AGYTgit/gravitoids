@@ -89,7 +89,7 @@ public class Ship {
 
         if (this.isShooting) {
             this.shoot();
-            this.isShooting = true;
+            this.isShooting = false;
         }
 
         this.pCore.move();

@@ -79,35 +79,21 @@ public class AsteroidSpawner {
             this.screenSize.getY() / 2
         ));
 
-        int asteroidType = this.r.nextInt(10);
-        if (asteroidType == 0) {
-            this.asteroidList.add(new Asteroid(new PCore(
-                this.screenSize,
-                ObjectType.ASTEROID,
-                position,
-                velocity,
-                500,
-                24,
-                0.5,
-                true,
-                PCoreSimulationStates.FULL,
-                2,
-                2
-            )));
-        } else {
-            this.asteroidList.add(new Asteroid(new PCore(
-                this.screenSize,
-                ObjectType.ASTEROID,
-                position,
-                velocity,
-                200,
-                12,
-                0.5,
-                true,
-                PCoreSimulationStates.FULL,
-                1,
-                1
-            )));
-        }
+
+        int size = this.r.nextInt(15, 30);
+
+        this.asteroidList.add(new Asteroid(new PCore(
+            this.screenSize,                             // screenSize
+            ObjectType.ASTEROID,                         // type
+            position,                                    // position
+            velocity.scalarMultiply(15 / (double)size),  // velocity
+            size ^ 2,                                    // mass
+            size,                                        // radius
+            0.5,                                         // gravityResistance
+            true,                                        // isCollision
+            PCoreSimulationStates.FULL,                  // simulationState
+            (size - 14) / 4,                             // health
+            (size - 14) / 4                              // damage
+        )));
     }
 }
