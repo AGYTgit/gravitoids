@@ -99,6 +99,8 @@ public class Ship {
             this.isShooting = false;
         }
 
+        this.weapon.update();
+
         this.pCore.move();
 
         this.hpBar.update(this.pCore.getHealth());

@@ -22,6 +22,7 @@ public class ResourceBar {
     private Image bgImage;
     private Image cellImage;
 
+    // TODO: add horizontal offset instead of using size difference
     public ResourceBar(Vector2D screenSize, Vector2D positionOffset, Vector2D bgSize, Vector2D cellSize, int sizeMultiplier, int length, String bgImagePath, String cellImagePath) {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;

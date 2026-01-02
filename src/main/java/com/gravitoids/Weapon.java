@@ -10,42 +10,65 @@ public class Weapon {
     private Vector2D positionOffset;
     private final int damage;
     private final int fireRate;
-    private final int maxAmma;
+    private final int maxAmmo;
     private int currentAmmo;
     private int bulletRadius;
     private ArrayList<Bullet> bulletList;
 
+    private long reloadTimeMs = 1000;
+    private long reloadStartTimeMs = 0;
+
     // TODO: implement ammo and firerate logic
-    public Weapon(Vector2D screenSize, Vector2D positionOffset, int damage, int fireRate, int maxAmma, int bulletRadius, ArrayList<Bullet> bulletList) {
+    public Weapon(Vector2D screenSize, Vector2D positionOffset, int damage, int fireRate, int maxAmmo, int bulletRadius, ArrayList<Bullet> bulletList) {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;
         this.damage = damage;
         this.fireRate = fireRate;
-        this.maxAmma = maxAmma;
-        this.currentAmmo = maxAmma;
+        this.maxAmmo = maxAmmo;
+        this.currentAmmo = maxAmmo;
         this.bulletRadius = bulletRadius;
         this.bulletList = bulletList;
-    }
-
-    public void updateScreenSize(Vector2D screenSize) {
-        this.screenSize = screenSize;
     }
 
     public int getAmmo() {
         return this.currentAmmo;
     }
 
-    public void shoot(PCore shipPCore, int shipRotation) {
-        if (currentAmmo <= 0) {
+    public void updateScreenSize(Vector2D screenSize) {
+        this.screenSize = screenSize;
+    }
+
+    public void update() {
+        if (this.currentAmmo > 0) {
             return;
         }
+
+        if (this.reloadStartTimeMs + this.reloadTimeMs > System.currentTimeMillis()) {
+            return;
+        }
+
+        System.out.printf("reload: %d %d\n", this.reloadStartTimeMs + this.reloadTimeMs, System.currentTimeMillis());
+
+        this.currentAmmo = this.maxAmmo;
+    }
+
+    public void shoot(PCore shipPCore, int shipRotation) {
+        if (this.currentAmmo <= 0) {
+            return;
+        }
+
         System.out.printf("shoot\n");
         this.addBullet(shipPCore, shipRotation);
         this.currentAmmo--;
+
+        if (this.currentAmmo <= 0) {
+            this.reloadStartTimeMs = System.currentTimeMillis();
+            System.out.printf("%d\n", this.reloadStartTimeMs);
+        }
     }
 
     public void reload() {
-        this.currentAmmo = this.maxAmma;
+        this.currentAmmo = this.maxAmmo;
     }
 
     private void addBullet(PCore shipPCore, int shipRotation) {
