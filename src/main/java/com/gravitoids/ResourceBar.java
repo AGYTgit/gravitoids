@@ -6,6 +6,9 @@ import java.awt.Toolkit;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+/**
+ * Represents a GUI bar with variable length for displaying resources.
+ */
 public class ResourceBar {
     private Vector2D screenSize;
 
@@ -24,6 +27,18 @@ public class ResourceBar {
     private Image bgImage;
     private Image cellImage;
 
+    /**
+     * Creates a new MenuImage.
+     * @param screenSize       [Vector2D] Current size of the game window.
+     * @param positionOffset   [Vector2D] Relative offset from the bottom left corner of the game window.
+     * @param bgSize           [Vector2D] Background image's size.
+     * @param cellSize         [Vector2D] Cell image's size.
+     * @param sizeMultiplier   [int] Size multiplier for images (and positionOffset).
+     * @param horizontalOffset [int] How much should each cell (segment) of the bar be moved relative to the previous one.
+     * @param length           [int] Bar's length.
+     * @param bgImagePath      [String] Relative path to the background's image.
+     * @param cellImagePath    [String] Relative path to the cell's image.
+     */
     public ResourceBar(Vector2D screenSize, Vector2D positionOffset, Vector2D bgSize, Vector2D cellSize, int sizeMultiplier, int horizontalOffset, int length, String bgImagePath, String cellImagePath) {
         this.screenSize = screenSize;
         this.positionOffset = positionOffset;
@@ -46,23 +61,27 @@ public class ResourceBar {
         );
     }
 
+    /**
+     * Updates screenSize and recalculates the position.
+     * @param screenSize [Vector2D] The new screenSize.
+     */
     public void updateScreenSize(Vector2D screenSize) {
         this.screenSize = screenSize;
         this.calculatePosition();
     }
 
+    /**
+     * Updates the currentLength.
+     * @param value [int] The new length.
+     */
     public void update(int value) {
         this.currentLength = value;
     }
 
-    public void addResource(int value) {
-        int newLength = this.currentLength + value;
-        if (newLength > length || newLength < 0) {
-            return;
-        }
-        this.currentLength += newLength;
-    }
-
+    /**
+     * Draws the bar.
+     * @param g2d [Graphics2D] Graphics context that the bar is drawn on.
+     */
     public void draw(Graphics2D g2d) {
         for (int i = 0; i < this.length; ++i) {
             int bgPosX = (int)(this.position.getX() + i * (this.bgSize.getX() + this.horizontalOffset) * this.sizeMultiplier );
@@ -76,6 +95,10 @@ public class ResourceBar {
         }
     }
 
+    /**
+     * Calculates the position.
+     * Used when the button is created and after screenSize changes.
+     */
     private void calculatePosition() {
         this.position = new Vector2D(
             this.positionOffset.getX() * this.sizeMultiplier,

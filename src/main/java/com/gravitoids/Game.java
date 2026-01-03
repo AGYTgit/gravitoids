@@ -9,6 +9,9 @@ import java.util.ArrayList;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
+/**
+ * The game panel which extends the JPanel and contains the main game logic.
+ */
 public class Game extends JPanel {
     private Thread gameLoop;
     private boolean isRunning = false;
@@ -32,6 +35,10 @@ public class Game extends JPanel {
     private final Menu pauseMenu = new Menu();
     private final Menu gameOverMenu = new Menu();
 
+    /**
+     * Creates and starts a new Game.
+     * @param screenSize [Vector2D] The screenSize used for centering GUI elements as well as spawning and despawning game components.
+     */
     public Game(Vector2D screenSize) {
         this.screenSize = screenSize;
 
@@ -42,22 +49,32 @@ public class Game extends JPanel {
         this.createPauseMenu();
         this.createGameOverMenu();
 
-        this.addMouseListener(new GameMouseAdapter(this, this.startMenu, this.pauseMenu, this.gameOverMenu));
+        this.addMouseListener(new GameMouseAdapter(this.startMenu, this.pauseMenu, this.gameOverMenu));
         this.addKeyListener(new GameKeyAdapter(this, this.startMenu, this.pauseMenu, this.gameOverMenu));
 
         this.setupGameLoop();
         this.start();
     }
 
+    /**
+     * Gets the ship, used in GameKeyAdapter for player controls.
+     */
     public Ship getShip() {
         return this.ship;
     }
 
+    /**
+     * Updates newScreenSize attribute and sets a flag shouldUpdateScreenSize to true, which if true, will update the screenSize to newScreenSize on the next frame.
+     * @param screenSize [Vector2D] The new screenSize.
+     */
     public void requestUpdateScreenSize(Vector2D screenSize) {
         this.newScreenSize = screenSize;
         this.shouldUpdateScreenSize = true;
     }
 
+    /**
+     * Creates Ship and AsteroidSpawner, sets AsteroidSpawner to active and startMenu to visible, also sets the isRunning flag to true and starts the gameLoop Thread.
+     */
     public void start() {
         this.createShip();
         this.createSpawner();
@@ -68,6 +85,10 @@ public class Game extends JPanel {
         this.gameLoop.start();
     }
 
+    /**
+     * Overrides the paintComponent form JPanel to tell it's Ship, Asteroids, Bullets and Menus to draw themselves.
+     * @param g [Graphics] Graphics context passed to all game objects for them to draw themselves on it.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -105,10 +126,9 @@ public class Game extends JPanel {
         double shipCollisionManifoldRadius = 8;
         double shipGravitiResistance = 0.5;
         boolean shipIsCollision = true;
-        PCoreSimulationStates shipPCoreSimulationState = PCoreSimulationStates.PULL_ONLY;
+        PCoreSimulationStates shipPCoreSimulationState = PCoreSimulationStates.FULL;
         int shipHealth = 5;
-        int shipDamage = 10;
-        PCore shipPCore = new PCore(this.screenSize, ObjectType.SHIP, shipPosition, shipVelocity, shipMass, shipCollisionManifoldRadius, shipGravitiResistance, shipIsCollision, shipPCoreSimulationState, shipHealth, shipDamage);
+        PCore shipPCore = new PCore(this.screenSize, ObjectType.SHIP, shipPosition, shipVelocity, shipMass, shipCollisionManifoldRadius, shipGravitiResistance, shipIsCollision, shipPCoreSimulationState, shipHealth);
 
         int shipRotation = 270;
         double shipThrustStrenght = 0.1;
@@ -117,53 +137,53 @@ public class Game extends JPanel {
 
     private void createSpawner() {
         this.spawner = new AsteroidSpawner(
-            this.screenSize,
-            this.asteroidList,
-            4
+            this.screenSize,    // screenSize
+            this.asteroidList,  // asteroidList
+            4                   // initialVelocityMultiplier
         );
     }
 
     private void createStartMenu() {
         this.startMenu.addButton(new Button(
-            this.screenSize,
-            new Vector2D(0, (-1) * 82), // positionOffset
-            new Vector2D(300, 121),
-            "src/sprites/menu/startButton25x11.png",
-            "src/sprites/menu/startButton25x11Highlight.png"
+            this.screenSize,                                  // screenSize
+            new Vector2D(0, (-1) * 82),                       // positionOffset
+            new Vector2D(300, 121),                           // size
+            "src/sprites/menu/startButton25x11.png",          // imagePath
+            "src/sprites/menu/startButton25x11Highlight.png"  // imagePressedPath
         ));
         this.startMenu.addButton(new Button(
-            this.screenSize,
-            new Vector2D(0, 82), // positionOffset
-            new Vector2D(300, 121),
-            "src/sprites/menu/exitButton25x11.png",
-            "src/sprites/menu/exitButton25x11Highlight.png"
+            this.screenSize,                                 // screenSize
+            new Vector2D(0, 82),                             // positionOffset
+            new Vector2D(300, 121),                          // size
+            "src/sprites/menu/exitButton25x11.png",          // imagePath
+            "src/sprites/menu/exitButton25x11Highlight.png"  // imagePressedPath
         ));
     }
 
     private void createPauseMenu() {
         this.pauseMenu.addButton(new Button(
-            this.screenSize,
-            new Vector2D(0, (-1) * 82), // positionOffset
-            new Vector2D(372, 121),
-            "src/sprites/menu/resumeButton31x11.png",
-            "src/sprites/menu/resumeButton31x11Highlight.png"
+            this.screenSize,                                   // screenSize
+            new Vector2D(0, (-1) * 82),                        // positionOffset
+            new Vector2D(372, 121),                            // size
+            "src/sprites/menu/resumeButton31x11.png",          // imagePath
+            "src/sprites/menu/resumeButton31x11Highlight.png"  // imagePressedPath
         ));
         this.pauseMenu.addButton(new Button(
-            this.screenSize,
-            new Vector2D(0, 82), // positionOffset
-            new Vector2D(300, 121),
-            "src/sprites/menu/backButton25x11.png",
-            "src/sprites/menu/backButton25x11Highlight.png"
+            this.screenSize,                                 // screenSize
+            new Vector2D(0, 82),                             // positionOffset
+            new Vector2D(300, 121),                          // size
+            "src/sprites/menu/backButton25x11.png",          // imagePath
+            "src/sprites/menu/backButton25x11Highlight.png"  // imagePressedPath
         ));
     }
 
     private void createGameOverMenu() {
         this.gameOverMenu.addButton(new Button(
-            this.screenSize,
-            new Vector2D(0, 82), // positionOffset
-            new Vector2D(300, 121), // size
-            "src/sprites/menu/backButton25x11.png",
-            "src/sprites/menu/backButton25x11Highlight.png"
+            this.screenSize,                                 // screenSize
+            new Vector2D(0, 82),                             // positionOffset
+            new Vector2D(300, 121),                          // size
+            "src/sprites/menu/backButton25x11.png",          // imagePath
+            "src/sprites/menu/backButton25x11Highlight.png"  // imagePressedPath
         ));
 
         this.gameOverMenu.addImage(new MenuImage(
