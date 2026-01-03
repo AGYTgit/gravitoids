@@ -195,7 +195,7 @@ public class Ship {
     private void createHpBar() {
         this.hpBar = new ResourceBar(
             this.screenSize,                   // screenSize
-            new Vector2D(3, (-1) * 3),         // positionOffset
+            new Vector2D(3, (-1) * (3 + 11)),  // positionOffset
             new Vector2D(10, 10),              // size
             new Vector2D(8, 8),                // cellSize
             3,                                 // sizeMultiplier
@@ -211,15 +211,15 @@ public class Ship {
      */
     private void createAmmoBar() {
         this.ammoBar = new ResourceBar(
-            this.screenSize,                   // screenSize
-            new Vector2D(3, (-1) * (3 + 11)),  // positionOffset
-            new Vector2D(10, 10),              // size
-            new Vector2D(8, 8),                // cellSize
-            3,                                 // sizeMultiplier
-            0,                                 // horizontalOffset
-            this.weapon.getAmmo(),             // length
-            "src/sprites/hpBar/bg10x10.png",   // bgImagePath
-            "src/sprites/hpBar/hpCell8x8.png"  // cellImagePath
+            this.screenSize,                       // screenSize
+            new Vector2D(3, (-1) * 3),      // positionOffset
+            new Vector2D(10, 10),                  // size
+            new Vector2D(8, 8),                    // cellSize
+            3,                                     // sizeMultiplier
+            0,                                     // horizontalOffset
+            this.weapon.getAmmo(),                 // length
+            "src/sprites/ammoBar/bg10x10.png",     // bgImagePath
+            "src/sprites/ammoBar/ammoCell8x8.png"  // cellImagePath
         );
     }
 
