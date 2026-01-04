@@ -68,7 +68,6 @@ public class Asteroid {
         g2d.drawImage(this.asteroidImg, drawX, drawY, null);
     }
 
-    // BUG: wrong size for the smallest asteroid
     private void updateSize() {
         if (this.pCore.getHealth() == this.previousHealth || this.pCore.isDead()) {
             return;

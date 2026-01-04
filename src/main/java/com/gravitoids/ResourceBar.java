@@ -74,8 +74,8 @@ public class ResourceBar {
      * Updates the currentLength.
      * @param value [int] The new length.
      */
-    public void update(int value) {
-        this.currentLength = value;
+    public void update(int length) {
+        this.currentLength = length;
     }
 
     /**
