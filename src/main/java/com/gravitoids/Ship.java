@@ -155,6 +155,7 @@ public class Ship {
      * @param g2d [Graphics2D] Graphics context on which the ship is drawn, also passed down to the hpBar and ammoBar draw methods.
      */
     public void draw(Graphics2D g2d) {
+        // --- This logic for rotating the g2d, drawing to it and resetting it is from AI ---  
         AffineTransform originalTransform = g2d.getTransform();
 
         double centerX = this.pCore.getPosition().getX();
@@ -170,6 +171,7 @@ public class Ship {
         g2d.drawImage(this.shipImg, drawX, drawY, null);
 
         g2d.setTransform(originalTransform);
+        // --- end ---
 
         this.hpBar.draw(g2d);
         this.ammoBar.draw(g2d);
