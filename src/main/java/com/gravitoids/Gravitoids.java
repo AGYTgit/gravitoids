@@ -68,4 +68,5 @@ public class Gravitoids {
 
         frame.setLocation(newX, newY);
     }
+    // -- end ---
 }
