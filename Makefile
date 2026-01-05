@@ -12,4 +12,4 @@ createRedistributable:
 	rm -r redistributable/game/
 
 run:
-	java -jar redistributable/gravitoids.jar
+	java -jar target/gravitoids-1.0.0-SNAPSHOT.jar
