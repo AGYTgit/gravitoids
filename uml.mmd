@@ -1,77 +1,173 @@
 ---
 config:
   theme: dark
-  class:
-    hideEmptyMembersBox: true
   layout: elk
-  look: neo
+  look: classic
 ---
 classDiagram
+    class Gravitoids {
+	    +main(String[] args)
+    }
 
-class Gravitoids {}
+    class Game {
+	    +new(Vector2D screenSize)
+	    +getShip() Ship
+	    +requestUpdateScreenSize(Vector2D screenSize)
+	    +start()
+	    #paintComponent(Graphics g)
+    }
 
-class Game {
-    +new() Game
-    +start() void
-    +pause() void
-    +resume() void
-}
+    class Ship {
+	    +new(Vector2D screenSize, PCore pCore, Vector2D size, int rotation, double thrustStrength, ArrayList bulletList)
+	    +getPCore() PCore
+	    +updateScreenSize(Vector2D screenSize)
+	    +setShooting(boolean state)
+	    +setThrusting(boolean state)
+	    +setBraking(boolean state)
+	    +setRotatingCW(boolean state)
+	    +setRotatingCCW(boolean state)
+	    +update()
+	    +draw(Graphics2D g2d)
+    }
 
-class Asteroid {
-    +new(int health) Asteroid
-    +getPCore() PCore
-    +update() void
-    +draw(Graphics2D g2d) void
-}
+    class Weapon {
+	    +new(Vector2D screenSize, int damage, int fireRate, int maxAmmo, int bulletRadius, ARrayList bulletList)
+	    +getAmmo() int
+	    +updateScreenSize(Vector2D screenSize)
+	    +update()
+	    +shoot(PCore shipPCore, int shipRotation)
+    }
 
-class Ship {
-    +new(int health) Player
-    +getPCore() PCore
-    +update() void
-    +draw(Graphics2D g2d) void
-    +setThrust(boolean state) void
-    +setBrake(boolean state) void
-    +setRotatingCW(boolean state) void
-    +setRotatingCCW(boolean state) void
-    +shoot(int weaponIndex) void
-    +reload(int weaponIndex) void
-}
+    class Bullet {
+	    +new(PCore pCore)
+	    +getPCore() PCore
+	    +updateScreenSize(Vector2D screenSize)
+	    +update()
+	    +draw(Graphics2D g2d)
+    }
 
-class Weapon {
-    +new(PCore pCore) void
-    +draw(Graphics2D g2d) void
-    +shoot() void
-    +reload() void
-}
+    class Asteroid {
+	    +new(PCore pCore, int[] asteroidSizesArr)
+	    +getPCore() PCore
+	    +updateScreenSize(Vector2D screenSize)
+	    +update()
+	    +draw(Graphics2D g2d)
+    }
 
-class Bullet {
-    +new(PCore pCore) Bullet
-    +getPCore() PCore
-    +update() void
-    +draw(Graphics2D g2d) void
-}
+    class AsteroidSpawner {
+	    +new(Vector2D screenSize, ArrayList asteroidList, double initialVelocityMultiplier)
+	    +updateScreenSize(Vector2D screenSize)
+	    +setActive(boolean state)
+	    +update()
+    }
 
-class PCore {
-    +new(Vector2D position, Vector2D velocity, double mass, double radius, boolean simulate) PCore
-    +move() void
-    +applyDrap(double drag) void
-    +applyGravityFrom(PCore pCore) void
-    +handleCollisionFrom(PCore pCore) void
-    +getPosition() Vector2D
-    +setPosition(Vector2D position) void
-    +getVelocity() Vector2D
-    +setVelocity(Vector2D velocity) void
-    +getMass() double
-    +getRadius() double
-    +isSimulated() boolean
-}
+    class PCore {
+	    +new(Vector2D screenSize, ObjectType type, Vector2D position, Vector2D velocity, double mass, double radius, double gravityResistance, boolean isCollision, PCoreSimulationStates simulationState, int health)
+	    +getPosition() Vector2D
+	    +getVelocity() Vector2D
+	    +getRadius() double
+	    +setRadius(double radius)
+	    +setMass(double mass)
+	    +getHealth() int
+	    +updateScreenSize(Vector2D screenSize)
+	    +addVelocity(Vector2D velocity)
+	    +isDead() boolean
+	    +move()
+	    +applyDrag(double dragMag)
+	    +applyGForceFrom(PCore targetPCore)
+	    +handleCollisionFrom(PCore targetPCore) boolean
+    }
 
-Gravitoids *-- Game
-Game *-- Ship
-Game *-- "0..*" Asteroid
-Ship *-- "2" Weapon
-Weapon --> "0..*" Bullet
-Asteroid *-- PCore
-Ship *-- PCore
-Weapon --> PCore
-Bullet *-- PCore
+    class GameKeyAdapter {
+	    +new(Game game, Menu startMenu, Menu pauseMenu, Menu gameOverMenu)
+	    +keyPressed(KeyEvent e)
+	    +keyReleased(KeyEvent e)
+    }
+
+    class GameMouseAdapter {
+	    +new(Menu startMenu, Menu pauseMenu, Menu gameOverMenu)
+	    +mousePressed(MouseEvent e)
+	    +mouseReleased(MouseEvent e)
+    }
+
+    class Menu {
+	    +getVisibility() boolean
+	    +setVisibility(boolean state)
+	    +updateScreenSize(Vector2D screenSize)
+	    +addButton(Button button)
+	    +addImage(MenuImage image)
+	    +checkForButtonPress(Vector2D mousePos)
+	    +checkForButtonRelease(Vector2D mousePos)
+	    +pressButtonAt(int index)
+	    +releaseButtonAt(int index)
+	    +getAndResetPressedButtonIndex() int
+	    +draw(Graphics2D g2d)
+    }
+
+    class Button {
+	    +new(Vector2D screenSize, Vector2D positionOffset, Vector2D size, String imagePath, String imagePressedPath)
+	    +requestUpdateScreenSize(Vector2D screenSize)
+	    +wasPressed(Vector2D mousePos) boolean
+	    +wasReleased(Vector2D mousePos) boolean
+	    +isBeingPressedOverride(boolean state)
+	    +draw(Graphics2D g2d)
+    }
+
+    class MenuImage {
+	    +new(Vector2D screenSize, Vector2D positionOffset, Vector2D size, String imagePath)
+	    +requestUpdateScreenSize(Vector2D screenSize)
+	    +draw(Graphics2D g2d)
+    }
+
+    class ResourceBar {
+	    +new(Vector2D screenSize, Vector2D positionOffset, Vector2D bgSize, Vector2D cellSize, int sizeMultiplier, int horizontalOffset, int length, String bgImagePath, String cellImagePath)
+	    +updateScreenSize(Vector2D screenSize)
+	    +update(int length)
+	    +draw(Graphics2D g2d)
+    }
+
+    class ObjectType {
+        <<Enum>>
+        SHIP
+        ASTEROID
+        BULLET
+    }
+
+    class PCoreSimulationStates {
+        <<Enum>>
+        FULL
+        NO_PULL
+        PULL_ONLY
+        STATIONARY
+    }
+
+    Gravitoids *-- Game : contains
+
+    Game *-- AsteroidSpawner : contains
+    Game *-- "3" Menu : contains
+    Game *-- GameKeyAdapter : contains
+    Game *-- GameMouseAdapter : contains
+
+    Game o-- Ship : manages
+    Game o-- "*" Bullet : manages collection
+    Game o-- "*" Asteroid : manages collection
+
+    Ship *-- PCore : contains
+    Ship *-- Weapon : contains
+    Ship *-- "2" ResourceBar : contains
+    
+    Weapon o-- Bullet : populates shared list
+
+    Asteroid *-- PCore : contains
+    Bullet *-- PCore : contains
+
+    PCore *-- ObjectType : contains
+    PCore *-- PCoreSimulationStates : contains
+
+    AsteroidSpawner o-- Asteroid : populates shared list
+
+    GameKeyAdapter --> Menu : interacts
+    GameMouseAdapter --> Menu : interacts
+
+    Menu *-- "*" Button : contains
+    Menu *-- "*" MenuImage : contains
