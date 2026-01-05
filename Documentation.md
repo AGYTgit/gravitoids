@@ -26,8 +26,8 @@ Gravitoids is a 2D space-themed arcade game developed in Java. It combines class
 
 ### Installation and Launch
 
-- To run Gravitoids, ensure you have the Java Runtime Environment (JRE) 21 or higher installed. 
-- Download the gravitoids.zip archive.
+- To run Gravitoids, ensure you have the Java Runtime Environment (JRE) 21 or higher installed.
+- Download the gravitoidsRedistributable.zip archive.
 - Extract the archive.
 - Launch Gravitoids.jar.
 - (optionally for running in terminal) navigate to the extracted archive and run java –jar Gravitoids.jar.
