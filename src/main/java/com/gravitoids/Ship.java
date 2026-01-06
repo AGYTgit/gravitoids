@@ -152,10 +152,12 @@ public class Ship {
 
     /**
      * Draws the ship and tells the hpBar and ammoBar to draw themselves.
+     * AI was used in this method for the part marked by the commend.
+     * Source: gemini.google.com
      * @param g2d [Graphics2D] Graphics context on which the ship is drawn, also passed down to the hpBar and ammoBar draw methods.
      */
     public void draw(Graphics2D g2d) {
-        // --- This logic for rotating the g2d, drawing to it and resetting it is from AI ---  
+        // --- This logic for rotating the g2d, drawing to it and resetting it is created AI ---  
         AffineTransform originalTransform = g2d.getTransform();
 
         double centerX = this.pCore.getPosition().getX();

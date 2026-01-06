@@ -61,6 +61,8 @@ public class AsteroidSpawner {
 
     /**
      * Checks if it can spawn, if yes, call spawn method.
+     * AI was used in this method for the part marked by the commend.
+     * Source: gemini.google.com
      */
     public void update() {
         if (!this.isActive) {

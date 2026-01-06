@@ -164,6 +164,8 @@ public class PCore {
 
     /**
      * Simulates gravity from the targetPCore onto itself.
+     * AI was used in this method for the part marked by the commend.
+     * Source: gemini.google.com
      * @param targetPCore [PCore] PCore used for applying gravitational force to this PCore.
      */
     public void applyGForceFrom(PCore targetPCore) {
@@ -199,9 +201,9 @@ public class PCore {
         // --- end ---
     }
 
-    // --- This method was created with the help of AI ---
     /**
      * Handles collision detection and handling between itself and targetPCore.
+     * AI was used in this method.
      * @param targetPCore [PCore] PCore against which is collision handled.
      */
     public boolean handleCollisionFrom(PCore targetPCore) {
@@ -283,7 +285,6 @@ public class PCore {
 
         return true;
     }
-    // --- end ---
 
     /**
      * Calculates despawnDistance.

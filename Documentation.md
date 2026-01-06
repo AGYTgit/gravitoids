@@ -76,3 +76,4 @@ The game is controlled primarily via the keyboard:
 
 ---
 Note: This document was created with the help of AI
+Note: AI was used in development of this project for the marked parts, source: gemini.google.com
