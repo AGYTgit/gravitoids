@@ -16,4 +16,10 @@ public final class Vec2 {
     public float getY() {
         return this.y;
     }
+
+    public Vec2 div(float multiplier) {
+        return new Vec2(
+                this.getX() / multiplier,
+                this.getY() / multiplier);
+    }
 }

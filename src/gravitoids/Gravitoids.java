@@ -21,5 +21,7 @@ public final class Gravitoids {
         frame.setSize((int) screenSize.getX(), (int) screenSize.getY());
 
         frame.setVisible(true);
+
+        game.startGameLoop();
     }
 }

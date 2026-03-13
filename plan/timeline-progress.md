@@ -17,3 +17,17 @@
 |Task|Hour|
 |---|---|
 |`Game` gameLoop|20 min|
+
+Total time spent 80 min
+
+---
+
+## Week 2 — Renderer + `Renderable` Interface ⚠️
+
+> Friday 13/03
+
+|Task|Est.|
+|---|---|
+|`Renderable` interface|5 min|
+|`Ship` interface||
+|`Scout` implements ship||

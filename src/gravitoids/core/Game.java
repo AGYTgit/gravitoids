@@ -1,29 +1,48 @@
 package gravitoids.core;
 
 import gravitoids.math.Vec2;
+import gravitoids.entity.ship.Ship;
+import gravitoids.entity.ship.Scout;
 
 import javax.swing.JPanel;
 
 import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 public final class Game extends JPanel {
-    private Vec2 screensize;
+    private Vec2 screenSize;
     private Thread gameLoop;
     private boolean isRunning = false;
 
+    private Ship ship;
+
     public Game(Vec2 screenSize) {
-        this.screensize = screensize;
+        this.screenSize = screenSize;
 
         this.setBackground(Color.BLACK);
         this.setFocusable(true);
 
         this.setupGameLoop();
-        this.startGameLoop();
+
+        this.createShip();
     }
 
     public void startGameLoop() {
         this.isRunning = true;
         this.gameLoop.start();
+    }
+
+    public void createShip() {
+        this.ship = new Scout(this.screenSize);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+
+        this.ship.draw(g2d);
     }
 
     public void setupGameLoop() {
@@ -53,6 +72,7 @@ public final class Game extends JPanel {
 
                 if (frameDT >= FPSDelay) {
                     // System.out.printf("fps\n");
+                    this.repaint();
                     frameST = System.nanoTime();
                 }
             }
