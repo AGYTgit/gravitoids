@@ -1,7 +1,7 @@
-package com.gravitoids;
+package gravitoids;
 
-import com.gravitoids.core.Game;
-import com.gravitoids.math.Vec2;
+import gravitoids.core.Game;
+import gravitoids.math.Vec2;
 
 import javax.swing.JFrame;
 

@@ -1,6 +1,6 @@
-.PHONY: build run package
+.PHONY: build run package clean
 
-MAIN_CLASS = com.gravitoids.Gravitoids
+MAIN_CLASS = gravitoids.Gravitoids
 JAR = target/gravitoids-2.0.0.jar
 
 run: build
@@ -12,3 +12,6 @@ build:
 package:
 	mvn package
 	@echo "JAR ready: $(JAR)"
+
+clean:
+	rm -r target

@@ -1,4 +1,4 @@
-package com.gravitoids.math;
+package gravitoids.math;
 
 public final class Vec2 {
     private final float x;

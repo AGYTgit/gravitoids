@@ -11,3 +11,9 @@
 |`Gravitoids` entry point + `JFrame` setup|15 min|
 |`Game` class (no game loop so far, just a window)|10 min|
 |`Vec2` basic getX/Y for screenSize in `Gravitoids`|10 min|
+
+> Friday 13/03
+
+|Task|Hour|
+|---|---|
+|`Game` gameLoop|20 min|
