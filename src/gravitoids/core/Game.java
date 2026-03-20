@@ -1,8 +1,10 @@
 package gravitoids.core;
 
 import gravitoids.math.Vec2;
+import gravitoids.entity.Entity;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.Scout;
+import gravitoids.adapters.GameKeyAdapter;
 
 import javax.swing.JPanel;
 
@@ -10,12 +12,16 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 
+import java.util.ArrayList;
+
 public final class Game extends JPanel {
     private Vec2 screenSize;
     private Thread gameLoop;
     private boolean isRunning = false;
 
     private Ship ship;
+
+    private ArrayList<Entity> entities = new ArrayList<Entity>();
 
     public Game(Vec2 screenSize) {
         this.screenSize = screenSize;
@@ -26,15 +32,9 @@ public final class Game extends JPanel {
         this.setupGameLoop();
 
         this.createShip();
-    }
 
-    public void startGameLoop() {
-        this.isRunning = true;
-        this.gameLoop.start();
-    }
+        this.addKeyListener(new GameKeyAdapter(this.ship));
 
-    public void createShip() {
-        this.ship = new Scout(this.screenSize);
     }
 
     @Override
@@ -45,7 +45,27 @@ public final class Game extends JPanel {
         this.ship.draw(g2d);
     }
 
-    public void setupGameLoop() {
+    public void startGameLoop() {
+        this.isRunning = true;
+        this.gameLoop.start();
+    }
+
+    private void createShip() {
+        this.ship = new Scout(this.screenSize);
+        this.entities.add((Entity) ship);
+    }
+
+    private void updateEntities() {
+        for (int i = 0; i < this.entities.size(); ++i) {
+            Entity entity = this.entities.get(i);
+            if (entity == null) {
+                continue;
+            }
+            entity.update();
+        }
+    }
+
+    private void setupGameLoop() {
         this.gameLoop = new Thread(() -> {
             long tickST = System.nanoTime();
             long frameST = System.nanoTime();
@@ -67,6 +87,7 @@ public final class Game extends JPanel {
 
                 if (tickDT >= TPSDelay) {
                     System.out.printf("tps\n");
+                    this.updateEntities();
                     tickST = System.nanoTime();
                 }
 
