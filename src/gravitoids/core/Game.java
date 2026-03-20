@@ -86,7 +86,7 @@ public final class Game extends JPanel {
                 frameDT = startTime - frameST;
 
                 if (tickDT >= TPSDelay) {
-                    System.out.printf("tps\n");
+                    // System.out.printf("tps\n");
                     this.updateEntities();
                     tickST = System.nanoTime();
                 }

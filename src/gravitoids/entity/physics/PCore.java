@@ -19,6 +19,10 @@ public class PCore {
         return this.position;
     }
 
+    public Vec2 getVelocity() {
+        return this.velocity;
+    }
+
     public Vec2 getSize() {
         return this.size;
     }

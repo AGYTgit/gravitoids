@@ -26,8 +26,8 @@
         <sourceDirectory>src</sourceDirectory>
         <resources>
             <resource>
-                <directory>src/sprites</directory>
-                <targetPath>sprites</targetPath>
+                <directory>src/resources</directory>
+                <targetPath>resources</targetPath>
             </resource>
         </resources>
 

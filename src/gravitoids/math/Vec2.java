@@ -1,10 +1,10 @@
 package gravitoids.math;
 
 public final class Vec2 {
-    private final float x;
-    private final float y;
+    private final double x;
+    private final double y;
 
-    public Vec2(float x, float y) {
+    public Vec2(double x, double y) {
         this.x = x;
         this.y = y;
     }
@@ -14,12 +14,20 @@ public final class Vec2 {
         this.y = 0;
     }
 
-    public float getX() {
+    public double getX() {
         return this.x;
     }
 
-    public float getY() {
+    public double getY() {
         return this.y;
+    }
+
+    public double norm() {
+        return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
+    }
+
+    public double dot(Vec2 v) {
+        return this.getX() * v.getX() + this.getY() * v.getY();
     }
 
     public Vec2 add(Vec2 v) {
@@ -40,13 +48,13 @@ public final class Vec2 {
                 this.getY() - v.getY());
     }
 
-    public Vec2 mul(float multiplier) {
+    public Vec2 mul(double multiplier) {
         return new Vec2(
                 this.getX() * multiplier,
                 this.getY() * multiplier);
     }
 
-    public Vec2 div(float multiplier) {
+    public Vec2 div(double multiplier) {
         return new Vec2(
                 this.getX() / multiplier,
                 this.getY() / multiplier);
