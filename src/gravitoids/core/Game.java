@@ -1,10 +1,13 @@
 package gravitoids.core;
 
 import gravitoids.math.Vec2;
+import gravitoids.entity.Controllable;
 import gravitoids.entity.Entity;
+import gravitoids.entity.Renderable;
+import gravitoids.entity.asteroid.NormalAsteroid;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.Scout;
-import gravitoids.adapters.GameKeyAdapter;
+import gravitoids.core.adapters.GameKeyAdapter;
 
 import javax.swing.JPanel;
 
@@ -33,8 +36,10 @@ public final class Game extends JPanel {
 
         this.createShip();
 
-        this.addKeyListener(new GameKeyAdapter(this.ship));
+        this.entities.add((Entity) new NormalAsteroid(new Vec2(300, 300))); // NOTE: temporary
+        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300))); // NOTE: temporary
 
+        this.addKeyListener(new GameKeyAdapter((Controllable) this.ship));
     }
 
     @Override
@@ -42,7 +47,15 @@ public final class Game extends JPanel {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-        this.ship.draw(g2d);
+        for (int i = 0; i < this.entities.size(); ++i) {
+            Entity entity = this.entities.get(i);
+            if (entity == null) {
+                continue;
+            }
+            if (entity instanceof Renderable entityRenderable) {
+               entityRenderable.draw(g2d);
+            }
+        }
     }
 
     public void startGameLoop() {

@@ -109,7 +109,6 @@ public class Scout extends Ship {
                 return;
             }
             double thrustScale = Math.exp(-velocity.norm() * 0.2);
-            System.out.printf("%f\n", thrustScale);
             this.getPCore().addAcceleration(direction.mul(THRUST_STRENGTH * thrustScale));
         }
     }
@@ -131,7 +130,6 @@ public class Scout extends Ship {
             if (Double.isInfinite(inverseAngularResistance)) {
                 inverseAngularResistance = 1;
             }
-            System.out.printf("%f\n", inverseAngularResistance);
 
             if (this.isRotatingCW()) {
                 this.rotation = (this.rotation + twoPi * GYRO_STRENGTH * inverseAngularResistance) % twoPi;
