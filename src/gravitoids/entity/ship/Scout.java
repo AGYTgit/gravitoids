@@ -2,6 +2,7 @@ package gravitoids.entity.ship;
 
 import gravitoids.entity.physics.PCore;
 import gravitoids.math.Vec2;
+import gravitoids.entity.Entity;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -12,6 +13,7 @@ import javax.imageio.ImageIO;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Properties;
 
 public class Scout extends Ship {
@@ -61,8 +63,9 @@ public class Scout extends Ship {
 
     private static PCore createPCore(Vec2 screenSize) {
         Vec2 screenCenter = screenSize.div(2);
-        Vec2 shipSize = new Vec2(SHIP_IMG.getWidth(), SHIP_IMG.getHeight());
-        return new PCore(screenCenter, shipSize);
+        Vec2 size = new Vec2(SHIP_IMG.getWidth(), SHIP_IMG.getHeight());
+        double mass = 20;
+        return new PCore(screenCenter, size, mass);
     }
 
     @Override
@@ -79,8 +82,9 @@ public class Scout extends Ship {
         g2d.drawImage(SHIP_IMG, transform, null);
     }
 
+
     @Override
-    public void update() {
+    public void update(ArrayList<Entity> entities) {
         this.applyDrag();
 
         this.thrust();
@@ -88,6 +92,7 @@ public class Scout extends Ship {
         this.rotate();
         this.shoot();
 
+        // this.getPCore().applyGravity(entities);
         this.getPCore().update();
     }
 
@@ -98,18 +103,13 @@ public class Scout extends Ship {
         }
     }
 
-    private void thrust() {
+
+    private void thrust() { // TODO: use max speed
         if (this.isThrusting()) {
             Vec2 direction = new Vec2(
                     Math.cos(this.rotation),
                     Math.sin(this.rotation));
-            Vec2 velocity = this.getPCore().getVelocity();
-            double forwardSpeed = velocity.dot(direction);
-            if (forwardSpeed >= 0 && velocity.norm() >= MAX_SPEED) {
-                return;
-            }
-            double thrustScale = Math.exp(-velocity.norm() * 0.2);
-            this.getPCore().addAcceleration(direction.mul(THRUST_STRENGTH * thrustScale));
+            this.pCore.applyEnergyInDirection(direction, THRUST_STRENGTH);
         }
     }
 

@@ -3,6 +3,8 @@ package gravitoids.entity.asteroid;
 import gravitoids.entity.physics.PCore;
 import gravitoids.math.Vec2;
 
+import gravitoids.entity.Entity;
+
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.geom.AffineTransform;
@@ -10,6 +12,7 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class NormalAsteroid extends Asteroid {
     private static final BufferedImage ASTEROID_IMG;
@@ -40,7 +43,8 @@ public class NormalAsteroid extends Asteroid {
 
     private static PCore createPCore(Vec2 position) {
         Vec2 asteroidSize = new Vec2(ASTEROID_IMG.getWidth(), ASTEROID_IMG.getHeight());
-        PCore pCore = new PCore(position, asteroidSize);
+        double mass = 20;
+        PCore pCore = new PCore(position, asteroidSize, mass);
         return pCore;
     }
 
@@ -59,8 +63,9 @@ public class NormalAsteroid extends Asteroid {
     }
 
     @Override
-    public void update() {
+    public void update(ArrayList<Entity> entities) {
         this.rotate();
+        this.getPCore().applyGravity(entities);
         this.getPCore().update();
     }
 

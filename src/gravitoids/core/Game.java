@@ -74,7 +74,7 @@ public final class Game extends JPanel {
             if (entity == null) {
                 continue;
             }
-            entity.update();
+            entity.update(this.entities);
         }
     }
 

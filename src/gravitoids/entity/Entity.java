@@ -1,5 +1,7 @@
 package gravitoids.entity;
 
+import java.util.ArrayList;
+
 import gravitoids.entity.physics.PCore;
 
 public abstract class Entity {
@@ -13,5 +15,5 @@ public abstract class Entity {
         return this.pCore;
     }
 
-    public abstract void update();
+    public abstract void update(ArrayList<Entity> entities);
 }

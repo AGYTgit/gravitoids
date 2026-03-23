@@ -26,8 +26,21 @@ public final class Vec2 {
         return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
     }
 
+    public Vec2 normalize() {
+        double norm = this.norm();
+        if (norm == 0) {
+            return this;
+        }
+        return this.div(norm);
+    }
+
     public double dot(Vec2 v) {
         return this.getX() * v.getX() + this.getY() * v.getY();
+    }
+
+    public Vec2 mod(int value) {
+        Vec2 added = this.add(new Vec2(value, value));
+        return new Vec2(added.getX() % value, added.getY() % value);
     }
 
     public Vec2 add(Vec2 v) {
