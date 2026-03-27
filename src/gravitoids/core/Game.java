@@ -5,8 +5,9 @@ import gravitoids.entity.Controllable;
 import gravitoids.entity.Entity;
 import gravitoids.entity.Renderable;
 import gravitoids.entity.asteroid.NormalAsteroid;
+import gravitoids.entity.physics.CollisionHandler;
+import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.Scout;
 import gravitoids.core.adapters.GameKeyAdapter;
 
 import javax.swing.JPanel;
@@ -64,7 +65,7 @@ public final class Game extends JPanel {
     }
 
     private void createShip() {
-        this.ship = new Scout(this.screenSize);
+        this.ship = new Ship(this.screenSize);
         this.entities.add((Entity) ship);
     }
 
@@ -75,6 +76,7 @@ public final class Game extends JPanel {
                 continue;
             }
             entity.update(this.entities);
+            CollisionHandler.handleCollisionBetweenMultiple(entities);
         }
     }
 

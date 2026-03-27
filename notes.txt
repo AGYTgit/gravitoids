@@ -1,0 +1,36 @@
+battery: <recharge rate> <output> <capacity> <mass>
+    flux cell: <high, low, low, low>
+    fusion reactor: <high, high, low, high>
+
+thruster: <strength> <energy drain>
+    afterburner: <high, mid>
+    phase-shift driver: <mid, high> allows for dash power-up
+
+stabilizer: <stability> <brake strength> <energy drain>
+    inertial dampener: <mid, mid, low>
+    -//-: <inf, -, mid> nullify non-forward velocity (slowly loose velocity when turning)
+    gravity-well generator: <low, low, low> use power-up to activate overdrive <energy -> high>
+
+gyro: <rotation strength> <energy drain>
+    light flywheel: <mid, low>
+
+weapon: <damage> <firerate> <reload speed> <mag size> <energy drain>
+    kinetic accelerater: <mid, high, mid, mid>
+    -//-: <high, -, -, -, high> laser that counts as a power-up
+
+shield: <capacity> <recharge rate> <power drain>
+    flux array: <low, high, mid>
+    space-time manipulator: <-, -, -> gives a power-up to deflect/go through entities
+
+
+power-up: <module>
+    dash: <phase-shift driver>
+
+
+build 1
+    flux cell
+    afterburner
+    inertial dampener
+    light flywheel
+    kinetic accelerator
+    flux array
