@@ -1,0 +1,235 @@
+---
+config:
+    theme: dark
+    layout: elk
+    elk:
+        nodePlacementStrategy: SIMPLE
+---
+classDiagram
+    class Gravitoids {
+        +new(String[] args) void
+    }
+
+    namespace core {
+        class Game {
+            +new(Vec2 screenSize) Game
+            +startGameLoop() void
+            #paintComponent(Graphics g)
+        }
+        class GameKeyAdapter {
+            +new(Controllable entity) GameKeyAdapter
+            +keyPressed(KeyEvent e) void
+            +keyReleased(KeyEvent e) void
+        }
+        class GameMouseAdapter {
+            +new(Game game) GameKeyAdapter
+            +keyPressed(KeyEvent e) void
+            +keyReleased(KeyEvent e) void
+        }
+    }
+    
+    namespace entity {
+        class Entity {
+            <<abstract>>
+            +new(PCore pCore) Entity
+            +getPCore() PCore
+            +update(ArrayList<Entity> entities) void*
+        }
+        class Renderable {
+            <<interface>>
+            +draw(Graphics g2d) void
+        }
+        class Controllable {
+            <<interface>>
+            +up(boolean state) void
+            +down(boolean state) void
+            +left(boolean state) void
+            +right(boolean state) void
+            +space(boolean state) void
+            +special(boolean state) void
+        }
+        class Damageable {
+            <<interface>>
+            +getHealth() int
+            +getMaxHealth() int
+            +takeDamage(int damage) void
+        }
+
+        class Ship {
+            +new(Vec2 screenSize) Ship
+            +isUp() boolean
+            +isDown() boolean
+            +isLeft() boolean
+            +isRight() boolean
+            +isSpace() boolean
+            +isSpecial() boolean
+        }
+
+        class Asteroid {
+            +new(Vec2 screenSize) Asteroid
+        }
+        class BasicAsteroid {
+            +new(Vec2 screenSize) BasicAsteroid
+        }
+
+        class PCore {
+            +PCore(Vec2 position, Vec2 size, double mass)
+            +getPosition() Vec2
+            +setPosition(Vec2 position) void
+            +getVelocity() Vec2
+            +setVelocity(Vec2 velocity) void
+            +addVelocity(Vec2 velocity) void
+            +getSize() Vec2
+            +getMass() double
+            +addAcceleration(Vec2 acceleration) void
+            +update() void
+            +applyDrag(double magnitude) void
+            +applyEnergyInDirection(Vec2 direction, double energy) void
+            +applyGravityBetweenMultiple(ArrayList entities)$ void
+        }
+    }
+
+    namespace entity_ship_module {
+        class Module {
+            <<abstract>>
+            +isActive() boolean
+            +setActive(boolean state) void
+            +update() void*
+        }
+        class UsesEnergy {
+            <<interface>>
+            +getEnergyDrain() double
+        }
+
+        class Battery {
+            <<abstract>>
+            #new(int output, double capacity, double rechargeRate) Battery
+            +getOutput() int
+            +getCapacity() double
+            +getRechargeRate() double
+            #setCapacity(double capacity) void
+            #recharge() void*
+        }
+        class BasicBattery {
+            +new(Ship ship) BasicBattery
+        }
+
+        class Gyro {
+            <<abstract>>
+            +new(Ship ship) Gyro
+        }
+        class BasicGyro {
+            +new(Ship ship) BasicGyro
+        }
+
+        class Shield {
+            <<abstract>>
+            +new(Ship ship) Shield
+        }
+        class BasicShield {
+            +new(Ship ship) BasicShield
+        }
+
+        class Stabilizer {
+            <<abstract>>
+            +new(Ship ship) Stabilizer
+        }
+        class BasicStabilizer {
+            +new(Ship ship) BasicStabilizer
+        }
+
+        class Thruster {
+            <<abstract>>
+            +new(Ship ship) Thruster
+        }
+        class BasicThruster {
+            +new(Ship ship) BasicThruster
+        }
+
+        class Weapon {
+            <<abstract>>
+            +new(Ship ship) Weapon
+        }
+        class BasicWeapon {
+            +new(Ship ship) BasicWeapon
+        }
+    }
+
+    namespace entity_ship_powerup {
+        class PowerUp {
+            <<abstract>>
+            +new(Ship ship) PowerUp
+            +use() void*
+        }
+        class BasicPowerUp {
+            +new(Ship ship) BasicPowerUp
+        }
+    }
+
+    namespace graphics {
+        class Img {
+            +new(String path) Img
+            +getWidth() int
+            +getHeight() int
+            +getBufferedImage() BufferedImage
+            +rescale(int width, int height) void
+        }
+    }
+
+    namespace math {
+        class Vec2 {
+            +new(double x, double y) Vec2
+            +new() Vec2
+            +getX() double
+            +getY() double
+            +norm() double
+            +normalize() Vec2
+            +dot(Vec2 v) double
+            +mod(int value) Vec2
+            +add(Vec2 v) Vec2
+            +sub(Vec2 v) Vec2
+            +mul(double multiplier) Vec2
+            +div(double multiplier) Vec2
+        }
+    }
+
+    Gravitoids *-- Game
+
+    Game *-- GameKeyAdapter
+    Game *-- GameMouseAdapter
+    Game *-- "*" Entity
+    Game --> Ship
+
+    Entity *-- PCore
+    Entity <|-- Ship
+    Entity <|-- Asteroid
+
+    Ship ..|> Renderable
+    Ship ..|> Controllable
+    Ship ..|> Damageable
+    Ship *-- Img
+
+    Ship *-- "6" Module
+    Ship *-- PowerUp
+
+    Module <|-- Battery
+    Module <|-- Gyro
+    Module <|-- Shield
+    Module <|-- Stabilizer
+    Module <|-- Thruster
+    Module <|-- Weapon
+
+    PowerUp <|-- BasicPowerUp
+
+    Battery <|-- BasicBattery
+    Gyro <|-- BasicGyro
+    Shield <|-- BasicShield
+    Stabilizer <|-- BasicStabilizer
+    Thruster <|-- BasicThruster
+    Weapon <|-- BasicWeapon
+
+    Asteroid ..|> Renderable
+    Asteroid ..|> Damageable
+    Asteroid *-- Img
+
+    Asteroid <|-- BasicAsteroid
