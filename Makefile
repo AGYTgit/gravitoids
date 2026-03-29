@@ -11,3 +11,6 @@ package:
 
 clean:
 	rm -r target
+
+uml.png:
+	mmdc -i uml.mmd -o uml.png --scale 5 --backgroundColor "#1a1a1a"
