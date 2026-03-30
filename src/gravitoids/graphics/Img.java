@@ -2,6 +2,7 @@ package gravitoids.graphics;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,6 +35,15 @@ public final class Img {
         g2d.dispose();
 
         this.img = newImg;
+    }
+
+    public BufferedImage rotate(double rotation) {
+        BufferedImage rotated = new BufferedImage(this.getWidth(), this.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = rotated.createGraphics();
+        AffineTransform transform = AffineTransform.getRotateInstance(rotation + Math.PI * 0.5, this.getWidth() / 2.0, this.getHeight() / 2.0);
+        g2d.drawImage(this.img, transform, null);
+        g2d.dispose();
+        return rotated;
     }
 
     public BufferedImage getBufferedImage() {

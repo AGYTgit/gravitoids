@@ -1,6 +1,6 @@
 package gravitoids.entity.ship.module.battery;
 
-import gravitoids.entity.ship.Ship;
+import gravitoids.entity.ship.ModuleController;
 import gravitoids.entity.ship.module.Module;
 
 public abstract class Battery extends Module {

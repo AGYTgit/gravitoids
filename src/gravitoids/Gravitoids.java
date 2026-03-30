@@ -50,7 +50,7 @@ public final class Gravitoids {
         GraphicsDevice[] screenDevices = ge.getScreenDevices();
 
         if (screenIndex >= screenDevices.length) {
-            System.err.printf("Warning: Monitor index %d is unavailable", screenIndex);
+            System.err.printf("Warning: Monitor index %d is unavailable\n", screenIndex);
             frame.setLocationRelativeTo(null);
             return;
         }

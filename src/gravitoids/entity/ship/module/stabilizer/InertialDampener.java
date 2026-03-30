@@ -30,7 +30,7 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
     }
 
     @Override
-    public void action() {
+    public void update() {
         this.stabilize();
 
         if (!this.isActive()) {

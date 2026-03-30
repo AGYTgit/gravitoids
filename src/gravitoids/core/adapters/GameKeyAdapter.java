@@ -26,11 +26,11 @@ public class GameKeyAdapter extends KeyAdapter {
     private void setControllables(boolean pressed, KeyEvent e) {
         int key = e.getKeyCode();
         Consumer<Controllable> action = switch (key) {
-            case KeyEvent.VK_SPACE -> c -> c.setShooting(pressed);
-            case KeyEvent.VK_Y, KeyEvent.VK_W -> c -> c.setThrusting(pressed);
-            case KeyEvent.VK_E, KeyEvent.VK_S -> c -> c.setBraking(pressed);
-            case KeyEvent.VK_O, KeyEvent.VK_A -> c -> c.setRotatingCCW(pressed);
-            case KeyEvent.VK_U, KeyEvent.VK_D -> c -> c.setRotatingCW(pressed);
+            case KeyEvent.VK_SPACE -> c -> c.setSpace(pressed);
+            case KeyEvent.VK_Y, KeyEvent.VK_W -> c -> c.setUp(pressed);
+            case KeyEvent.VK_E, KeyEvent.VK_S -> c -> c.setDown(pressed);
+            case KeyEvent.VK_O, KeyEvent.VK_A -> c -> c.setRight(pressed);
+            case KeyEvent.VK_U, KeyEvent.VK_D -> c -> c.setLeft(pressed);
             default -> null;
         };
         if (action == null) {

@@ -1,15 +1,27 @@
 package gravitoids.entity.ship.module;
 
+import gravitoids.entity.ship.ModuleController;
+
 public abstract class Module {
+    private final ModuleController moduleController;
     private boolean active = false;
 
-    public boolean isActive() {
+    protected Module(ModuleController moduleController) {
+        this.moduleController = moduleController;
+    }
+
+    protected ModuleController getModuleController() {
+        return this.moduleController;
+    }
+
+    protected boolean isActive() {
         return this.active;
     }
 
-    public void setActive(boolean state) {
+    protected void setActive(boolean state) {
         this.active = state;
     }
 
-    public abstract void action();
+    protected abstract void action();
+    public abstract void update();
 }

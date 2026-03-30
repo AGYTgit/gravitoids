@@ -65,7 +65,6 @@ public class NormalAsteroid extends Asteroid {
     @Override
     public void update(ArrayList<Entity> entities) {
         this.rotate();
-        this.getPCore().applyGravity(entities);
         this.getPCore().update();
     }
 

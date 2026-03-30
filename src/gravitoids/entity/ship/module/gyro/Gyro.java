@@ -1,28 +1,33 @@
 package gravitoids.entity.ship.module.gyro;
 
+import gravitoids.entity.ship.ModuleController;
 import gravitoids.entity.ship.module.Module;
 
 public abstract class Gyro extends Module {
     private boolean rotating = false;
     private boolean direction = false;
 
-    public boolean isRotating() {
+    protected Gyro(ModuleController moduleController) {
+        super(moduleController);
+    }
+
+    protected boolean isRotating() {
         return this.rotating && direction;
     }
 
-    public boolean isDirectionCW() {
+    protected boolean isDirectionCW() {
         return this.direction;
     }
 
-    public void setRotating(boolean state) {
+    protected void setRotating(boolean state) {
         this.rotating = state;
     }
 
-    public void setDirectionCW() {
+    protected void setDirectionCW() {
         this.direction = true;
     }
 
-    public void setDirectionCCW() {
+    protected void setDirectionCCW() {
         this.direction = false;
     }
 }

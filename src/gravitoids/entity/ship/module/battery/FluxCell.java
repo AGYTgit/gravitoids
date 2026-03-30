@@ -10,7 +10,7 @@ public final class FluxCell extends Battery {
     }
 
     @Override
-    public void action() {
+    public void update() {
         if (!this.isActive()) {
             return;
         }
