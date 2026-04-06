@@ -2,6 +2,7 @@ package gravitoids.entity.physics;
 
 import java.util.ArrayList;
 
+import gravitoids.entity.Damageable;
 import gravitoids.entity.Entity;
 
 import gravitoids.math.Vec2;
@@ -49,8 +50,30 @@ public final class CollisionHandler {
             distance = 1;
         }
 
-        double overlap = combinedRadius - distance;
         Vec2 normalVec = distanceVec.normalize();
+        Vec2 relativeVelocity = sourcePCore.getVelocity().sub(targetPCore.getVelocity());
+
+        double speedAlongNormal = relativeVelocity.dot(normalVec);
+
+        if (speedAlongNormal >= 0) {
+            return;
+        }
+
+        if (sourceEntity instanceof Damageable sourceDamageable) {
+            if (targetEntity instanceof Damageable targetDamageable) {
+                double damageFactor = 0.01;
+
+                double absSpeedAlongNormal = Math.abs(speedAlongNormal);
+
+                if (absSpeedAlongNormal > 1) {
+                    sourceDamageable.takeDamage(damageFactor * absSpeedAlongNormal * targetPCore.getMass());
+                    targetDamageable.takeDamage(damageFactor * absSpeedAlongNormal * sourcePCore.getMass());
+                }
+
+            }
+        }
+
+        double overlap = combinedRadius - distance;
 
         double invMass1 = 1.0 / sourcePCore.getMass();
         double invMass2 = 1.0 / targetPCore.getMass();
@@ -66,14 +89,6 @@ public final class CollisionHandler {
 
         distanceVec = sourcePCore.getPosition().sub(targetPCore.getPosition());
         normalVec = distanceVec.normalize();
-
-        Vec2 relativeVelocity = sourcePCore.getVelocity().sub(targetPCore.getVelocity());
-
-        double speedAlongNormal = relativeVelocity.dot(normalVec);
-
-        if (speedAlongNormal >= 0) {
-            return;
-        }
 
         double restitution = 1.2;
 

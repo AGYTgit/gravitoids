@@ -1,16 +1,18 @@
 package gravitoids.entity.ship.module;
 
-import gravitoids.entity.ship.ModuleController;
+import gravitoids.entity.ship.ShipController;
 
 public abstract class Module {
-    private final ModuleController moduleController;
+    private String name;
+    private final ShipController moduleController;
     private boolean active = false;
 
-    protected Module(ModuleController moduleController) {
-        this.moduleController = moduleController;
+    protected Module(String name, ShipController shipController) {
+        this.name = name;
+        this.moduleController = shipController;
     }
 
-    protected ModuleController getModuleController() {
+    protected ShipController getModuleController() {
         return this.moduleController;
     }
 
@@ -22,6 +24,18 @@ public abstract class Module {
         this.active = state;
     }
 
+    public String getName() {
+        return this.name;
+    }
+
+    public void update() {
+        this.passiveAction();
+
+        if (this.isActive()) {
+            this.action();
+        }
+    }
+
     protected abstract void action();
-    public abstract void update();
+    protected abstract void passiveAction();
 }

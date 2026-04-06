@@ -37,7 +37,7 @@ public final class Img {
         this.img = newImg;
     }
 
-    public BufferedImage rotate(double rotation) {
+    public BufferedImage getRotated(double rotation) {
         BufferedImage rotated = new BufferedImage(this.getWidth(), this.getHeight(), BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = rotated.createGraphics();
         AffineTransform transform = AffineTransform.getRotateInstance(rotation + Math.PI * 0.5, this.getWidth() / 2.0, this.getHeight() / 2.0);

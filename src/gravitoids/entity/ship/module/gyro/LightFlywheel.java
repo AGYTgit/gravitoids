@@ -1,17 +1,18 @@
 package gravitoids.entity.ship.module.gyro;
 
-import gravitoids.entity.ship.ModuleController;
+import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.UsesEnergy;
 
 public class LightFlywheel extends Gyro implements UsesEnergy {
-    private static final double GYRO_STRENGTH = 0.01; // NOTE: move these to parent class as private final and set through super constructor
+    private static final double GYRO_STRENGTH = 0.01;
     private static final double ENERGY_DRAW = 1;
+    private static final String name = "Light Flywheel";
 
     private Ship ship;
 
-    public LightFlywheel(Ship ship, ModuleController moduleController) {
-        super(moduleController);
+    public LightFlywheel(Ship ship, ShipController shipController) {
+        super(name, shipController);
         this.ship = ship;
     }
 
@@ -24,10 +25,7 @@ public class LightFlywheel extends Gyro implements UsesEnergy {
     public void update() {
         this.setActive(this.getModuleController().isLeft() ||
                 this.getModuleController().isRight());
-
-        if (this.isActive()) {
-            this.action();
-        }
+        super.update();
     }
 
     @Override
@@ -50,4 +48,7 @@ public class LightFlywheel extends Gyro implements UsesEnergy {
 
         return GYRO_STRENGTH / angularResistance;
     }
+
+    @Override
+    protected void passiveAction() {}
 }

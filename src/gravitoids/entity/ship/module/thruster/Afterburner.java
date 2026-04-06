@@ -1,6 +1,6 @@
 package gravitoids.entity.ship.module.thruster;
 
-import gravitoids.entity.ship.ModuleController;
+import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.UsesEnergy;
 import gravitoids.math.Vec2;
@@ -8,11 +8,12 @@ import gravitoids.math.Vec2;
 public final class Afterburner extends Thruster implements UsesEnergy {
     private static final double THRUST_STRENGTH = 0.8;
     private static final double ENERGY_DRAW = 3;
+    private static final String name = "Afterburner";
 
     private Ship ship;
 
-    public Afterburner(Ship ship, ModuleController moduleController) {
-        super(moduleController);
+    public Afterburner(Ship ship, ShipController shipController) {
+        super(name, shipController);
         this.ship = ship;
     }
 
@@ -24,10 +25,7 @@ public final class Afterburner extends Thruster implements UsesEnergy {
     @Override
     public void update() {
         this.setActive(this.getModuleController().isUp());
-
-        if (this.isActive()) {
-            this.action();
-        }
+        super.update();
     }
 
     @Override
@@ -37,4 +35,6 @@ public final class Afterburner extends Thruster implements UsesEnergy {
                 Math.sin(this.ship.getRotation()));
         this.ship.getPCore().applyEnergyInDirection(direction, THRUST_STRENGTH);
     }
+
+    @Override protected void passiveAction() {}
 }

@@ -9,6 +9,8 @@ import gravitoids.math.Vec2;
 public class PCore {
     private static final double G_CONSTANT = 6.6;
 
+    private double inverseGravityResistange = 1;
+
     private Vec2 position;
     private Vec2 velocity;
     private Vec2 acceleration;
@@ -20,6 +22,14 @@ public class PCore {
         this.size = size;
         this.mass = mass;
         this.velocity = new Vec2();
+        this.acceleration = new Vec2();
+    }
+
+    public PCore(Vec2 position, Vec2 velocity, Vec2 size, double mass) {
+        this.position = position;
+        this.velocity = velocity;
+        this.size = size;
+        this.mass = mass;
         this.acceleration = new Vec2();
     }
 
@@ -55,6 +65,10 @@ public class PCore {
         this.acceleration = this.acceleration.add(acceleration);
     }
 
+    public void setInverseGravityResistange(double inverseGravityResistange) {
+        this.inverseGravityResistange = inverseGravityResistange;
+    }
+
     public void applyDrag(double magnitude) {
         if (magnitude < 0 || magnitude > 1) {
             throw new IllegalArgumentException("Magnitude must be between 0 and 1, got: " + magnitude);
@@ -79,7 +93,7 @@ public class PCore {
                 continue;
             }
             for (int j = i + 1; j < entities.size(); ++j) {
-                Entity targetEntity = entities.get(i);
+                Entity targetEntity = entities.get(j);
                 if (targetEntity == null) {
                     continue;
                 }
@@ -114,8 +128,8 @@ public class PCore {
 
         Vec2 direction = distanceVec.normalize();
 
-        Vec2 sourceAccelerationVec = direction.mul(forceMag / sourcePCore.mass);
-        Vec2 targetAccelerationVec = direction.mul(forceMag / targetPCore.mass).mul(-1);
+        Vec2 sourceAccelerationVec = direction.mul(sourceEntity.getPCore().inverseGravityResistange).mul(forceMag / sourcePCore.mass);
+        Vec2 targetAccelerationVec = direction.mul(targetEntity.getPCore().inverseGravityResistange).mul(forceMag / targetPCore.mass).mul(-1);
 
         sourcePCore.acceleration = sourcePCore.acceleration.add(sourceAccelerationVec);
         targetPCore.acceleration = targetPCore.acceleration.add(targetAccelerationVec);

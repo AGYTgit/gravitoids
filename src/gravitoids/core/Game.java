@@ -2,6 +2,7 @@ package gravitoids.core;
 
 import gravitoids.math.Vec2;
 import gravitoids.entity.Controllable;
+import gravitoids.entity.Damageable;
 import gravitoids.entity.Entity;
 import gravitoids.entity.Renderable;
 import gravitoids.entity.asteroid.NormalAsteroid;
@@ -37,10 +38,10 @@ public final class Game extends JPanel {
 
         this.createShip();
 
-        this.entities.add((Entity) new NormalAsteroid(new Vec2(300, 300))); // NOTE: temporary
-        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300))); // NOTE: temporary
+        this.entities.add((Entity) new NormalAsteroid(new Vec2(300, 300), new Vec2(), 20)); // NOTE: temporary
+        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300), new Vec2(), 20)); // NOTE: temporary
 
-        this.addKeyListener(new GameKeyAdapter((Controllable) this.ship));
+        this.addKeyListener(new GameKeyAdapter((Controllable) this.ship.getShicController()));
     }
 
     @Override
@@ -64,8 +65,12 @@ public final class Game extends JPanel {
         this.gameLoop.start();
     }
 
+    public void addEntity(Entity entity) {
+        entities.add(entity);
+    }
+
     private void createShip() {
-        this.ship = new Ship(this.screenSize);
+        this.ship = new Ship(this.screenSize, this::addEntity);
         this.entities.add((Entity) ship);
     }
 
@@ -76,8 +81,14 @@ public final class Game extends JPanel {
                 continue;
             }
             entity.update(this.entities);
+            PCore.applyGravityBetweenMultiple(entities);
             CollisionHandler.handleCollisionBetweenMultiple(entities);
+            entities.removeIf(e -> e instanceof Damageable damageable && !damageable.isAlive());
         }
+
+        // if (!this.ship.isAlive()) {
+        //     this.isRunning = false;
+        // }
     }
 
     private void setupGameLoop() {

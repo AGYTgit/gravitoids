@@ -1,7 +1,6 @@
 package gravitoids.entity;
 
 public interface Damageable {
-    int getHealth();
-    int getMaxHealth();
-    void takeDamage(int damage);
+    void takeDamage(double value);
+    boolean isAlive();
 }
