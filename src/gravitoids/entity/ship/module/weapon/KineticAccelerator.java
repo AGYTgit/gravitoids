@@ -2,16 +2,22 @@ package gravitoids.entity.ship.module.weapon;
 
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.Entity;
-import gravitoids.entity.asteroid.NormalAsteroid;
 
 import java.util.function.Consumer;
 
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.module.weapon.projectile.Bullet;
+import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
 public final class KineticAccelerator extends Weapon implements UsesEnergy {
-    private static final int DAMAGE = 1;
+    private static final double BULLET_MASS = 5;
+    private static final double BULLET_VELOCITY = 12;
+    private static final double BULLET_HEALTH = 1;
+    private static final Vec2 BULLET_SIZE = new Vec2(8, 8);
+    private static final double BULLET_SPAWN_OFFSET = 10;
+
     private static final int AMMO_CAPACITY = 10;
     private static final double FIRE_RATE = 5;
     private static final double RELOAD_SPEED = 0.5;
@@ -65,13 +71,19 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
         }
     }
 
-    private void shoot() {
-        Vec2 position = this.ship.getPCore().getPosition();
+    @Override
+    protected void shoot() {
+        this.entityAdder.accept((Entity) this.createProjectile());
+    }
+
+    @Override
+    protected Projectile createProjectile() {
         Vec2 direction = new Vec2(
                 Math.cos(this.ship.getRotation()),
                 Math.sin(this.ship.getRotation())
-        ).normalize().mul(5);
-        Vec2 velocity = direction.mul(3);
-        this.entityAdder.accept(new NormalAsteroid(position.add(direction), velocity, 20));
+        ).normalize();
+        Vec2 position = this.ship.getPCore().getPosition().add(direction.mul(BULLET_SPAWN_OFFSET));
+        Vec2 velocity = this.ship.getPCore().getVelocity().add(direction.mul(BULLET_VELOCITY));
+        return (Projectile) new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH); // NOTE: temp values
     }
 }

@@ -38,9 +38,9 @@ public final class CollisionHandler {
 
         Vec2 distanceVec = sourcePCore.getPosition().sub(targetPCore.getPosition());
         double distance = distanceVec.norm();
-        double radius = Math.max(sourcePCore.getSize().getX(), sourcePCore.getSize().getY()) / 2;
+        double sourceRadius = Math.max(sourcePCore.getSize().getX(), sourcePCore.getSize().getY()) / 2;
         double targetRadius = Math.max(targetPCore.getSize().getX(), targetPCore.getSize().getY()) / 2;
-        double combinedRadius = radius + targetRadius;
+        double combinedRadius = sourceRadius + targetRadius;
 
         if (distance > combinedRadius) {
             return;
@@ -61,15 +61,14 @@ public final class CollisionHandler {
 
         if (sourceEntity instanceof Damageable sourceDamageable) {
             if (targetEntity instanceof Damageable targetDamageable) {
-                double damageFactor = 0.01;
+                double damageFactor = 0.02;
 
-                double absSpeedAlongNormal = Math.abs(speedAlongNormal);
+                double absSpeedAlongNormal = Math.abs(relativeVelocity.norm());
 
                 if (absSpeedAlongNormal > 1) {
                     sourceDamageable.takeDamage(damageFactor * absSpeedAlongNormal * targetPCore.getMass());
                     targetDamageable.takeDamage(damageFactor * absSpeedAlongNormal * sourcePCore.getMass());
                 }
-
             }
         }
 

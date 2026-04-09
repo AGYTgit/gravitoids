@@ -4,12 +4,8 @@ import gravitoids.entity.physics.PCore;
 import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
 import gravitoids.entity.Damageable;
-import gravitoids.entity.Entity;
 
 import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
-
-import java.util.ArrayList;
 
 public class NormalAsteroid extends Asteroid implements Damageable {
     private static final Img IMG = new Img("/resources/sprites/normalAsteroid.png");
@@ -17,7 +13,7 @@ public class NormalAsteroid extends Asteroid implements Damageable {
 
     private static final double MAX_HEALTH_CAPACITY = 10;
 
-    private final double rotationSpeed = 0.15;
+    private final double rotationSpeed = 0.02;
 
     private double rotation = Math.PI * 1.5;
 
@@ -37,13 +33,11 @@ public class NormalAsteroid extends Asteroid implements Damageable {
 
     @Override
     public void draw(Graphics2D g2d) {
-        BufferedImage rotated = IMG.getRotated(this.rotation);
-        Vec2 position = this.getPCore().getPosition();
-        g2d.drawImage(rotated, (int) position.getX(), (int) position.getY(), null);
+        IMG.draw(g2d, this.getPCore().getPosition(), rotation);
     }
 
     @Override
-    public void update(ArrayList<Entity> entities) {
+    public void update() {
         this.rotate();
         this.getPCore().update();
     }

@@ -80,8 +80,8 @@ public final class Game extends JPanel {
             if (entity == null) {
                 continue;
             }
-            entity.update(this.entities);
-            PCore.applyGravityBetweenMultiple(entities);
+            entity.update();
+            // PCore.applyGravityBetweenMultiple(entities);
             CollisionHandler.handleCollisionBetweenMultiple(entities);
             entities.removeIf(e -> e instanceof Damageable damageable && !damageable.isAlive());
         }

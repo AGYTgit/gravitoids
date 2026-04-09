@@ -24,5 +24,5 @@ public abstract class Entity {
         this.collidable = state;
     }
 
-    public abstract void update(ArrayList<Entity> entities);
+    public abstract void update();
 }

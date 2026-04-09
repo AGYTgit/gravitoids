@@ -1,8 +1,6 @@
 package gravitoids.entity.ship;
 
 import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 import java.util.function.Consumer;
 
 import gravitoids.entity.Entity;
@@ -21,6 +19,8 @@ import gravitoids.math.Vec2;
 public final class Ship extends Entity implements Renderable, Damageable {
     private static final Img IMG = new Img("/resources/sprites/ship.png");
     static { IMG.rescale(20, 20); }
+
+    private static final double MASS = 20;
 
     private final ShipController shipController = new ShipController();
     private double rotation = Math.PI * 1.5;
@@ -41,8 +41,7 @@ public final class Ship extends Entity implements Renderable, Damageable {
     private static PCore createPCore(Vec2 screenSize) {
         Vec2 screenCenter = screenSize.div(2);
         Vec2 size = new Vec2(IMG.getWidth(), IMG.getHeight());
-        double mass = 20;
-        return new PCore(screenCenter, size, mass);
+        return new PCore(screenCenter, size, MASS);
     }
 
     public ShipController getShicController() {
@@ -59,13 +58,11 @@ public final class Ship extends Entity implements Renderable, Damageable {
 
     @Override
     public void draw(Graphics2D g2d) {
-        BufferedImage rotated = IMG.getRotated(this.rotation);
-        Vec2 position = this.getPCore().getPosition();
-        g2d.drawImage(rotated, (int) position.getX(), (int) position.getY(), null);
+        IMG.draw(g2d, this.getPCore().getPosition(), rotation);
     }
 
     @Override
-    public void update(ArrayList<Entity> entities) {
+    public void update() {
         this.getPCore().update();
         this.shipController.update();
     }

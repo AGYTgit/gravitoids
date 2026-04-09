@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 
+import gravitoids.math.Vec2;
+
 public final class Img {
     private BufferedImage img;
 
@@ -20,6 +22,10 @@ public final class Img {
         } catch (IOException e) {
             throw new RuntimeException(String.format("Failed to load sprite from: ", path), e);
         }
+    }
+
+    public void rescale(Vec2 size) {
+        this.rescale((int) size.getX(), (int) size.getY());
     }
 
     public void rescale(int width, int height) {
@@ -40,7 +46,8 @@ public final class Img {
     public BufferedImage getRotated(double rotation) {
         BufferedImage rotated = new BufferedImage(this.getWidth(), this.getHeight(), BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = rotated.createGraphics();
-        AffineTransform transform = AffineTransform.getRotateInstance(rotation + Math.PI * 0.5, this.getWidth() / 2.0, this.getHeight() / 2.0);
+        AffineTransform transform = AffineTransform.getRotateInstance(rotation + Math.PI * 0.5, this.getWidth() / 2.0,
+                this.getHeight() / 2.0);
         g2d.drawImage(this.img, transform, null);
         g2d.dispose();
         return rotated;
@@ -56,5 +63,21 @@ public final class Img {
 
     public int getHeight() {
         return this.img.getHeight();
+    }
+
+    public void draw(Graphics2D g2d, Vec2 position) {
+        this.draw(g2d, position, 0);
+    }
+
+    public void draw(Graphics2D g2d, Vec2 position, double rotation) {
+        BufferedImage img = this.img;
+        if (rotation != 0) {
+            img = this.getRotated(rotation);
+        }
+        g2d.drawImage(
+                img,
+                (int) position.getX() - this.getWidth() / 2,
+                (int) position.getY() - this.getHeight() / 2,
+                null);
     }
 }

@@ -22,6 +22,10 @@ public final class Vec2 {
         return this.y;
     }
 
+    public double getRadians() {
+        return Math.atan2(this.x, this.y);
+    }
+
     public double norm() {
         return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
     }
