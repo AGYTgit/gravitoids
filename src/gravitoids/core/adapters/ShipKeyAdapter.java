@@ -1,0 +1,46 @@
+package gravitoids.core.adapters;
+
+import gravitoids.entity.Controllable;
+
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.function.Consumer;
+
+public class ShipKeyAdapter extends KeyAdapter {
+    private Controllable entity;
+
+    public ShipKeyAdapter(Controllable entity) {
+        this.entity = entity;
+    }
+
+    public void setController(Controllable newController) {
+        this.entity = newController;
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        setControllables(true, e);
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        setControllables(false, e);
+    }
+
+    private void setControllables(boolean pressed, KeyEvent e) {
+        int key = e.getKeyCode();
+        Consumer<Controllable> action = switch (key) {
+            case KeyEvent.VK_SPACE -> c -> c.setSpace(pressed);
+            case KeyEvent.VK_Y, KeyEvent.VK_W -> c -> c.setUp(pressed);
+            case KeyEvent.VK_E, KeyEvent.VK_S -> c -> c.setDown(pressed);
+            case KeyEvent.VK_O, KeyEvent.VK_A -> c -> c.setRight(pressed);
+            case KeyEvent.VK_U, KeyEvent.VK_D -> c -> c.setLeft(pressed);
+            default -> null;
+        };
+        if (action == null) {
+            return;
+        }
+
+        action.accept(this.entity);
+    }
+}
