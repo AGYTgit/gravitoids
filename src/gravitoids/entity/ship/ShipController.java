@@ -45,6 +45,13 @@ public final class ShipController implements Controllable {
     public boolean isSpace() { return space; }
     public boolean isSpecial() { return special; }
 
+    // public boolean isBatteryActive() { return this.battery.isActive(); }
+    // public boolean isThrusterActive() { return this.thruster.isActive(); }
+    // public boolean isStabilizerActive() { return this.stabilizer.isActive(); }
+    // public boolean isGyroActive() { return this.gyro.isActive(); }
+    // public boolean isWeaponActive() { return this.weapon.isActive(); }
+    // public boolean isShieldActive() { return this.shield.isActive(); }
+
     public void setBattery(Battery battery) { this.battery = battery; }
 	public void setThruster(Thruster thruster) { this.thruster = thruster; }
 	public void setStabilizer(Stabilizer stabilizer) { this.stabilizer = stabilizer; }

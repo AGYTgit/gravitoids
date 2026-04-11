@@ -13,7 +13,7 @@ public class NormalAsteroid extends Asteroid implements Damageable {
 
     private static final double MAX_HEALTH_CAPACITY = 10;
 
-    private final double rotationSpeed = 0.02;
+    private double rotationSpeed = Math.random() / 10;
 
     private double rotation = Math.PI * 1.5;
 
@@ -45,6 +45,7 @@ public class NormalAsteroid extends Asteroid implements Damageable {
     @Override
     public void takeDamage(double value) {
         this.health -= value;
+        this.rotationSpeed = Math.random() / 10;
         System.out.printf("astr health: %f\n", this.health);
     }
 

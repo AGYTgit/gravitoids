@@ -16,7 +16,7 @@ public abstract class Module {
         return this.moduleController;
     }
 
-    protected boolean isActive() {
+    public boolean isActive() {
         return this.active;
     }
 
