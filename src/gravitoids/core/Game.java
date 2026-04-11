@@ -7,6 +7,7 @@ import gravitoids.entity.Entity;
 import gravitoids.entity.Renderable;
 import gravitoids.entity.asteroid.NormalAsteroid;
 import gravitoids.entity.physics.CollisionHandler;
+import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
 import gravitoids.core.adapters.GameKeyAdapter;
 import gravitoids.core.adapters.ShipKeyAdapter;
@@ -119,7 +120,7 @@ public final class Game extends JPanel {
                 continue;
             }
             entity.update();
-            // PCore.applyGravityBetweenMultiple(entities);
+            PCore.applyGravityBetweenMultiple(entities);
             CollisionHandler.handleCollisionBetweenMultiple(entities);
             entities.removeIf(e -> e instanceof Damageable damageable && !damageable.isAlive());
         }

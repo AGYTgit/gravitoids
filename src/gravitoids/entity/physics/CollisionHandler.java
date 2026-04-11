@@ -4,11 +4,12 @@ import java.util.ArrayList;
 
 import gravitoids.entity.Damageable;
 import gravitoids.entity.Entity;
-
+import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
 public final class CollisionHandler {
     private static final double IMPULSE_THRESHOLD = 0.1;
+    private static final double DAMAGE_FACTOR = 0.02;
 
     public static void handleCollisionBetweenMultiple(ArrayList<Entity> entities) {
         for (int i = 0; i < entities.size(); ++i) {
@@ -59,18 +60,7 @@ public final class CollisionHandler {
             return;
         }
 
-        if (sourceEntity instanceof Damageable sourceDamageable) {
-            if (targetEntity instanceof Damageable targetDamageable) {
-                double damageFactor = 0.02;
-
-                double absSpeedAlongNormal = Math.abs(relativeVelocity.norm());
-
-                if (absSpeedAlongNormal > 1) {
-                    sourceDamageable.takeDamage(damageFactor * absSpeedAlongNormal * targetPCore.getMass());
-                    targetDamageable.takeDamage(damageFactor * absSpeedAlongNormal * sourcePCore.getMass());
-                }
-            }
-        }
+        applyDamage(sourceEntity, targetEntity, relativeVelocity);
 
         double overlap = combinedRadius - distance;
 
@@ -101,7 +91,33 @@ public final class CollisionHandler {
 
         sourcePCore.setVelocity(sourcePCore.getVelocity().add(impulseVec.mul(invMass1)));
         targetPCore.setVelocity(targetPCore.getVelocity().sub(impulseVec.mul(invMass2)));
+    }
 
-        return;
+    private static void applyDamage(Entity sourceEntity, Entity targetEntity, Vec2 relativeVelocity) {
+        PCore sourcePCore = sourceEntity.getPCore();
+        PCore targetPCore = targetEntity.getPCore();
+
+        double absSpeedAlongNormal = Math.abs(relativeVelocity.norm());
+
+        if (absSpeedAlongNormal < 1) {
+            return;
+        }
+
+        double sourceDamage = DAMAGE_FACTOR * absSpeedAlongNormal * targetPCore.getMass();
+        double targetDamage = DAMAGE_FACTOR * absSpeedAlongNormal * sourcePCore.getMass();
+
+        if (sourceEntity instanceof Projectile sourceProjectile) {
+            targetDamage *= sourceProjectile.getDamageMultiplyer();
+        }
+        if (targetEntity instanceof Projectile targetProjectile) {
+            sourceDamage *= targetProjectile.getDamageMultiplyer();
+        }
+
+        if (sourceEntity instanceof Damageable sourceDamageable) {
+            sourceDamageable.takeDamage(sourceDamage);
+        }
+        if (targetEntity instanceof Damageable targetDamageable) {
+            targetDamageable.takeDamage(targetDamage);
+        }
     }
 }

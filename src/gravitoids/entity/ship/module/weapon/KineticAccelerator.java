@@ -12,10 +12,13 @@ import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
 public final class KineticAccelerator extends Weapon implements UsesEnergy {
-    private static final double BULLET_MASS = 5;
+    private static final double BULLET_GRAVITY_MULTIPLYER = 2;
+    private static final double BULLET_DAMAGE_MULTIPLYER = 150;
+
+    private static final double BULLET_MASS = 0.1;
     private static final double BULLET_VELOCITY = 12;
     private static final double BULLET_HEALTH = 1;
-    private static final Vec2 BULLET_SIZE = new Vec2(8, 8);
+    private static final Vec2 BULLET_SIZE = new Vec2(8, 16);
     private static final double BULLET_SPAWN_OFFSET = 10;
 
     private static final int AMMO_CAPACITY = 10;
@@ -84,6 +87,6 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
         ).normalize();
         Vec2 position = this.ship.getPCore().getPosition().add(direction.mul(BULLET_SPAWN_OFFSET));
         Vec2 velocity = this.ship.getPCore().getVelocity().add(direction.mul(BULLET_VELOCITY));
-        return (Projectile) new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH); // NOTE: temp values
+        return (Projectile) new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH, BULLET_DAMAGE_MULTIPLYER, BULLET_GRAVITY_MULTIPLYER);
     }
 }

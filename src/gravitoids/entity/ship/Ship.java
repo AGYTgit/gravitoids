@@ -18,7 +18,7 @@ import gravitoids.math.Vec2;
 
 public final class Ship extends Entity implements Renderable, Damageable {
     private static final Img IMG = new Img("/resources/sprites/ship.png");
-    static { IMG.rescale(20, 20); }
+    static { IMG.rescale(30, 30); }
 
     private static final double MASS = 20;
 

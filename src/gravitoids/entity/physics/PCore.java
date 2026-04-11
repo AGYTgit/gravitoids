@@ -9,7 +9,7 @@ import gravitoids.math.Vec2;
 public class PCore {
     private static final double G_CONSTANT = 6.6;
 
-    private double inverseGravityResistange = 1;
+    private double gravityMultiplier = 1;
 
     private Vec2 position;
     private Vec2 velocity;
@@ -65,8 +65,8 @@ public class PCore {
         this.acceleration = this.acceleration.add(acceleration);
     }
 
-    public void setInverseGravityResistange(double inverseGravityResistange) {
-        this.inverseGravityResistange = inverseGravityResistange;
+    public void setGravityMultiplier(double gravityMultiplier) {
+        this.gravityMultiplier = gravityMultiplier;
     }
 
     public void applyDrag(double magnitude) {
@@ -128,10 +128,11 @@ public class PCore {
 
         Vec2 direction = distanceVec.normalize();
 
-        Vec2 sourceAccelerationVec = direction.mul(sourceEntity.getPCore().inverseGravityResistange).mul(forceMag / sourcePCore.mass);
-        Vec2 targetAccelerationVec = direction.mul(targetEntity.getPCore().inverseGravityResistange).mul(forceMag / targetPCore.mass).mul(-1);
+        Vec2 sourceAccelerationVec = direction.mul(sourceEntity.getPCore().gravityMultiplier).mul(forceMag / sourcePCore.mass);
+        Vec2 targetAccelerationVec = direction.mul(targetEntity.getPCore().gravityMultiplier).mul(forceMag / targetPCore.mass).mul(-1);
 
         sourcePCore.acceleration = sourcePCore.acceleration.add(sourceAccelerationVec);
         targetPCore.acceleration = targetPCore.acceleration.add(targetAccelerationVec);
+
     }
 }

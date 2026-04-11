@@ -7,7 +7,7 @@ import gravitoids.entity.ship.module.UsesEnergy;
 public class InertialDampener extends Stabilizer implements UsesEnergy {
     private static final double BRAKE_STRENGTH = 0.05;
     private static final double DRAG_MAGNITUDE = 0.01;
-    private static final double INVERSE_GRAVITY_RESISTANCE = 0.1;
+    private static final double GRAVITY_MULTIPLIER = 0.1;
 	private static final double ENERGY_DRAW = 1;
     private static final String name = "Inertial Dampener";
 
@@ -37,6 +37,6 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
     @Override
     protected void passiveAction() {
         this.ship.getPCore().applyDrag(1 - DRAG_MAGNITUDE);
-        this.ship.getPCore().setInverseGravityResistange(INVERSE_GRAVITY_RESISTANCE);
+        this.ship.getPCore().setGravityMultiplier(GRAVITY_MULTIPLIER);
     }
 }

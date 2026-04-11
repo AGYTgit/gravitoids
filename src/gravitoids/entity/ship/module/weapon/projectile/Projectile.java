@@ -9,4 +9,6 @@ public abstract class Projectile extends Entity implements Renderable, Damageabl
     protected Projectile(PCore pCore) {
         super(pCore);
     }
+
+    public abstract double getDamageMultiplyer();
 }

@@ -9,14 +9,18 @@ import gravitoids.math.Vec2;
 public final class Bullet extends Projectile {
     private static final Img IMG = new Img("/resources/sprites/bullet.png");
 
+    private final double damageMultiplyer;
+
     private double rotation;
 
     private double health;
 
-    public Bullet(Vec2 position, Vec2 velocity, Vec2 size, double mass, double health) {
+    public Bullet(Vec2 position, Vec2 velocity, Vec2 size, double mass, double health, double damageMultiplyer, double gravityMultiplyer) {
         super(createPCore(position, velocity, size, mass));
         IMG.rescale(size);
         this.health = health;
+        this.damageMultiplyer = damageMultiplyer;
+        this.getPCore().setGravityMultiplier(gravityMultiplyer);
 
         this.setCollidable(true);
     }
@@ -35,6 +39,11 @@ public final class Bullet extends Projectile {
         this.getPCore().update();
         this.rotate();
 	}
+
+    @Override
+    public double getDamageMultiplyer() {
+        return this.damageMultiplyer;
+    }
 
     private void rotate() {
         Vec2 velocity = this.getPCore().getVelocity();
