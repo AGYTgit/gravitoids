@@ -9,12 +9,12 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
     private static final double DRAG_MAGNITUDE = 0.01;
     private static final double GRAVITY_MULTIPLIER = 0.1;
 	private static final double ENERGY_DRAW = 1;
-    private static final String name = "Inertial Dampener";
+    private static final String NAME = "Inertial Dampener";
 
     private Ship ship;
 
     public InertialDampener(Ship ship, ShipController moduleController) {
-        super(name, moduleController);
+        super(NAME, moduleController);
         this.ship = ship;
     }
 

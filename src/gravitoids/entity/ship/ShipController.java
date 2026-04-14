@@ -1,5 +1,7 @@
 package gravitoids.entity.ship;
 
+import java.util.ArrayList;
+
 import gravitoids.entity.Controllable;
 import gravitoids.entity.ship.module.battery.Battery;
 import gravitoids.entity.ship.module.gyro.Gyro;
@@ -7,6 +9,7 @@ import gravitoids.entity.ship.module.shield.Shield;
 import gravitoids.entity.ship.module.stabilizer.Stabilizer;
 import gravitoids.entity.ship.module.thruster.Thruster;
 import gravitoids.entity.ship.module.weapon.Weapon;
+import gravitoids.entity.ship.powerUp.PowerUp;
 
 public final class ShipController implements Controllable {
     private boolean up = false;
@@ -22,6 +25,10 @@ public final class ShipController implements Controllable {
     private Gyro gyro;
     private Weapon weapon;
     private Shield shield;
+
+
+    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
+    private PowerUp powerUp;
 
     public ShipController() {}
 
@@ -52,9 +59,15 @@ public final class ShipController implements Controllable {
 	public void setWeapon(Weapon weapon) { this.weapon = weapon; }
 	public void setShield(Shield shield) { this.shield = shield; }
 
+    public void addPowerUp(PowerUp powerUp) { this.powerUps.add(powerUp); }
+    public void setPowerUp(PowerUp powerUp) { this.powerUp = powerUp; }
+
     public Battery getBattery() { return this.battery; }
     public Weapon getWeapon() { return this.weapon; }
     public Shield getShield() { return this.shield; }
+
+    public ArrayList<PowerUp> getPowerUps() { return this.powerUps; }
+    public PowerUp getPowerUp() { return this.powerUp; }
 
     public void update() {
         this.battery.update();
@@ -63,5 +76,10 @@ public final class ShipController implements Controllable {
         this.gyro.update();
         this.weapon.update();
         this.shield.update();
+
+        if (this.powerUp == null) {
+            return;
+        }
+        this.powerUp.update();
     }
 }

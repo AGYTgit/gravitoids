@@ -7,12 +7,12 @@ import gravitoids.entity.ship.module.UsesEnergy;
 public class LightFlywheel extends Gyro implements UsesEnergy {
     private static final double GYRO_STRENGTH = 0.01;
     private static final double ENERGY_DRAW = 1;
-    private static final String name = "Light Flywheel";
+    private static final String NAME = "Light Flywheel";
 
     private Ship ship;
 
     public LightFlywheel(Ship ship, ShipController shipController) {
-        super(name, shipController);
+        super(NAME, shipController);
         this.ship = ship;
     }
 

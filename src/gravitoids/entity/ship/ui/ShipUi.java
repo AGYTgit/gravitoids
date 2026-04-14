@@ -34,7 +34,7 @@ public final class ShipUi implements Renderable {
         this.position = new Vec2(
                 ScreenSize.getWidth() / 2,
                 ScreenSize.getHeight() - IMG_HEIGHT / 2);
-        this.bar1 = new Bar(position, UI_PATH, "fg-red-", 5, IMG_WIDTH, IMG_HEIGHT);
+        this.bar1 = new Bar(position, UI_PATH, "fg-red-", 5, IMG_WIDTH, IMG_HEIGHT); //: NOTE:
         this.bar2 = new Bar(position, UI_PATH, "fg-blue-", 5, IMG_WIDTH, IMG_HEIGHT);
         this.bar3 = new Bar(position, UI_PATH, "fg-purple-", 5, IMG_WIDTH, IMG_HEIGHT);
         this.bar4 = new Bar(position, UI_PATH, "fg-purple2-", 5, IMG_WIDTH, IMG_HEIGHT);

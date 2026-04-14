@@ -49,6 +49,8 @@ public final class Ship extends Entity implements Renderable, Damageable {
         this.sc.setGyro(new LightFlywheel(this, this.sc));
         this.sc.setWeapon(new KineticAccelerator(this, this.sc, entityAdder));
         this.sc.setShield(new FluxArray(this, this.sc));
+
+        this.sc.setPowerUp(this.sc.getPowerUps().getFirst());
     }
 
     private static PCore createPCore() {

@@ -12,18 +12,6 @@ public abstract class Module {
         this.moduleController = shipController;
     }
 
-    protected ShipController getShipController() {
-        return this.moduleController;
-    }
-
-    public boolean isActive() {
-        return this.active;
-    }
-
-    protected void setActive(boolean state) {
-        this.active = state;
-    }
-
     public String getName() {
         return this.name;
     }
@@ -31,9 +19,17 @@ public abstract class Module {
     public void update() {
         this.passiveAction();
 
-        if (this.isActive()) {
+        if (this.active) {
             this.action();
         }
+    }
+
+    protected ShipController getShipController() {
+        return this.moduleController;
+    }
+
+    protected void setActive(boolean state) {
+        this.active = state;
     }
 
     protected abstract void action();

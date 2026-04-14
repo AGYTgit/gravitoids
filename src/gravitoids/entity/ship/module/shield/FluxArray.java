@@ -9,7 +9,7 @@ public final class FluxArray extends Shield implements UsesEnergy {
     private static final double MAX_SHIELD_CAPACITY = 3;
     private static final double RECHARGE_RATE = 0.02;
     private static final double ENERGY_DRAW = 3;
-    private static final String name = "Flux Array";
+    private static final String NAME = "Flux Array";
 
     private double healthCapacity = MAX_HEALTH_CAPACITY;
     private double shieldCapacity = MAX_SHIELD_CAPACITY;
@@ -17,7 +17,7 @@ public final class FluxArray extends Shield implements UsesEnergy {
     private Ship ship;
 
 	public FluxArray(Ship ship, ShipController shipController) {
-        super(name, shipController);
+        super(NAME, shipController);
         this.ship = ship;
     }
 

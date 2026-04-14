@@ -7,12 +7,12 @@ public final class FluxCell extends Battery {
     private static final int OUTPUT = 7;
     private static final double MAX_CAPACITY = 10;
     private static final double RECHARGE_RATE = 0.1;
-    private static final String name = "Flux Cell";
+    private static final String NAME = "Flux Cell";
 
     private Ship ship;
 
 	public FluxCell(Ship ship, ShipController shipController) {
-        super(name, shipController, OUTPUT, MAX_CAPACITY, RECHARGE_RATE);
+        super(NAME, shipController, OUTPUT, MAX_CAPACITY, RECHARGE_RATE);
         this.ship = ship;
     }
 

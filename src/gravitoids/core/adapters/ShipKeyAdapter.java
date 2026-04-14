@@ -35,6 +35,7 @@ public class ShipKeyAdapter extends KeyAdapter {
             case KeyEvent.VK_E, KeyEvent.VK_S -> c -> c.setDown(pressed);
             case KeyEvent.VK_O, KeyEvent.VK_A -> c -> c.setRight(pressed);
             case KeyEvent.VK_U, KeyEvent.VK_D -> c -> c.setLeft(pressed);
+            case KeyEvent.VK_SHIFT -> c -> c.setSpecial(pressed);
             default -> null;
         };
         if (action == null) {

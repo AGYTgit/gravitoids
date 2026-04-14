@@ -25,7 +25,7 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
     private static final double FIRE_RATE = 5;
     private static final double RELOAD_SPEED = 0.5;
     private static final double ENERGY_DRAW = 3;
-    private static final String name = "Kinetic Accelerator";
+    private static final String NAME = "Kinetic Accelerator";
 
     private boolean canShoot = true;
     private int ammo = AMMO_CAPACITY;
@@ -36,7 +36,7 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
     private Consumer<Entity> entityAdder;
 
     public KineticAccelerator(Ship ship, ShipController shipController, Consumer<Entity> entityAdder) {
-        super(name, shipController);
+        super(NAME, shipController);
         this.ship = ship;
         this.entityAdder = entityAdder;
     }
