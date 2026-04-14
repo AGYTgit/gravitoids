@@ -25,7 +25,7 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
 
     @Override
     public void update() {
-        this.setActive(this.getModuleController().isDown());
+        this.setActive(this.getShipController().isDown());
         super.update();
     }
 

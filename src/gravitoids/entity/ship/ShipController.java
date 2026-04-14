@@ -9,12 +9,12 @@ import gravitoids.entity.ship.module.thruster.Thruster;
 import gravitoids.entity.ship.module.weapon.Weapon;
 
 public final class ShipController implements Controllable {
-    private boolean up;
-    private boolean down;
-    private boolean left;
-    private boolean right;
-    private boolean space;
-    private boolean special;
+    private boolean up = false;
+    private boolean down = false;
+    private boolean left = false;
+    private boolean right = false;
+    private boolean space = false;
+    private boolean special = false;
 
     private Battery battery;
     private Thruster thruster;
@@ -38,19 +38,12 @@ public final class ShipController implements Controllable {
     @Override
     public void setSpecial(boolean state) { this.special = state; }
 
-    public boolean isUp() { return up; }
-    public boolean isDown() { return down; }
-    public boolean isLeft() { return left; }
-    public boolean isRight() { return right; }
-    public boolean isSpace() { return space; }
-    public boolean isSpecial() { return special; }
-
-    // public boolean isBatteryActive() { return this.battery.isActive(); }
-    // public boolean isThrusterActive() { return this.thruster.isActive(); }
-    // public boolean isStabilizerActive() { return this.stabilizer.isActive(); }
-    // public boolean isGyroActive() { return this.gyro.isActive(); }
-    // public boolean isWeaponActive() { return this.weapon.isActive(); }
-    // public boolean isShieldActive() { return this.shield.isActive(); }
+    public boolean isUp() { return this.up; }
+    public boolean isDown() { return this.down; }
+    public boolean isLeft() { return this.left && !(this.left && this.right); }
+    public boolean isRight() { return this.right && !(this.left && this.right); }
+    public boolean isSpace() { return this.space; }
+    public boolean isSpecial() { return this.special; }
 
     public void setBattery(Battery battery) { this.battery = battery; }
 	public void setThruster(Thruster thruster) { this.thruster = thruster; }
@@ -59,9 +52,9 @@ public final class ShipController implements Controllable {
 	public void setWeapon(Weapon weapon) { this.weapon = weapon; }
 	public void setShield(Shield shield) { this.shield = shield; }
 
-    public Shield getShield() {
-        return this.shield;
-    }
+    public Battery getBattery() { return this.battery; }
+    public Weapon getWeapon() { return this.weapon; }
+    public Shield getShield() { return this.shield; }
 
     public void update() {
         this.battery.update();

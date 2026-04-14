@@ -12,7 +12,7 @@ public abstract class Module {
         this.moduleController = shipController;
     }
 
-    protected ShipController getModuleController() {
+    protected ShipController getShipController() {
         return this.moduleController;
     }
 

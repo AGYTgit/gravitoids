@@ -7,7 +7,7 @@ import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
 
 public final class Bullet extends Projectile {
-    private static final Img IMG = new Img("/resources/sprites/bullet.png");
+    private static final Img IMG = new Img("/resources/sprites/projectile/bullet.png");
 
     private final double damageMultiplyer;
 

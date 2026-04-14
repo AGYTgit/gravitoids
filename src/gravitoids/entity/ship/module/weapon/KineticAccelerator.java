@@ -49,8 +49,8 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
     @Override
     public void update() {
         if (this.canShoot) {
-            this.setActive(this.getModuleController().isSpace());
-        } else if (!this.getModuleController().isSpace()) {
+            this.setActive(this.getShipController().isSpace());
+        } else if (!this.getShipController().isSpace()) {
             this.canShoot = true;
         }
         super.update();

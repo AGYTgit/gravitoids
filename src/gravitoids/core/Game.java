@@ -26,7 +26,6 @@ public final class Game extends JPanel {
 
     private ShipKeyAdapter keyAdapter;
 
-    private Vec2 screenSize;
     private Thread gameLoop;
     private boolean isRunning = false;
 
@@ -36,9 +35,7 @@ public final class Game extends JPanel {
 
     private ArrayList<Entity> entities;
 
-    public Game(Vec2 screenSize) {
-        this.screenSize = screenSize;
-
+    public Game() {
         this.setBackground(Color.BLACK);
         this.setFocusable(true);
 
@@ -67,6 +64,8 @@ public final class Game extends JPanel {
             }
         }
 
+        this.ship.drawUi(g2d);
+
         drawTimer(g2d);
     }
 
@@ -81,7 +80,7 @@ public final class Game extends JPanel {
 
         // Calculate centering
         java.awt.FontMetrics metrics = g2d.getFontMetrics();
-        int x = (int) ((screenSize.getX() - metrics.stringWidth(timeText)) / 2);
+        int x = (int) ((ScreenSize.getWidth() - metrics.stringWidth(timeText)) / 2);
         int y = metrics.getAscent() + 10;
 
         g2d.drawString(timeText, x, y);
@@ -93,8 +92,8 @@ public final class Game extends JPanel {
         this.createShip();
 
         this.entities.add((Entity) new NormalAsteroid(new Vec2(300, 300), new Vec2(), 20)); // NOTE: temporary
-        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300), new Vec2(), 20)); // NOTE: temporary
-                                                                                            //
+        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300), new Vec2(), 20));
+
         this.gameStartTime = System.currentTimeMillis();
     }
 
@@ -108,7 +107,7 @@ public final class Game extends JPanel {
     }
 
     private void createShip() {
-        this.ship = new Ship(this.screenSize, this::addEntity);
+        this.ship = new Ship(this::addEntity);
         this.entities.add((Entity) ship);
         this.keyAdapter.setController((Controllable) this.ship.getShicController());
     }

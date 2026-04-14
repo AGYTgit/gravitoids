@@ -23,8 +23,8 @@ public class LightFlywheel extends Gyro implements UsesEnergy {
 
     @Override
     public void update() {
-        this.setActive(this.getModuleController().isLeft() ||
-                this.getModuleController().isRight());
+        this.setActive(this.getShipController().isLeft() ||
+                this.getShipController().isRight());
         super.update();
     }
 
@@ -33,7 +33,7 @@ public class LightFlywheel extends Gyro implements UsesEnergy {
         double twoPi = Math.PI * 2;
         double gyroStrength = this.calculateGyroStrengthBasedOnVelocity();
 
-        if (this.getModuleController().isLeft()) {
+        if (this.getShipController().isLeft()) {
             this.ship.setRotation((this.ship.getRotation() + twoPi * gyroStrength) % twoPi);
         } else {
             this.ship.setRotation((this.ship.getRotation() - twoPi * gyroStrength + twoPi) % twoPi);

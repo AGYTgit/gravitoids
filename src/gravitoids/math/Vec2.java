@@ -42,9 +42,12 @@ public final class Vec2 {
         return this.getX() * v.getX() + this.getY() * v.getY();
     }
 
-    public Vec2 mod(int value) {
-        Vec2 added = this.add(new Vec2(value, value));
-        return new Vec2(added.getX() % value, added.getY() % value);
+    public Vec2 modX(int value) {
+        return new Vec2((this.x + value) % value, this.y);
+    }
+
+    public Vec2 modY(int value) {
+        return new Vec2(this.x, (this.y + value) % value);
     }
 
     public Vec2 add(Vec2 v) {

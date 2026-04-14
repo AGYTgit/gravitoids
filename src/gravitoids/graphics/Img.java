@@ -1,7 +1,10 @@
 package gravitoids.graphics;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Rectangle;
+import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -30,6 +33,10 @@ public final class Img {
 
     public void rescale(int width, int height) {
         if (width <= 0 || height <= 0) {
+            return;
+        }
+
+        if (width == this.img.getWidth() && height == this.img.getHeight()) {
             return;
         }
 

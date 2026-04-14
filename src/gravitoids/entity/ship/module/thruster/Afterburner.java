@@ -24,7 +24,7 @@ public final class Afterburner extends Thruster implements UsesEnergy {
 
     @Override
     public void update() {
-        this.setActive(this.getModuleController().isUp());
+        this.setActive(this.getShipController().isUp());
         super.update();
     }
 
