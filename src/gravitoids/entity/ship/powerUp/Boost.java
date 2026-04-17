@@ -8,7 +8,7 @@ import gravitoids.math.Vec2;
 public final class Boost extends PowerUp implements ConsumesEnergy, UsesEnergy {
     private static final String NAME = "Boost";
     private static final int ENERGY_COST = 2;
-    private static final double ENERGY_DRAIN = 0.01;
+    private static final double ENERGY_DRAIN = 0.05;
     private static final double BOOST_SPEED = 15;
 
     private boolean isBoosting = false;
@@ -41,11 +41,6 @@ public final class Boost extends PowerUp implements ConsumesEnergy, UsesEnergy {
 
     @Override
     protected void action() {
-        if (this.isBoosting) {
-            this.safeAction();
-            return;
-        }
-
         if (!this.isBoosting) {
             if (this.getShipController().getBattery().getCapacity() < ENERGY_COST) {
                 return;
