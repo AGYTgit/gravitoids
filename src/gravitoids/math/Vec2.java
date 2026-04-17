@@ -68,6 +68,18 @@ public final class Vec2 {
                 this.getY() - v.getY());
     }
 
+    public Vec2 addX(double x) {
+        return new Vec2(
+                this.getX() + x,
+                this.getY());
+    }
+
+    public Vec2 addY(double y) {
+        return new Vec2(
+                this.getX(),
+                this.getY() + y);
+    }
+
     public Vec2 mul(double multiplier) {
         return new Vec2(
                 this.getX() * multiplier,

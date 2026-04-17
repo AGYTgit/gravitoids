@@ -1,4 +1,4 @@
-# Gravitoids 2.0 — 8-Week Development Timeline
+Gravitoids 2.0 — 8-Week Development Timeline
 
 > Solo project. Target: 10–15 hours/week. Total estimated: ~84–103 hours.
 

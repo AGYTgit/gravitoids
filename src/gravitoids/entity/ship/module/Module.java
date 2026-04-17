@@ -4,12 +4,12 @@ import gravitoids.entity.ship.ShipController;
 
 public abstract class Module {
     private String name;
-    private final ShipController moduleController;
+    private final ShipController sc;
     private boolean active = false;
 
     protected Module(String name, ShipController shipController) {
         this.name = name;
-        this.moduleController = shipController;
+        this.sc = shipController;
     }
 
     public String getName() {
@@ -25,7 +25,7 @@ public abstract class Module {
     }
 
     protected ShipController getShipController() {
-        return this.moduleController;
+        return this.sc;
     }
 
     protected void setActive(boolean state) {

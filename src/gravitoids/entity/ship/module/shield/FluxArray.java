@@ -1,24 +1,22 @@
 package gravitoids.entity.ship.module.shield;
 
 import gravitoids.entity.ship.ShipController;
-import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.UsesEnergy;
 
 public final class FluxArray extends Shield implements UsesEnergy {
-    private static final double MAX_HEALTH_CAPACITY = 5;
-    private static final double MAX_SHIELD_CAPACITY = 3;
-    private static final double RECHARGE_RATE = 0.02;
-    private static final double ENERGY_DRAW = 3;
+    private static final int MAX_HEALTH_CAPACITY = 3;
+    private static final int MAX_SHIELD_CAPACITY = 2;
+    private static final double RECHARGE_RATE = 0.00666;
+    private static final double ENERGY_DRAIN = 0.01;
     private static final String NAME = "Flux Array";
 
     private double healthCapacity = MAX_HEALTH_CAPACITY;
     private double shieldCapacity = MAX_SHIELD_CAPACITY;
 
-    private Ship ship;
+    private boolean shielded = true;
 
-	public FluxArray(Ship ship, ShipController shipController) {
-        super(NAME, shipController);
-        this.ship = ship;
+	public FluxArray(ShipController shipController) {
+        super(NAME, shipController, MAX_HEALTH_CAPACITY, MAX_SHIELD_CAPACITY);
     }
 
     @Override
@@ -27,26 +25,20 @@ public final class FluxArray extends Shield implements UsesEnergy {
     }
 
     @Override
-    public double getMaxHealthCapacity() {
-        return MAX_HEALTH_CAPACITY;
-    }
-
-    @Override
     public double getShieldCapacity() {
+        if (!this.shielded) {
+            return 0;
+        }
         return this.shieldCapacity;
     }
-
-    @Override
-    public double getMaxShieldhCapacity() {
-        return MAX_SHIELD_CAPACITY;
-    }
-
+    
     @Override
     public void takeDamage(double value) {
-        if (this.shieldCapacity > 0) {
+        if (this.shielded) {
             this.shieldCapacity -= value;
-            if (this.shieldCapacity < 0) {
+            if (this.shieldCapacity <= 0) {
                 this.shieldCapacity = 0;
+                this.shielded = false;
             }
             return;
         }
@@ -56,19 +48,24 @@ public final class FluxArray extends Shield implements UsesEnergy {
 
 	@Override
 	public double getEnergyDrain() {
-        return ENERGY_DRAW;
+        return ENERGY_DRAIN;
 	}
 
 	@Override
-	protected void action() {} // NOTE: maybe add toggle option for shield?
+	protected void action() {}
 
 	@Override
 	protected void passiveAction() {
-        // if (this.shieldCapacity < MAX_SHIELD_CAPACITY) {
-        //     this.shieldCapacity += RECHARGE_RATE;
-        //     if (this.shieldCapacity > MAX_SHIELD_CAPACITY) {
-        //         this.shieldCapacity = MAX_SHIELD_CAPACITY;
-        //     }
-        // }
+        if (this.shieldCapacity < MAX_SHIELD_CAPACITY) {
+            this.getShipController().getBattery().drainCapacity(ENERGY_DRAIN);
+            this.shieldCapacity += RECHARGE_RATE;
+            if (this.shieldCapacity > MAX_SHIELD_CAPACITY) {
+                this.shieldCapacity = MAX_SHIELD_CAPACITY;
+            }
+        }
+
+        if (this.shieldCapacity >= 1) {
+            this.shielded = true;
+        }
 	}
 }

@@ -8,7 +8,7 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
     private static final double BRAKE_STRENGTH = 0.05;
     private static final double DRAG_MAGNITUDE = 0.01;
     private static final double GRAVITY_MULTIPLIER = 0.1;
-	private static final double ENERGY_DRAW = 1;
+	private static final double ENERGY_DRAIN = 1;
     private static final String NAME = "Inertial Dampener";
 
     private Ship ship;
@@ -20,7 +20,7 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
 
 	@Override
 	public double getEnergyDrain() {
-        return ENERGY_DRAW;
+        return ENERGY_DRAIN;
 	}
 
     @Override

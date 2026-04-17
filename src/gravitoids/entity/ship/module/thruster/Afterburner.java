@@ -5,12 +5,13 @@ import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.AllowsPowerUp;
 import gravitoids.entity.ship.module.UsesEnergy;
-import gravitoids.entity.ship.powerUp.Dash;
+import gravitoids.entity.ship.module.battery.Battery;
+import gravitoids.entity.ship.powerUp.Boost;
 import gravitoids.math.Vec2;
 
 public final class Afterburner extends Thruster implements UsesEnergy, AllowsPowerUp {
     private static final double THRUST_STRENGTH = 0.8;
-    private static final double ENERGY_DRAW = 3;
+    private static final double ENERGY_DRAIN = 0.005;
     private static final String NAME = "Afterburner";
 
     private Ship ship;
@@ -19,12 +20,12 @@ public final class Afterburner extends Thruster implements UsesEnergy, AllowsPow
         super(NAME, shipController);
         this.ship = ship;
 
-        this.getShipController().addPowerUp(new Dash(this.ship, shipController));
+        this.getShipController().addPowerUp(new Boost(this.ship, shipController));
     }
 
     @Override
     public double getEnergyDrain() {
-        return ENERGY_DRAW;
+        return ENERGY_DRAIN;
     }
 
     @Override
@@ -35,6 +36,12 @@ public final class Afterburner extends Thruster implements UsesEnergy, AllowsPow
 
     @Override
     protected void action() {
+        Battery b = this.getShipController().getBattery();
+        if (b.getCapacity() < ENERGY_DRAIN) {
+            return;
+        }
+        this.getShipController().getBattery().drainCapacity(ENERGY_DRAIN);
+
         Vec2 direction = new Vec2(
                 Math.cos(this.ship.getRotation()),
                 Math.sin(this.ship.getRotation()));

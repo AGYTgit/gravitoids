@@ -27,7 +27,7 @@ public final class ShipController implements Controllable {
     private Shield shield;
 
 
-    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
+    private final ArrayList<PowerUp> possiblePowerUps = new ArrayList<>();
     private PowerUp powerUp;
 
     public ShipController() {}
@@ -59,14 +59,14 @@ public final class ShipController implements Controllable {
 	public void setWeapon(Weapon weapon) { this.weapon = weapon; }
 	public void setShield(Shield shield) { this.shield = shield; }
 
-    public void addPowerUp(PowerUp powerUp) { this.powerUps.add(powerUp); }
+    public void addPowerUp(PowerUp powerUp) { this.possiblePowerUps.add(powerUp); }
     public void setPowerUp(PowerUp powerUp) { this.powerUp = powerUp; }
 
     public Battery getBattery() { return this.battery; }
     public Weapon getWeapon() { return this.weapon; }
     public Shield getShield() { return this.shield; }
 
-    public ArrayList<PowerUp> getPowerUps() { return this.powerUps; }
+    public ArrayList<PowerUp> getPossiblePowerUps() { return this.possiblePowerUps; }
     public PowerUp getPowerUp() { return this.powerUp; }
 
     public void update() {

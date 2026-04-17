@@ -34,7 +34,7 @@ public final class Ship extends Entity implements Renderable, Damageable {
     private static final double MASS = 10;
 
     private final ShipController sc = new ShipController();
-    private final ShipUi ui = new ShipUi(this.sc);
+    private final ShipUi ui;
 
     private double rotation = Math.PI * 1.5;
 
@@ -43,14 +43,16 @@ public final class Ship extends Entity implements Renderable, Damageable {
 
         this.setCollidable(true);
 
-        this.sc.setBattery(new FluxCell(this, this.sc)); // NOTE: temporary
+        this.sc.setBattery(new FluxCell(this.sc)); // NOTE: temporary
         this.sc.setThruster(new Afterburner(this, this.sc));
         this.sc.setStabilizer(new InertialDampener(this, this.sc));
         this.sc.setGyro(new LightFlywheel(this, this.sc));
         this.sc.setWeapon(new KineticAccelerator(this, this.sc, entityAdder));
-        this.sc.setShield(new FluxArray(this, this.sc));
+        this.sc.setShield(new FluxArray(this.sc));
 
-        this.sc.setPowerUp(this.sc.getPowerUps().getFirst());
+        this.sc.setPowerUp(this.sc.getPossiblePowerUps().getFirst());
+
+        this.ui = new ShipUi(this.sc);
     }
 
     private static PCore createPCore() {
