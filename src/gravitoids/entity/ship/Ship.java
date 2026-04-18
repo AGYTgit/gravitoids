@@ -97,6 +97,7 @@ public final class Ship extends Entity implements Renderable, Damageable {
 
     @Override
     public void update() {
+        super.update();
         this.getPCore().update();
         this.sc.update();
         this.ui.update();

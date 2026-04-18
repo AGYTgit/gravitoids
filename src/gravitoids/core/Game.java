@@ -1,11 +1,10 @@
 package gravitoids.core;
 
-import gravitoids.math.Vec2;
 import gravitoids.entity.Controllable;
 import gravitoids.entity.Damageable;
 import gravitoids.entity.Entity;
 import gravitoids.entity.Renderable;
-import gravitoids.entity.asteroid.NormalAsteroid;
+import gravitoids.entity.asteroid.AsteroidSpawner;
 import gravitoids.entity.physics.CollisionHandler;
 import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
@@ -34,6 +33,8 @@ public final class Game extends JPanel {
     private Ship ship;
 
     private ArrayList<Entity> entities;
+
+    private AsteroidSpawner as;
 
     public Game() {
         this.setBackground(Color.BLACK);
@@ -88,11 +89,10 @@ public final class Game extends JPanel {
 
     public void initToDefaultState() {
         this.entities = new ArrayList<Entity>();
+        this.as = new AsteroidSpawner(this::addEntity);
+        this.as.setActive(true);
 
         this.createShip();
-
-        this.entities.add((Entity) new NormalAsteroid(new Vec2(300, 300), new Vec2(), 20)); // NOTE: temporary
-        this.entities.add((Entity) new NormalAsteroid(new Vec2(500, 300), new Vec2(), 20));
 
         this.gameStartTime = System.currentTimeMillis();
     }
@@ -121,13 +121,16 @@ public final class Game extends JPanel {
             entity.update();
             PCore.applyGravityBetweenMultiple(entities);
             CollisionHandler.handleCollisionBetweenMultiple(entities);
+            entities.removeIf(e -> e.isOutOfBounds());
             entities.removeIf(e -> e instanceof Damageable damageable && !damageable.isAlive());
         }
 
-        if (!this.ship.isAlive()) {
-            // this.isRunning = false;
+        if (!this.ship.isAlive() || this.ship.isOutOfBounds()) {
+            // this.isRunning = false; // NOTE: temporary
             this.initToDefaultState();
         }
+
+        System.out.println(this.entities.size());
     }
 
     private void setupGameLoop() {
@@ -153,6 +156,8 @@ public final class Game extends JPanel {
                 if (tickDT >= TPSDelay) {
                     tickST = System.nanoTime();
                     // System.out.printf("tps\n");
+
+                    this.as.update();
                     this.updateEntities();
                 }
 

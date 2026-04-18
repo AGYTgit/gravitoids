@@ -2,7 +2,6 @@ package gravitoids.entity.physics;
 
 import java.util.ArrayList;
 
-import gravitoids.core.ScreenSize;
 import gravitoids.entity.Entity;
 
 import gravitoids.math.Vec2;
@@ -81,9 +80,9 @@ public class PCore {
         this.velocity = this.velocity.add(this.acceleration);
         this.acceleration = new Vec2();
         this.position = this.position
-            .add(this.velocity)
-            .modX(ScreenSize.getWidth())
-            .modY(ScreenSize.getHeight());
+            .add(this.velocity);
+            // .modX(ScreenSize.getWidth())
+            // .modY(ScreenSize.getHeight());
     }
 
     public void applyEnergyInDirection(Vec2 direction, double energy) {

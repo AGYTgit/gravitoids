@@ -22,7 +22,7 @@ public final class Vec2 {
         return this.y;
     }
 
-    public double getRadians() {
+    public double toRadians() {
         return -Math.atan2(this.x, this.y) + Math.PI / 2;
     }
 

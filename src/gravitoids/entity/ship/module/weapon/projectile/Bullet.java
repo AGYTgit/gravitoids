@@ -36,6 +36,7 @@ public final class Bullet extends Projectile {
 
 	@Override
 	public void update() {
+        super.update();
         this.getPCore().update();
         this.rotate();
 	}
@@ -51,7 +52,7 @@ public final class Bullet extends Projectile {
             return;
         }
 
-        this.rotation = velocity.getRadians();
+        this.rotation = velocity.toRadians();
     }
 
 	@Override
