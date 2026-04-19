@@ -20,8 +20,12 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 
 public final class Game extends JPanel {
-    private static final java.awt.Font TIMER_FONT = new java.awt.Font("JetBrains Mono", java.awt.Font.PLAIN, 24);
+    private static final java.awt.Font FONT = new java.awt.Font("JetBrains Mono", java.awt.Font.PLAIN, 24);
     private static final String TEXT_COLOR = "#cdd6f4";
+
+    private int fps = 0;
+    private long lastFpsUpdateNs = 0;
+    private String displayedFpsText = "0.00 FPS";
 
     private ShipKeyAdapter keyAdapter;
 
@@ -34,7 +38,7 @@ public final class Game extends JPanel {
 
     private ArrayList<Entity> entities;
 
-    private AsteroidSpawner as;
+    private AsteroidSpawner asteroidSpawner;
 
     public Game() {
         this.setBackground(Color.BLACK);
@@ -68,6 +72,7 @@ public final class Game extends JPanel {
         this.ship.drawUi(g2d);
 
         drawTimer(g2d);
+        drawFps(g2d);
     }
 
     private void drawTimer(Graphics2D g2d) {
@@ -77,9 +82,8 @@ public final class Game extends JPanel {
         String timeText = String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
 
         g2d.setColor(Color.decode(TEXT_COLOR));
-        g2d.setFont(TIMER_FONT);
+        g2d.setFont(FONT);
 
-        // Calculate centering
         java.awt.FontMetrics metrics = g2d.getFontMetrics();
         int x = (int) ((ScreenSize.getWidth() - metrics.stringWidth(timeText)) / 2);
         int y = metrics.getAscent() + 10;
@@ -87,10 +91,32 @@ public final class Game extends JPanel {
         g2d.drawString(timeText, x, y);
     }
 
+    private void drawFps(Graphics2D g2d) {
+        long currentTime = System.nanoTime();
+        this.fps++;
+
+        if (currentTime - lastFpsUpdateNs >= 1000000000) {
+            this.displayedFpsText = String.format("%d FPS", this.fps);
+
+            this.fps = 0;
+            this.lastFpsUpdateNs = currentTime;
+        }
+
+        g2d.setColor(Color.decode(TEXT_COLOR));
+        g2d.setFont(FONT.deriveFont(12f));
+
+        java.awt.FontMetrics metrics = g2d.getFontMetrics();
+        int padding = 5;
+        int x = padding;
+        int y = metrics.getAscent() + padding;
+
+        g2d.drawString(this.displayedFpsText, x, y);
+    }
+
     public void initToDefaultState() {
         this.entities = new ArrayList<Entity>();
-        this.as = new AsteroidSpawner(this::addEntity);
-        this.as.setActive(true);
+        this.asteroidSpawner = new AsteroidSpawner(this::addEntity);
+        this.asteroidSpawner.setActive(true);
 
         this.createShip();
 
@@ -129,8 +155,6 @@ public final class Game extends JPanel {
             // this.isRunning = false; // NOTE: temporary
             this.initToDefaultState();
         }
-
-        System.out.println(this.entities.size());
     }
 
     private void setupGameLoop() {
@@ -145,8 +169,6 @@ public final class Game extends JPanel {
             final long FPSTarget = 240;
             final long FPSDelay = 1000000000 / FPSTarget;
 
-            double fps = 0;
-
             while (this.isRunning) {
                 long startTime = System.nanoTime();
 
@@ -155,15 +177,12 @@ public final class Game extends JPanel {
 
                 if (tickDT >= TPSDelay) {
                     tickST = System.nanoTime();
-                    // System.out.printf("tps\n");
-
-                    this.as.update();
+                    this.asteroidSpawner.update();
                     this.updateEntities();
                 }
 
                 if (frameDT >= FPSDelay) {
                     frameST = System.nanoTime();
-                    // System.out.printf("fps\n");
                     this.repaint();
                 }
             }

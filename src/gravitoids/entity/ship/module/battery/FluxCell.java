@@ -54,7 +54,6 @@ public final class FluxCell extends Battery {
 
     @Override
     protected void passiveAction() {
-        System.out.println(this.capacity);
         this.recharge(RECHARGE_RATE);
     }
 }

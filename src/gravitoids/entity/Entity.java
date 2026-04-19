@@ -41,10 +41,6 @@ public abstract class Entity {
 
         if (distanceNorm > outOfBoundsDistanceNorm) {
             this.outOfBounds = true;
-
-            if (this instanceof Damageable damageable) {
-                damageable.takeDamage(9999);
-            }
         }
     }
 }

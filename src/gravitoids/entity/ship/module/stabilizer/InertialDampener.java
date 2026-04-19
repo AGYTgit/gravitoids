@@ -2,7 +2,7 @@ package gravitoids.entity.ship.module.stabilizer;
 
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.UsesEnergy;
 
 public class InertialDampener extends Stabilizer implements UsesEnergy {
     private static final double BRAKE_STRENGTH = 0.05;

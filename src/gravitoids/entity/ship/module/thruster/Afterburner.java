@@ -4,7 +4,7 @@ import gravitoids.entity.ship.ShipController;
 
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.AllowsPowerUp;
-import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.UsesEnergy;
 import gravitoids.entity.ship.module.battery.Battery;
 import gravitoids.entity.ship.powerUp.Boost;
 import gravitoids.math.Vec2;

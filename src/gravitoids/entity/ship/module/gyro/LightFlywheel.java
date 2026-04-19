@@ -2,7 +2,7 @@ package gravitoids.entity.ship.module.gyro;
 
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.UsesEnergy;
 
 public class LightFlywheel extends Gyro implements UsesEnergy {
     private static final double GYRO_STRENGTH = 0.01;

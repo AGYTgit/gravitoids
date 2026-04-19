@@ -8,7 +8,7 @@ import gravitoids.entity.Damageable;
 import java.awt.Graphics2D;
 
 public class NormalAsteroid extends Asteroid implements Damageable {
-    private static final Img IMG = new Img("/resources/sprites/asteroid/normalAsteroid.png");
+    private static final Img IMG = new Img("/resources/sprites/asteroid/scrap.png");
     static { IMG.rescale(20, 20); }
 
     private static final double MAX_HEALTH_CAPACITY = 5;

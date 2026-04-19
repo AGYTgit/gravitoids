@@ -5,13 +5,13 @@ import gravitoids.entity.Entity;
 
 import java.util.function.Consumer;
 
+import gravitoids.entity.ship.CostsEnergy;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.module.UsesEnergy;
 import gravitoids.entity.ship.module.weapon.projectile.Bullet;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
-public final class KineticAccelerator extends Weapon implements UsesEnergy {
+public final class KineticAccelerator extends Weapon implements CostsEnergy {
     private static final double BULLET_GRAVITY_MULTIPLYER = 2;
     private static final double BULLET_DAMAGE_MULTIPLYER = 150;
 
@@ -23,8 +23,7 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
 
     private static final int AMMO_CAPACITY = 10;
     private static final double FIRE_RATE = 5;
-    private static final double RELOAD_SPEED = 0.5;
-    private static final double ENERGY_DRAW = 3;
+    private static final double ENERGY_COST = 0.2;
     private static final String NAME = "Kinetic Accelerator";
 
     private boolean canShoot = true;
@@ -42,8 +41,8 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
     }
 
     @Override
-    public double getEnergyDrain() {
-        return ENERGY_DRAW;
+    public double getEnergyCost() {
+        return ENERGY_COST;
     }
 
     @Override
@@ -59,11 +58,13 @@ public final class KineticAccelerator extends Weapon implements UsesEnergy {
 
     @Override
     protected void action() {
-        if (this.ammo > 0) {
-            this.shoot();
-            this.ammo--;
-            this.canShoot = false;
+        if (this.getShipController().getBattery().getCapacity() < ENERGY_COST) {
+            return;
         }
+        this.getShipController().getBattery().drainCapacity(ENERGY_COST);
+
+        this.shoot();
+        this.canShoot = false;
     }
 
     @Override

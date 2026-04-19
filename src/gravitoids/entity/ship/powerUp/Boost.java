@@ -2,12 +2,13 @@ package gravitoids.entity.ship.powerUp;
 
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.ShipController;
-import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.UsesEnergy;
+import gravitoids.entity.ship.CostsEnergy;
 import gravitoids.math.Vec2;
 
-public final class Boost extends PowerUp implements ConsumesEnergy, UsesEnergy {
+public final class Boost extends PowerUp implements CostsEnergy, UsesEnergy {
     private static final String NAME = "Boost";
-    private static final int ENERGY_COST = 2;
+    private static final double ENERGY_COST = 2;
     private static final double ENERGY_DRAIN = 0.05;
     private static final double BOOST_SPEED = 15;
 
@@ -30,7 +31,7 @@ public final class Boost extends PowerUp implements ConsumesEnergy, UsesEnergy {
     }
 
     @Override
-    public int getEnergyCost() {
+    public double getEnergyCost() {
         return ENERGY_COST;
     }
 

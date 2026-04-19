@@ -14,7 +14,7 @@ public class AsteroidSpawner {
     private boolean active = false;
 
     private final int initialDelayMs = 2000;                                 // min/start difficulty
-    private final int minDelayMs = 200;                                      // max difficulty
+    private final int minDelayMs = 500;                                      // max difficulty
     private final int delayRangeMs = this.initialDelayMs - this.minDelayMs;
     private final double negativeDecayRateMs = -0.000008;                    // difficulty ramp up rate (reatches max difficulty in ~10 minutes)
 
@@ -57,7 +57,6 @@ public class AsteroidSpawner {
             return;
         }
 
-        System.out.printf("spawn\n");
         this.lastSpawnTimeMs = nowMs;
         this.spawn();
     }
@@ -66,7 +65,6 @@ public class AsteroidSpawner {
         Vec2 position = this.generateRandomSpawnPosition();
         // Vec2 wrappedPosition = position.modX(ScreenSize.getWidth()).modY(ScreenSize.getHeight());
         Vec2 wrappedPosition = position;
-        System.out.printf("pos: %s, %s\n", wrappedPosition.getX(), wrappedPosition.getY());
         Vec2 velocity = this.generateRandomVelocityInDirection(
                 wrappedPosition,
                 ScreenSize.getSize().div(2));
@@ -95,7 +93,7 @@ public class AsteroidSpawner {
         double randomAngleOffset = (Math.random() * 2 - 1) * spread;
 
         double randomizedAngle = angle + randomAngleOffset;
-        double speed = 3;
+        double speed = Math.random() * 2 + 1;
 
         return new Vec2(
                 Math.cos(randomizedAngle),

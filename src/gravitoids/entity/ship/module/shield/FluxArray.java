@@ -1,7 +1,7 @@
 package gravitoids.entity.ship.module.shield;
 
 import gravitoids.entity.ship.ShipController;
-import gravitoids.entity.ship.module.UsesEnergy;
+import gravitoids.entity.ship.UsesEnergy;
 
 public final class FluxArray extends Shield implements UsesEnergy {
     private static final int MAX_HEALTH_CAPACITY = 3;
