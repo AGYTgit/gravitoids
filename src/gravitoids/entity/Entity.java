@@ -7,7 +7,7 @@ import gravitoids.math.Vec2;
 public abstract class Entity {
     private static final double OUT_OF_BOUNDS_MULTIPLIER = 0.75;
     private final PCore pCore;
-    private boolean collidable;
+    private boolean collidable = true;
     private boolean outOfBounds = false;
 
     public Entity(PCore pCore) {

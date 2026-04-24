@@ -21,15 +21,10 @@ public final class KineticAccelerator extends Weapon implements CostsEnergy {
     private static final Vec2 BULLET_SIZE = new Vec2(8, 16);
     private static final double BULLET_SPAWN_OFFSET = 10;
 
-    private static final int AMMO_CAPACITY = 10;
-    private static final double FIRE_RATE = 5;
     private static final double ENERGY_COST = 0.2;
     private static final String NAME = "Kinetic Accelerator";
 
     private boolean canShoot = true;
-    private int ammo = AMMO_CAPACITY;
-
-    private double lastTimeFired = 0;
 
     private Ship ship;
     private Consumer<Entity> entityAdder;
@@ -68,12 +63,7 @@ public final class KineticAccelerator extends Weapon implements CostsEnergy {
     }
 
     @Override
-    protected void passiveAction() {
-        if (this.ammo < AMMO_CAPACITY) {
-            System.out.println("reload"); // NOTE: placeholder
-            this.ammo = AMMO_CAPACITY;
-        }
-    }
+    protected void passiveAction() {}
 
     @Override
     protected void shoot() {
@@ -85,7 +75,7 @@ public final class KineticAccelerator extends Weapon implements CostsEnergy {
         Vec2 direction = new Vec2(
                 Math.cos(this.ship.getRotation()),
                 Math.sin(this.ship.getRotation())
-        ).normalize();
+        );
         Vec2 position = this.ship.getPCore().getPosition().add(direction.mul(BULLET_SPAWN_OFFSET));
         Vec2 velocity = this.ship.getPCore().getVelocity().add(direction.mul(BULLET_VELOCITY));
         return (Projectile) new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH, BULLET_DAMAGE_MULTIPLYER, BULLET_GRAVITY_MULTIPLYER);

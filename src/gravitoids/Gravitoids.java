@@ -22,9 +22,6 @@ public final class Gravitoids {
         ScreenSize.setSize(new Vec2(800, 800));
         Game game = new Game();
 
-        frame.add(game);
-        frame.pack();
-
         frame.setSize((int) ScreenSize.getWidth(), (int) ScreenSize.getHeight());
 
         // disable resizing
@@ -37,9 +34,8 @@ public final class Gravitoids {
         showFrameOnScreen(frame, 1);
         // frame.setLocationRelativeTo(null);
 
+        frame.add(game);
         frame.setVisible(true);
-
-        game.startGameLoop();
     }
 
     /**

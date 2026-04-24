@@ -8,7 +8,6 @@ import gravitoids.entity.asteroid.AsteroidSpawner;
 import gravitoids.entity.physics.CollisionHandler;
 import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
-import gravitoids.core.adapters.GameKeyAdapter;
 import gravitoids.core.adapters.ShipKeyAdapter;
 
 import javax.swing.JPanel;
@@ -16,7 +15,8 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 public final class Game extends JPanel {
@@ -46,12 +46,22 @@ public final class Game extends JPanel {
 
         this.setupGameLoop();
 
-        this.addKeyListener(new GameKeyAdapter(this));
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyReleased(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
+                    Game.this.initToDefaultState();
+                }
+            }
+        });
 
         this.keyAdapter = new ShipKeyAdapter(null);
         this.addKeyListener(this.keyAdapter);
 
         this.initToDefaultState();
+
+        this.isRunning = true;
+        this.gameLoop.start();
     }
 
     @Override
@@ -113,7 +123,7 @@ public final class Game extends JPanel {
         g2d.drawString(this.displayedFpsText, x, y);
     }
 
-    public void initToDefaultState() {
+    private void initToDefaultState() {
         this.entities = new ArrayList<Entity>();
         this.asteroidSpawner = new AsteroidSpawner(this::addEntity);
         this.asteroidSpawner.setActive(true);
@@ -123,12 +133,7 @@ public final class Game extends JPanel {
         this.gameStartTime = System.currentTimeMillis();
     }
 
-    public void startGameLoop() {
-        this.isRunning = true;
-        this.gameLoop.start();
-    }
-
-    public void addEntity(Entity entity) {
+    private void addEntity(Entity entity) {
         entities.add(entity);
     }
 

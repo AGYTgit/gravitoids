@@ -41,8 +41,6 @@ public final class Ship extends Entity implements Renderable, Damageable {
     public Ship(Consumer<Entity> entityAdder) {
         super(createPCore());
 
-        this.setCollidable(true);
-
         this.sc.setBattery(new FluxCell(this.sc)); // NOTE: temporary
         this.sc.setThruster(new Afterburner(this, this.sc));
         this.sc.setStabilizer(new InertialDampener(this, this.sc));
@@ -106,8 +104,6 @@ public final class Ship extends Entity implements Renderable, Damageable {
     @Override
     public void takeDamage(double value) {
         this.sc.getShield().takeDamage(value);
-        System.out.printf("ship health: %f, ", this.sc.getShield().getHealthCapacity());
-        System.out.printf("ship shield: %f\n", this.sc.getShield().getShieldCapacity());
     }
 
     @Override

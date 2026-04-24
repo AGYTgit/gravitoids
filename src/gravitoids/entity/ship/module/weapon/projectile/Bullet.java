@@ -21,8 +21,6 @@ public final class Bullet extends Projectile {
         this.health = health;
         this.damageMultiplyer = damageMultiplyer;
         this.getPCore().setGravityMultiplier(gravityMultiplyer);
-
-        this.setCollidable(true);
     }
 
     private static PCore createPCore(Vec2 position, Vec2 velocity, Vec2 size, double mass) {
@@ -58,7 +56,6 @@ public final class Bullet extends Projectile {
 	@Override
 	public void takeDamage(double value) {
         this.health -= value;
-        System.out.printf("bull health: %f\n", this.health);
 	}
 
 	@Override
