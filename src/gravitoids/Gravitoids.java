@@ -15,7 +15,7 @@ public final class Gravitoids {
     private Gravitoids() {
     }
 
-    public static void main(String[] args) {
+    public static void main() {
         JFrame frame = new JFrame("Gravitoids 2.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 

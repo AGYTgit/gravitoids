@@ -12,7 +12,7 @@ public class ScrapAsteroid extends Asteroid implements Damageable {
     private static final Img IMG = new Img("/resources/sprites/asteroid/scrap.png");
     static { IMG.rescale(20, 20); }
 
-    public static final double SPAWN_WEIGHT = 20.0;
+    private static final double SPAWN_WEIGHT = 20.0;
     private static final double MAX_HEALTH_CAPACITY = 3;
     private static final double MASS = 7;
     private static final double SPEED_MULTIPLIER = 1;

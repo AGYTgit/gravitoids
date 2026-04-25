@@ -208,6 +208,7 @@ public final class Game extends JPanel {
 
         if (this.ship != null && (!this.ship.isAlive() || this.ship.isOutOfBounds())) {
             this.gameState = GameState.GAME_OVER_OVERLAY;
+            this.ship = null;
         }
     }
 
