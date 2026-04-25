@@ -8,11 +8,15 @@ import gravitoids.entity.asteroid.AsteroidSpawner;
 import gravitoids.entity.physics.CollisionHandler;
 import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
+import gravitoids.core.Overlay.GameOverOverlay;
+import gravitoids.core.Overlay.PauseOverlay;
+import gravitoids.core.Overlay.StartOverlay;
 import gravitoids.core.adapters.ShipKeyAdapter;
 
 import javax.swing.JPanel;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.KeyAdapter;
@@ -20,25 +24,29 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 public final class Game extends JPanel {
-    private static final java.awt.Font FONT = new java.awt.Font("JetBrains Mono", java.awt.Font.PLAIN, 24);
-    private static final String TEXT_COLOR = "#cdd6f4";
+    private static final Font FONT = new java.awt.Font("JetBrains Mono", java.awt.Font.PLAIN, 24);
+    private static final String TEXT_COLOR_HEX = "#cdd6f4";
 
     private int fps = 0;
     private long lastFpsUpdateNs = 0;
-    private String displayedFpsText = "0.00 FPS";
+    private String displayedFpsText = "";
 
     private ShipKeyAdapter keyAdapter;
 
     private Thread gameLoop;
     private boolean isRunning = false;
 
-    private long gameStartTime;
+    private long totalElapsedMillis = 0;
+    private long lastTickTimeMs;
 
     private Ship ship;
-
     private ArrayList<Entity> entities;
-
     private AsteroidSpawner asteroidSpawner;
+
+    private GameState gameState;
+    private StartOverlay startOverlay = new StartOverlay();
+    private PauseOverlay pauseOverlay = new PauseOverlay();
+    private GameOverOverlay gameOverOverlay = new GameOverOverlay();
 
     public Game() {
         this.setBackground(Color.BLACK);
@@ -49,8 +57,39 @@ public final class Game extends JPanel {
         this.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
-                    Game.this.initToDefaultState();
+                int key = e.getKeyCode();
+                switch (Game.this.gameState) {
+                    case GameState.START_OVERLAY: {
+                        if (key == KeyEvent.VK_SPACE) {
+                            Game.this.initToDefaultState();
+                            Game.this.start();
+                            Game.this.gameState = GameState.PLAYING;
+                        } else if (key == KeyEvent.VK_BACK_SPACE) {
+                            System.exit(0);
+                        }
+                        break;
+                    } case GameState.PAUSE_OVERLAY: {
+                        if (key == KeyEvent.VK_ESCAPE) {
+                            Game.this.gameState = GameState.PLAYING;
+                        } else if (key == KeyEvent.VK_BACK_SPACE) {
+                            Game.this.gameState = GameState.START_OVERLAY;
+                        }
+                        break;
+                    } case GameState.GAME_OVER_OVERLAY: {
+                        if (key == KeyEvent.VK_SPACE) {
+                            Game.this.initToDefaultState();
+                            Game.this.start();
+                            Game.this.gameState = GameState.PLAYING;
+                        } else if (key == KeyEvent.VK_BACK_SPACE) {
+                            Game.this.gameState = GameState.START_OVERLAY;
+                        }
+                        break;
+                    } case GameState.PLAYING: {
+                        if (key == KeyEvent.VK_ESCAPE) {
+                            Game.this.gameState = GameState.PAUSE_OVERLAY;
+                        }
+                        break;
+                    }
                 }
             }
         });
@@ -58,6 +97,7 @@ public final class Game extends JPanel {
         this.keyAdapter = new ShipKeyAdapter(null);
         this.addKeyListener(this.keyAdapter);
 
+        Game.this.gameState = GameState.START_OVERLAY;
         this.initToDefaultState();
 
         this.isRunning = true;
@@ -69,6 +109,21 @@ public final class Game extends JPanel {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
+        drawEntities(g2d);
+
+        switch (this.gameState) {
+            case GameState.START_OVERLAY -> this.startOverlay.draw(g2d, FONT, Color.decode(TEXT_COLOR_HEX));
+            case GameState.PAUSE_OVERLAY -> this.pauseOverlay.draw(g2d, FONT, Color.decode(TEXT_COLOR_HEX));
+            case GameState.GAME_OVER_OVERLAY -> this.gameOverOverlay.draw(g2d, FONT, Color.decode(TEXT_COLOR_HEX));
+            case GameState.PLAYING -> {
+                this.ship.drawUi(g2d);
+            }
+        }
+        drawTimer(g2d);
+        drawFps(g2d);
+    }
+
+    private void drawEntities(Graphics2D g2d) {
         for (int i = 0; i < this.entities.size(); ++i) {
             Entity entity = this.entities.get(i);
             if (entity == null) {
@@ -78,20 +133,14 @@ public final class Game extends JPanel {
                 entityRenderable.draw(g2d);
             }
         }
-
-        this.ship.drawUi(g2d);
-
-        drawTimer(g2d);
-        drawFps(g2d);
     }
 
     private void drawTimer(Graphics2D g2d) {
-        long elapsedMillis = System.currentTimeMillis() - this.gameStartTime;
-        long totalSeconds = elapsedMillis / 1000;
+        long totalSeconds = this.totalElapsedMillis / 1000;
 
         String timeText = String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
 
-        g2d.setColor(Color.decode(TEXT_COLOR));
+        g2d.setColor(Color.decode(TEXT_COLOR_HEX));
         g2d.setFont(FONT);
 
         java.awt.FontMetrics metrics = g2d.getFontMetrics();
@@ -112,7 +161,7 @@ public final class Game extends JPanel {
             this.lastFpsUpdateNs = currentTime;
         }
 
-        g2d.setColor(Color.decode(TEXT_COLOR));
+        g2d.setColor(Color.decode(TEXT_COLOR_HEX));
         g2d.setFont(FONT.deriveFont(12f));
 
         java.awt.FontMetrics metrics = g2d.getFontMetrics();
@@ -127,10 +176,11 @@ public final class Game extends JPanel {
         this.entities = new ArrayList<Entity>();
         this.asteroidSpawner = new AsteroidSpawner(this::addEntity);
         this.asteroidSpawner.setActive(true);
+        this.totalElapsedMillis = 0;
+    }
 
+    private void start() {
         this.createShip();
-
-        this.gameStartTime = System.currentTimeMillis();
     }
 
     private void addEntity(Entity entity) {
@@ -156,39 +206,48 @@ public final class Game extends JPanel {
             entities.removeIf(e -> e instanceof Damageable damageable && !damageable.isAlive());
         }
 
-        if (!this.ship.isAlive() || this.ship.isOutOfBounds()) {
-            // this.isRunning = false; // NOTE: temporary
-            this.initToDefaultState();
+        if (this.ship != null && (!this.ship.isAlive() || this.ship.isOutOfBounds())) {
+            this.gameState = GameState.GAME_OVER_OVERLAY;
         }
     }
 
     private void setupGameLoop() {
         this.gameLoop = new Thread(() -> {
-            long tickST = System.nanoTime();
             long frameST = System.nanoTime();
-            long tickDT = 0;
+            long tickST = System.nanoTime();
             long frameDT = 0;
+            long tickDT = 0;
 
-            final long TPSTarget = 50;
-            final long TPSDelay = 1000000000 / TPSTarget;
             final long FPSTarget = 240;
             final long FPSDelay = 1000000000 / FPSTarget;
+            final long TPSTarget = 50;
+            final long TPSDelay = 1000000000 / TPSTarget;
 
             while (this.isRunning) {
                 long startTime = System.nanoTime();
-
-                tickDT = startTime - tickST;
                 frameDT = startTime - frameST;
-
-                if (tickDT >= TPSDelay) {
-                    tickST = System.nanoTime();
-                    this.asteroidSpawner.update();
-                    this.updateEntities();
-                }
+                tickDT = startTime - tickST;
 
                 if (frameDT >= FPSDelay) {
                     frameST = System.nanoTime();
                     this.repaint();
+                }
+
+                if (tickDT >= TPSDelay) {
+                    long now = System.currentTimeMillis();
+                    long delta = now - lastTickTimeMs;
+                    lastTickTimeMs = now;
+
+                    if (this.gameState == GameState.PLAYING ||
+                            this.gameState == GameState.START_OVERLAY ||
+                            this.gameState == GameState.GAME_OVER_OVERLAY) {
+                        tickST = System.nanoTime();
+                        this.asteroidSpawner.update();
+                        this.updateEntities();
+                    }
+                    if (this.gameState == GameState.PLAYING) {
+                        this.totalElapsedMillis += delta;
+                    }
                 }
             }
         }, "GameLoopThread");

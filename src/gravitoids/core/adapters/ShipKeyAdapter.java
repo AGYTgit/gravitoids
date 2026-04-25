@@ -28,6 +28,9 @@ public class ShipKeyAdapter extends KeyAdapter {
     }
 
     private void setControllables(boolean pressed, KeyEvent e) {
+        if (this.entity == null) {
+            return;
+        }
         int key = e.getKeyCode();
         Consumer<Controllable> action = switch (key) {
             case KeyEvent.VK_SPACE -> c -> c.setSpace(pressed);
