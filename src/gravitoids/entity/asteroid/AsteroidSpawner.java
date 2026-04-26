@@ -12,8 +12,8 @@ import gravitoids.entity.Entity;
 
 public class AsteroidSpawner {
     private static class AsteroidType {
-        final Function<Vec2, Asteroid> constructor;
-        final double weight;
+        private final Function<Vec2, Asteroid> constructor;
+        private final double weight;
 
         AsteroidType(Function<Vec2, Asteroid> constructor, double weight) {
             this.constructor = constructor;
@@ -64,7 +64,9 @@ public class AsteroidSpawner {
     }
 
     public void update() {
-        if (!this.active) return;
+        if (!this.active) {
+            return;
+        }
 
         long nowMs = System.currentTimeMillis();
         long elapsedTimeMs = nowMs - this.spawnerStartMs;
@@ -73,7 +75,9 @@ public class AsteroidSpawner {
         long currentSpawnDelay = (long)(this.minDelayMs + (this.delayRangeMs * Math.exp(this.negativeDecayRateMs * elapsedTimeMs)));
         // --- end ---
 
-        if (nowMs - this.lastSpawnTimeMs < currentSpawnDelay) return;
+        if (nowMs - this.lastSpawnTimeMs < currentSpawnDelay) {
+            return;
+        }
 
         this.lastSpawnTimeMs = nowMs;
         this.spawn();
@@ -84,26 +88,26 @@ public class AsteroidSpawner {
         if (spawned == null) {
             return;
         }
-        this.entityAdder.accept((Entity) spawned);
+        this.entityAdder.accept((Entity)spawned);
     }
 
     private Asteroid createRandomAsteroid() {
-        if (asteroidPool.isEmpty()) {
+        if (this.asteroidPool.isEmpty()) {
             return null;
         }
 
-        double roll = random.nextDouble() * totalWeight;
+        double roll = this.random.nextDouble() * this.totalWeight;
         double cumulativeWeight = 0;
         Vec2 spawnPos = this.generateRandomSpawnPosition();
 
-        for (AsteroidType type : asteroidPool) {
+        for (AsteroidType type : this.asteroidPool) {
             cumulativeWeight += type.weight;
             if (roll <= cumulativeWeight) {
                 return type.constructor.apply(spawnPos);
             }
         }
 
-        return asteroidPool.get(0).constructor.apply(spawnPos);
+        return this.asteroidPool.get(0).constructor.apply(spawnPos);
     }
 
     private Vec2 generateRandomSpawnPosition() {

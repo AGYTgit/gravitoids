@@ -1,5 +1,5 @@
 package gravitoids.entity.ship;
 
-public interface UsesEnergy {
+public interface IUsesEnergy {
     double getEnergyDrain();
 }

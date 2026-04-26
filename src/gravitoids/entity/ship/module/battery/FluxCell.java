@@ -9,7 +9,7 @@ public final class FluxCell extends Battery {
 
     private double capacity = MAX_CAPACITY;
 
-	public FluxCell(ShipController shipController) {
+    public FluxCell(ShipController shipController) {
         super(NAME, shipController);
     }
 
@@ -40,17 +40,18 @@ public final class FluxCell extends Battery {
     }
 
     @Override
-	public void recharge(double value) {
+    public void recharge(double value) {
         if (this.capacity < MAX_CAPACITY) {
             this.capacity += value;
             if (this.capacity > MAX_CAPACITY) {
                 this.capacity = MAX_CAPACITY;
             }
         }
-	}
+    }
 
     @Override
-    protected void action() {}
+    protected void action() {
+    }
 
     @Override
     protected void passiveAction() {

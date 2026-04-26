@@ -12,5 +12,5 @@ public abstract class Battery extends Module {
     public abstract double getCapacity();
     public abstract void drainCapacity(double c);
     public abstract double getRechargeRate();
-	public abstract void recharge(double value);
+    public abstract void recharge(double value);
 }

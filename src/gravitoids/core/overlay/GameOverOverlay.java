@@ -1,4 +1,4 @@
-package gravitoids.core.Overlay;
+package gravitoids.core.overlay;
 
 import java.awt.Color;
 import java.awt.Font;

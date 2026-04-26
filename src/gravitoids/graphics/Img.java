@@ -25,7 +25,7 @@ public final class Img {
     }
 
     public void rescale(Vec2 size) {
-        this.rescale((int) size.getX(), (int) size.getY());
+        this.rescale((int)size.getX(), (int)size.getY());
     }
 
     public void rescale(int width, int height) {
@@ -74,14 +74,14 @@ public final class Img {
     }
 
     public void draw(Graphics2D g2d, Vec2 position, double rotation) {
-        BufferedImage img = this.img;
+        BufferedImage i = this.img;
         if (rotation != 0) {
-            img = this.getRotated(rotation);
+            i = this.getRotated(rotation);
         }
         g2d.drawImage(
-                img,
-                (int) position.getX() - this.getWidth() / 2,
-                (int) position.getY() - this.getHeight() / 2,
+                i,
+                (int)position.getX() - this.getWidth() / 2,
+                (int)position.getY() - this.getHeight() / 2,
                 null);
     }
 }

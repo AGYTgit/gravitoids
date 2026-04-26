@@ -1,5 +1,5 @@
 package gravitoids.entity.ship;
 
-public interface CostsEnergy {
+public interface ICostsEnergy {
     double getEnergyCost();
 }

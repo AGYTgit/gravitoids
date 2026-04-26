@@ -7,7 +7,7 @@ import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
 
 public final class Bar implements Renderable {
-    private final Img imgArr[];
+    private final Img[] imgArr;
 
     private Vec2 position;
     private int length;

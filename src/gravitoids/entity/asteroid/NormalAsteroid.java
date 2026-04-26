@@ -10,7 +10,9 @@ import java.awt.Graphics2D;
 
 public class NormalAsteroid extends Asteroid implements Damageable {
     private static final Img IMG = new Img("/resources/sprites/asteroid/normalAsteroid.png");
-    static { IMG.rescale(25, 25); }
+    static {
+        IMG.rescale(25, 25);
+    }
 
     private static final double SPAWN_WEIGHT = 70.0;
     private static final double MAX_HEALTH_CAPACITY = 5;
@@ -56,7 +58,7 @@ public class NormalAsteroid extends Asteroid implements Damageable {
 
     @Override
     public void draw(Graphics2D g2d) {
-        IMG.draw(g2d, this.getPCore().getPosition(), rotation);
+        IMG.draw(g2d, this.getPCore().getPosition(), this.rotation);
     }
 
     @Override

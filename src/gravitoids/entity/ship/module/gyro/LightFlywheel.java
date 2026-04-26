@@ -2,9 +2,9 @@ package gravitoids.entity.ship.module.gyro;
 
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.UsesEnergy;
+import gravitoids.entity.ship.IUsesEnergy;
 
-public class LightFlywheel extends Gyro implements UsesEnergy {
+public class LightFlywheel extends Gyro implements IUsesEnergy {
     private static final double GYRO_STRENGTH = 0.01;
     private static final double ENERGY_DRAW = 1;
     private static final String NAME = "Light Flywheel";
@@ -50,5 +50,6 @@ public class LightFlywheel extends Gyro implements UsesEnergy {
     }
 
     @Override
-    protected void passiveAction() {}
+    protected void passiveAction() {
+    }
 }

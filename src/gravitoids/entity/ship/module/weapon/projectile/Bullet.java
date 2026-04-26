@@ -29,15 +29,15 @@ public final class Bullet extends Projectile {
 
     @Override
     public void draw(Graphics2D g2d) {
-        IMG.draw(g2d, this.getPCore().getPosition(), rotation);
+        IMG.draw(g2d, this.getPCore().getPosition(), this.rotation);
     }
 
-	@Override
-	public void update() {
+    @Override
+    public void update() {
         super.update();
         this.getPCore().update();
         this.rotate();
-	}
+    }
 
     @Override
     public double getDamageMultiplyer() {
@@ -53,13 +53,13 @@ public final class Bullet extends Projectile {
         this.rotation = velocity.toRadians();
     }
 
-	@Override
-	public void takeDamage(double value) {
+    @Override
+    public void takeDamage(double value) {
         this.health -= value;
-	}
+    }
 
-	@Override
-	public boolean isAlive() {
+    @Override
+    public boolean isAlive() {
         return this.health > 0;
-	}
+    }
 }

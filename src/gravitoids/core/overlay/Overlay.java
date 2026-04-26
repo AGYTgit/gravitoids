@@ -1,4 +1,4 @@
-package gravitoids.core.Overlay;
+package gravitoids.core.overlay;
 
 import gravitoids.core.ScreenSize;
 
@@ -10,8 +10,8 @@ import java.util.ArrayList;
 
 public abstract class Overlay {
     protected void draw(Graphics2D g2d, Font font, Color textColor, String heading, ArrayList<String> body) {
-        int width = (int) ScreenSize.getSize().getX();
-        int height = (int) ScreenSize.getSize().getY();
+        int width = (int)ScreenSize.getSize().getX();
+        int height = (int)ScreenSize.getSize().getY();
         g2d.setColor(new Color(0, 0, 0, 150));
         g2d.fillRect(0, 0, width, height);
 
@@ -19,19 +19,19 @@ public abstract class Overlay {
 
         g2d.setColor(textColor);
         g2d.setFont(font.deriveFont(48f));
-        drawCenteredString(g2d, heading, height);
+        this.drawCenteredString(g2d, heading, height);
 
         height += 60;
         for (String line : body) {
             height += 25;
             g2d.setFont(font.deriveFont(18f));
-            drawCenteredString(g2d, line, height);
+            this.drawCenteredString(g2d, line, height);
         }
     }
 
     protected void drawCenteredString(Graphics2D g2d, String text, int y) {
         FontMetrics metrics = g2d.getFontMetrics();
-        int x = ((int) ScreenSize.getSize().getX() - metrics.stringWidth(text)) / 2;
+        int x = ((int)ScreenSize.getSize().getX() - metrics.stringWidth(text)) / 2;
         g2d.drawString(text, x, y);
     }
 }

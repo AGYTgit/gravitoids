@@ -81,15 +81,15 @@ public final class Ship extends Entity implements Renderable, Damageable {
     }
 
     private void drawShip(Graphics2D g2d) {
-        IMG_SHIP.draw(g2d, this.getPCore().getPosition(), rotation);
+        IMG_SHIP.draw(g2d, this.getPCore().getPosition(), this.rotation);
 
         if (this.sc.isUp()) {
-            IMG_SHIP_THRUSTER_CENTER.draw(g2d, this.getPCore().getPosition(), rotation);
+            IMG_SHIP_THRUSTER_CENTER.draw(g2d, this.getPCore().getPosition(), this.rotation);
         }
         if (this.sc.isLeft()) {
-            IMG_SHIP_THRUSTER_LEFT.draw(g2d, this.getPCore().getPosition(), rotation);
+            IMG_SHIP_THRUSTER_LEFT.draw(g2d, this.getPCore().getPosition(), this.rotation);
         } else if (this.sc.isRight()) {
-            IMG_SHIP_THRUSTER_RIGHT.draw(g2d, this.getPCore().getPosition(), rotation);
+            IMG_SHIP_THRUSTER_RIGHT.draw(g2d, this.getPCore().getPosition(), this.rotation);
         }
     }
 

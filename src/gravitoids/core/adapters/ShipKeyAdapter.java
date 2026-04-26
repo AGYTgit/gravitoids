@@ -19,12 +19,12 @@ public class ShipKeyAdapter extends KeyAdapter {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        setControllables(true, e);
+        this.setControllables(true, e);
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
-        setControllables(false, e);
+        this.setControllables(false, e);
     }
 
     private void setControllables(boolean pressed, KeyEvent e) {
@@ -33,12 +33,12 @@ public class ShipKeyAdapter extends KeyAdapter {
         }
         int key = e.getKeyCode();
         Consumer<Controllable> action = switch (key) {
-            case KeyEvent.VK_SPACE -> c -> c.setSpace(pressed);
+            case KeyEvent.VK_SPACE            -> c -> c.setSpace(pressed);
             case KeyEvent.VK_Y, KeyEvent.VK_W -> c -> c.setUp(pressed);
             case KeyEvent.VK_E, KeyEvent.VK_S -> c -> c.setDown(pressed);
             case KeyEvent.VK_O, KeyEvent.VK_A -> c -> c.setRight(pressed);
             case KeyEvent.VK_U, KeyEvent.VK_D -> c -> c.setLeft(pressed);
-            case KeyEvent.VK_SHIFT -> c -> c.setSpecial(pressed);
+            case KeyEvent.VK_SHIFT            -> c -> c.setSpecial(pressed);
             default -> null;
         };
         if (action == null) {

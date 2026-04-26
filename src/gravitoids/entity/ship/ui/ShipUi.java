@@ -50,9 +50,9 @@ public final class ShipUi implements Renderable {
     }
 
     public void update() {
-        this.hpBar.update((int) Math.ceil(this.sc.getShield().getHealthCapacity()));
-        this.shieldBar.update((int) Math.floor(this.sc.getShield().getShieldCapacity()));
-        this.energyBar.update((int) this.sc.getBattery().getCapacity());
+        this.hpBar.update((int)Math.ceil(this.sc.getShield().getHealthCapacity()));
+        this.shieldBar.update((int)Math.floor(this.sc.getShield().getShieldCapacity()));
+        this.energyBar.update((int)this.sc.getBattery().getCapacity());
         this.ammoBar.update(5);
     }
 

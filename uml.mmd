@@ -155,11 +155,11 @@ classDiagram
             +update() void
         }
 
-        class UsesEnergy {
+        class IUsesEnergy {
             <<interface>>
             +getEnergyDrain()* double
         }
-        class CostsEnergy {
+        class ICostsEnergy {
             <<interface>>
             +getEnergyCost()* double
         }
@@ -203,7 +203,7 @@ classDiagram
             #action()* void
             #passiveAction()* void
         }
-        class AllowsPowerUp {
+        class IAllowsPowerUp {
             <<interface>>
         }
 

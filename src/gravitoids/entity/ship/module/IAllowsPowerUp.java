@@ -1,3 +1,4 @@
 package gravitoids.entity.ship.module;
 
-public interface AllowsPowerUp {}
+public interface IAllowsPowerUp {
+}

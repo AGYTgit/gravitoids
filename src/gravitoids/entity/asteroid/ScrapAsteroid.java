@@ -10,7 +10,9 @@ import java.awt.Graphics2D;
 
 public class ScrapAsteroid extends Asteroid implements Damageable {
     private static final Img IMG = new Img("/resources/sprites/asteroid/scrap.png");
-    static { IMG.rescale(20, 20); }
+    static {
+        IMG.rescale(20, 20);
+    }
 
     private static final double SPAWN_WEIGHT = 20.0;
     private static final double MAX_HEALTH_CAPACITY = 3;
@@ -21,7 +23,6 @@ public class ScrapAsteroid extends Asteroid implements Damageable {
     private double health = MAX_HEALTH_CAPACITY;
     private double rotationSpeed = Math.random() / ROTATION_SPEED_DIVISOR;
     private double rotation = 0;
-
 
     public ScrapAsteroid(Vec2 position) {
         super(createPCore(position));
@@ -57,7 +58,7 @@ public class ScrapAsteroid extends Asteroid implements Damageable {
 
     @Override
     public void draw(Graphics2D g2d) {
-        IMG.draw(g2d, this.getPCore().getPosition(), rotation);
+        IMG.draw(g2d, this.getPCore().getPosition(), this.rotation);
     }
 
     @Override

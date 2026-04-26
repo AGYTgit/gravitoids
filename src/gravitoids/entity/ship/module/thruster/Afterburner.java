@@ -3,13 +3,13 @@ package gravitoids.entity.ship.module.thruster;
 import gravitoids.entity.ship.ShipController;
 
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.module.AllowsPowerUp;
-import gravitoids.entity.ship.UsesEnergy;
+import gravitoids.entity.ship.module.IAllowsPowerUp;
+import gravitoids.entity.ship.IUsesEnergy;
 import gravitoids.entity.ship.module.battery.Battery;
 import gravitoids.entity.ship.powerUp.Boost;
 import gravitoids.math.Vec2;
 
-public final class Afterburner extends Thruster implements UsesEnergy, AllowsPowerUp {
+public final class Afterburner extends Thruster implements IUsesEnergy, IAllowsPowerUp {
     private static final double THRUST_STRENGTH = 0.8;
     private static final double ENERGY_DRAIN = 0.005;
     private static final String NAME = "Afterburner";
@@ -48,5 +48,6 @@ public final class Afterburner extends Thruster implements UsesEnergy, AllowsPow
         this.ship.getPCore().applyEnergyInDirection(direction, THRUST_STRENGTH);
     }
 
-    @Override protected void passiveAction() {}
+    @Override protected void passiveAction() {
+    }
 }

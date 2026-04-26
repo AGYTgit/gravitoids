@@ -5,13 +5,13 @@ import gravitoids.entity.Entity;
 
 import java.util.function.Consumer;
 
-import gravitoids.entity.ship.CostsEnergy;
+import gravitoids.entity.ship.ICostsEnergy;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.module.weapon.projectile.Bullet;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
-public final class KineticAccelerator extends Weapon implements CostsEnergy {
+public final class KineticAccelerator extends Weapon implements ICostsEnergy {
     private static final double BULLET_GRAVITY_MULTIPLYER = 2;
     private static final double BULLET_DAMAGE_MULTIPLYER = 150;
 
@@ -63,11 +63,12 @@ public final class KineticAccelerator extends Weapon implements CostsEnergy {
     }
 
     @Override
-    protected void passiveAction() {}
+    protected void passiveAction() {
+    }
 
     @Override
     protected void shoot() {
-        this.entityAdder.accept((Entity) this.createProjectile());
+        this.entityAdder.accept((Entity)this.createProjectile());
     }
 
     @Override
@@ -78,6 +79,6 @@ public final class KineticAccelerator extends Weapon implements CostsEnergy {
         );
         Vec2 position = this.ship.getPCore().getPosition().add(direction.mul(BULLET_SPAWN_OFFSET));
         Vec2 velocity = this.ship.getPCore().getVelocity().add(direction.mul(BULLET_VELOCITY));
-        return (Projectile) new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH, BULLET_DAMAGE_MULTIPLYER, BULLET_GRAVITY_MULTIPLYER);
+        return (Projectile)new Bullet(position, velocity, BULLET_SIZE, BULLET_MASS, BULLET_HEALTH, BULLET_DAMAGE_MULTIPLYER, BULLET_GRAVITY_MULTIPLYER);
     }
 }

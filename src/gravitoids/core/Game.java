@@ -8,9 +8,9 @@ import gravitoids.entity.asteroid.AsteroidSpawner;
 import gravitoids.entity.physics.CollisionHandler;
 import gravitoids.entity.physics.PCore;
 import gravitoids.entity.ship.Ship;
-import gravitoids.core.Overlay.GameOverOverlay;
-import gravitoids.core.Overlay.PauseOverlay;
-import gravitoids.core.Overlay.StartOverlay;
+import gravitoids.core.overlay.GameOverOverlay;
+import gravitoids.core.overlay.PauseOverlay;
+import gravitoids.core.overlay.StartOverlay;
 import gravitoids.core.adapters.ShipKeyAdapter;
 
 import javax.swing.JPanel;
@@ -72,6 +72,7 @@ public final class Game extends JPanel {
                         if (key == KeyEvent.VK_ESCAPE) {
                             Game.this.gameState = GameState.PLAYING;
                         } else if (key == KeyEvent.VK_BACK_SPACE) {
+                            Game.this.initToDefaultState();
                             Game.this.gameState = GameState.START_OVERLAY;
                         }
                         break;

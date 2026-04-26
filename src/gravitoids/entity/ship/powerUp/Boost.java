@@ -2,11 +2,11 @@ package gravitoids.entity.ship.powerUp;
 
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.ShipController;
-import gravitoids.entity.ship.UsesEnergy;
-import gravitoids.entity.ship.CostsEnergy;
+import gravitoids.entity.ship.IUsesEnergy;
+import gravitoids.entity.ship.ICostsEnergy;
 import gravitoids.math.Vec2;
 
-public final class Boost extends PowerUp implements CostsEnergy, UsesEnergy {
+public final class Boost extends PowerUp implements ICostsEnergy, IUsesEnergy {
     private static final String NAME = "Boost";
     private static final double ENERGY_COST = 2;
     private static final double ENERGY_DRAIN = 0.05;

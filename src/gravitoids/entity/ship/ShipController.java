@@ -26,48 +26,117 @@ public final class ShipController implements Controllable {
     private Weapon weapon;
     private Shield shield;
 
-
     private final ArrayList<PowerUp> possiblePowerUps = new ArrayList<>();
     private PowerUp powerUp;
 
-    public ShipController() {}
+    public ShipController() {
+    }
 
     @Override
-    public void setUp(boolean state) { this.up = state; }
-    @Override
-    public void setDown(boolean state) { this.down = state; }
-    @Override
-    public void setLeft(boolean state) { this.left = state; }
-    @Override
-    public void setRight(boolean state) { this.right = state; }
-    @Override
-    public void setSpace(boolean state) { this.space = state; }
-    @Override
-    public void setSpecial(boolean state) { this.special = state; }
+    public void setUp(boolean state) {
+        this.up = state;
+    }
 
-    public boolean isUp() { return this.up; }
-    public boolean isDown() { return this.down; }
-    public boolean isLeft() { return this.left && !(this.left && this.right); }
-    public boolean isRight() { return this.right && !(this.left && this.right); }
-    public boolean isSpace() { return this.space; }
-    public boolean isSpecial() { return this.special; }
+    @Override
+    public void setDown(boolean state) {
+        this.down = state;
+    }
 
-    public void setBattery(Battery battery) { this.battery = battery; }
-	public void setThruster(Thruster thruster) { this.thruster = thruster; }
-	public void setStabilizer(Stabilizer stabilizer) { this.stabilizer = stabilizer; }
-	public void setGyro(Gyro gyro) { this.gyro = gyro; }
-	public void setWeapon(Weapon weapon) { this.weapon = weapon; }
-	public void setShield(Shield shield) { this.shield = shield; }
+    @Override
+    public void setLeft(boolean state) {
+        this.left = state;
+    }
 
-    public void addPowerUp(PowerUp powerUp) { this.possiblePowerUps.add(powerUp); }
-    public void setPowerUp(PowerUp powerUp) { this.powerUp = powerUp; }
+    @Override
+    public void setRight(boolean state) {
+        this.right = state;
+    }
 
-    public Battery getBattery() { return this.battery; }
-    public Weapon getWeapon() { return this.weapon; }
-    public Shield getShield() { return this.shield; }
+    @Override
+    public void setSpace(boolean state) {
+        this.space = state;
+    }
 
-    public ArrayList<PowerUp> getPossiblePowerUps() { return this.possiblePowerUps; }
-    public PowerUp getPowerUp() { return this.powerUp; }
+    @Override
+    public void setSpecial(boolean state) {
+        this.special = state;
+    }
+
+    public boolean isUp() {
+        return this.up;
+    }
+
+    public boolean isDown() {
+        return this.down;
+    }
+
+    public boolean isLeft() {
+        return this.left && !(this.left && this.right);
+    }
+
+    public boolean isRight() {
+        return this.right && !(this.left && this.right);
+    }
+
+    public boolean isSpace() {
+        return this.space;
+    }
+
+    public boolean isSpecial() {
+        return this.special;
+    }
+
+    public void setBattery(Battery battery) {
+        this.battery = battery;
+    }
+
+    public void setThruster(Thruster thruster) {
+        this.thruster = thruster;
+    }
+
+    public void setStabilizer(Stabilizer stabilizer) {
+        this.stabilizer = stabilizer;
+    }
+
+    public void setGyro(Gyro gyro) {
+        this.gyro = gyro;
+    }
+
+    public void setWeapon(Weapon weapon) {
+        this.weapon = weapon;
+    }
+
+    public void setShield(Shield shield) {
+        this.shield = shield;
+    }
+
+    public void addPowerUp(PowerUp powerUp) {
+        this.possiblePowerUps.add(powerUp);
+    }
+
+    public void setPowerUp(PowerUp powerUp) {
+        this.powerUp = powerUp;
+    }
+
+    public Battery getBattery() {
+        return this.battery;
+    }
+
+    public Weapon getWeapon() {
+        return this.weapon;
+    }
+
+    public Shield getShield() {
+        return this.shield;
+    }
+
+    public ArrayList<PowerUp> getPossiblePowerUps() {
+        return this.possiblePowerUps;
+    }
+
+    public PowerUp getPowerUp() {
+        return this.powerUp;
+    }
 
     public void update() {
         this.battery.update();

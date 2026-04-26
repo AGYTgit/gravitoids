@@ -1,9 +1,9 @@
 package gravitoids.entity.ship.module.shield;
 
 import gravitoids.entity.ship.ShipController;
-import gravitoids.entity.ship.UsesEnergy;
+import gravitoids.entity.ship.IUsesEnergy;
 
-public final class FluxArray extends Shield implements UsesEnergy {
+public final class FluxArray extends Shield implements IUsesEnergy {
     private static final int MAX_HEALTH_CAPACITY = 3;
     private static final int MAX_SHIELD_CAPACITY = 2;
     private static final double RECHARGE_RATE = 0.00666;
@@ -15,7 +15,7 @@ public final class FluxArray extends Shield implements UsesEnergy {
 
     private boolean shielded = true;
 
-	public FluxArray(ShipController shipController) {
+    public FluxArray(ShipController shipController) {
         super(NAME, shipController, MAX_HEALTH_CAPACITY, MAX_SHIELD_CAPACITY);
     }
 
@@ -46,16 +46,17 @@ public final class FluxArray extends Shield implements UsesEnergy {
         this.healthCapacity -= value;
     }
 
-	@Override
-	public double getEnergyDrain() {
+    @Override
+    public double getEnergyDrain() {
         return ENERGY_DRAIN;
-	}
+    }
 
-	@Override
-	protected void action() {}
+    @Override
+    protected void action() {
+    }
 
-	@Override
-	protected void passiveAction() {
+    @Override
+    protected void passiveAction() {
         if (this.shieldCapacity < MAX_SHIELD_CAPACITY) {
             this.getShipController().getBattery().drainCapacity(ENERGY_DRAIN);
             this.shieldCapacity += RECHARGE_RATE;
@@ -67,5 +68,5 @@ public final class FluxArray extends Shield implements UsesEnergy {
         if (this.shieldCapacity >= 1) {
             this.shielded = true;
         }
-	}
+    }
 }

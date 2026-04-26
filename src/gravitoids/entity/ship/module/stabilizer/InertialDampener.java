@@ -2,13 +2,13 @@ package gravitoids.entity.ship.module.stabilizer;
 
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
-import gravitoids.entity.ship.UsesEnergy;
+import gravitoids.entity.ship.IUsesEnergy;
 
-public class InertialDampener extends Stabilizer implements UsesEnergy {
+public class InertialDampener extends Stabilizer implements IUsesEnergy {
     private static final double BRAKE_STRENGTH = 0.05;
     private static final double DRAG_MAGNITUDE = 0.01;
     private static final double GRAVITY_MULTIPLIER = 0.1;
-	private static final double ENERGY_DRAIN = 1;
+    private static final double ENERGY_DRAIN = 1;
     private static final String NAME = "Inertial Dampener";
 
     private Ship ship;
@@ -18,10 +18,10 @@ public class InertialDampener extends Stabilizer implements UsesEnergy {
         this.ship = ship;
     }
 
-	@Override
-	public double getEnergyDrain() {
+    @Override
+    public double getEnergyDrain() {
         return ENERGY_DRAIN;
-	}
+    }
 
     @Override
     public void update() {
