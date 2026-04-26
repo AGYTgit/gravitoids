@@ -22,11 +22,11 @@ public final class Gravitoids {
         ScreenSize.setSize(new Vec2(800, 800));
         Game game = new Game();
 
-        frame.setSize((int) ScreenSize.getWidth(), (int) ScreenSize.getHeight());
+        frame.setSize((int)ScreenSize.getWidth(), (int)ScreenSize.getHeight());
 
         // disable resizing
         frame.setResizable(false);
-        Dimension screenSizeDim = new Dimension((int) ScreenSize.getWidth(), (int) ScreenSize.getHeight());
+        Dimension screenSizeDim = new Dimension((int)ScreenSize.getWidth(), (int)ScreenSize.getHeight());
         frame.setMinimumSize(screenSizeDim);
         frame.setMaximumSize(screenSizeDim);
 
