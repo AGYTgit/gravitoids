@@ -39,8 +39,8 @@ public final class Game extends JPanel {
     private long totalElapsedMillis = 0;
     private long lastTickTimeMs;
 
-    private Ship ship;
-    private ArrayList<Entity> entities;
+    private static Ship ship;
+    private static ArrayList<Entity> entities;
     private AsteroidSpawner asteroidSpawner;
 
     private GameState gameState;
@@ -103,6 +103,14 @@ public final class Game extends JPanel {
 
         this.isRunning = true;
         this.gameLoop.start();
+    }
+
+    public static ArrayList<Entity> getEntities() {
+        return entities;
+    }
+
+    public static Ship getShip() {
+        return ship;
     }
 
     @Override
@@ -220,7 +228,7 @@ public final class Game extends JPanel {
             long frameDT = 0;
             long tickDT = 0;
 
-            final long FPSTarget = 240;
+            final long FPSTarget = 60;
             final long FPSDelay = 1000000000 / FPSTarget;
             final long TPSTarget = 50;
             final long TPSDelay = 1000000000 / TPSTarget;

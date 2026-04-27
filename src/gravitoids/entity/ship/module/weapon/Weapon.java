@@ -11,5 +11,5 @@ public abstract class Weapon extends Module {
 
     protected abstract void shoot();
 
-    protected abstract Projectile createProjectile();
+    protected abstract Projectile createProjectile(double offsetRad);
 }

@@ -68,11 +68,11 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy {
 
     @Override
     protected void shoot() {
-        this.entityAdder.accept((Entity)this.createProjectile());
+        this.entityAdder.accept((Entity)this.createProjectile(0));
     }
 
     @Override
-    protected Projectile createProjectile() {
+    protected Projectile createProjectile(double offsetRad) {
         Vec2 direction = new Vec2(
                 Math.cos(this.ship.getRotation()),
                 Math.sin(this.ship.getRotation())
