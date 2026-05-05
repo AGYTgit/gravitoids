@@ -21,6 +21,7 @@ public final class MissileEjector extends Weapon implements ICostsEnergy {
     private static final double MISSILE_HEALTH = 1;
     private static final Vec2 MISSILE_SIZE = new Vec2(8, 16);
     private static final double MISSILE_SPAWN_OFFSET = 10;
+    private static final double SHOOT_DIRECTION = 0;
 
     private static final double ENERGY_COST = 0.8;
     private static final String NAME = "Missile Ejector";
@@ -69,8 +70,7 @@ public final class MissileEjector extends Weapon implements ICostsEnergy {
 
     @Override
     protected void shoot() {
-
-        this.entityAdder.accept((Entity)this.createProjectile(0));
+        this.entityAdder.accept((Entity)this.createProjectile(SHOOT_DIRECTION));
     }
 
     @Override

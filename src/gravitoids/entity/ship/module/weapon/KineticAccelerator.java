@@ -7,11 +7,13 @@ import java.util.function.Consumer;
 
 import gravitoids.entity.ship.ICostsEnergy;
 import gravitoids.entity.ship.Ship;
+import gravitoids.entity.ship.module.IAllowsPowerUp;
 import gravitoids.entity.ship.module.weapon.projectile.Bullet;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
+import gravitoids.entity.ship.powerUp.RapidFire;
 import gravitoids.math.Vec2;
 
-public final class KineticAccelerator extends Weapon implements ICostsEnergy {
+public final class KineticAccelerator extends Weapon implements ICostsEnergy, IAllowsPowerUp {
     private static final double BULLET_GRAVITY_MULTIPLYER = 2;
     private static final double BULLET_DAMAGE_MULTIPLYER = 150;
 
@@ -19,7 +21,8 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy {
     private static final double BULLET_VELOCITY = 12;
     private static final double BULLET_HEALTH = 1;
     private static final Vec2 BULLET_SIZE = new Vec2(8, 16);
-    private static final double BULLET_SPAWN_OFFSET = 10;
+    private static final double BULLET_SPAWN_OFFSET = 20;
+    private static final double SHOOT_DIRECTION = 0;
 
     private static final double ENERGY_COST = 0.2;
     private static final String NAME = "Kinetic Accelerator";
@@ -33,6 +36,8 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy {
         super(NAME, shipController);
         this.ship = ship;
         this.entityAdder = entityAdder;
+
+        this.getShipController().addPowerUp(new RapidFire(this.ship, shipController));
     }
 
     @Override
@@ -68,7 +73,11 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy {
 
     @Override
     protected void shoot() {
-        this.entityAdder.accept((Entity)this.createProjectile(0));
+        this.entityAdder.accept((Entity)this.createProjectile(SHOOT_DIRECTION));
+    }
+
+    public void shootOverride() { // NOTE: needs createProjectile with parameters for bullet velocity ...
+        this.entityAdder.accept((Entity)this.createProjectile(SHOOT_DIRECTION));
     }
 
     @Override

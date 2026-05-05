@@ -10,6 +10,7 @@ import gravitoids.math.Vec2;
 public final class CollisionHandler {
     private static final double IMPULSE_THRESHOLD = 0.1;
     private static final double DAMAGE_FACTOR = 0.02;
+    private static final double RESTITUTION = 1.2;
 
     public static void handleCollisionBetweenMultiple(ArrayList<Entity> entities) {
         for (int i = 0; i < entities.size(); ++i) {
@@ -61,6 +62,16 @@ public final class CollisionHandler {
         }
 
         applyDamage(sourceEntity, targetEntity, relativeVelocity);
+        if (sourceEntity instanceof Damageable sourceDamageable) {
+            if (!sourceDamageable.isAlive()) {
+                return;
+            }
+        }
+        if (targetEntity instanceof Damageable targetDamageable) {
+            if (!targetDamageable.isAlive()) {
+                return;
+            }
+        }
 
         double overlap = combinedRadius - distance;
 
@@ -79,9 +90,7 @@ public final class CollisionHandler {
         distanceVec = sourcePCore.getPosition().sub(targetPCore.getPosition());
         normalVec = distanceVec.normalize();
 
-        double restitution = 1.2;
-
-        double impulseMag = -(1 + restitution) * speedAlongNormal / invMassTotal;
+        double impulseMag = -(1 + RESTITUTION) * speedAlongNormal / invMassTotal;
 
         if (impulseMag < IMPULSE_THRESHOLD) {
             return;
@@ -94,6 +103,11 @@ public final class CollisionHandler {
     }
 
     private static void applyDamage(Entity sourceEntity, Entity targetEntity, Vec2 relativeVelocity) {
+        if (sourceEntity instanceof Projectile &&
+            targetEntity instanceof Projectile) {
+            return;
+        }
+
         PCore sourcePCore = sourceEntity.getPCore();
         PCore targetPCore = targetEntity.getPCore();
 

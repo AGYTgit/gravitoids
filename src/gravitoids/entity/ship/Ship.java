@@ -15,6 +15,7 @@ import gravitoids.entity.ship.module.stabilizer.InertialDampener;
 import gravitoids.entity.ship.module.thruster.Afterburner;
 import gravitoids.entity.ship.module.weapon.KineticAccelerator;
 import gravitoids.entity.ship.module.weapon.MissileEjector;
+import gravitoids.entity.ship.module.weapon.ShrapnelCannon;
 import gravitoids.entity.ship.ui.ShipUi;
 import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
@@ -46,11 +47,12 @@ public final class Ship extends Entity implements Renderable, Damageable {
         this.sc.setThruster(new Afterburner(this, this.sc));
         this.sc.setStabilizer(new InertialDampener(this, this.sc));
         this.sc.setGyro(new LightFlywheel(this, this.sc));
-        // this.sc.setWeapon(new KineticAccelerator(this, this.sc, entityAdder));
-        this.sc.setWeapon(new MissileEjector(this, this.sc, entityAdder));
+        this.sc.setWeapon(new KineticAccelerator(this, this.sc, entityAdder));
+        // this.sc.setWeapon(new ShrapnelCannon(this, this.sc, entityAdder));
+        // this.sc.setWeapon(new MissileEjector(this, this.sc, entityAdder));
         this.sc.setShield(new FluxArray(this.sc));
 
-        this.sc.setPowerUp(this.sc.getPossiblePowerUps().getFirst());
+        this.sc.setPowerUp(this.sc.getPossiblePowerUps().get(1));
 
         this.ui = new ShipUi(this.sc);
     }
