@@ -7,6 +7,9 @@ import gravitoids.entity.Renderable;
 import gravitoids.entity.ship.ShipController;
 import gravitoids.math.Vec2;
 
+/**
+ * Handles ship's UI
+ */
 public final class ShipUi implements Renderable {
     private static final String UI_PATH = "/resources/sprites/ship/ui/";
 
@@ -17,10 +20,12 @@ public final class ShipUi implements Renderable {
     private final Bar hpBar;
     private final Bar shieldBar;
     private final Bar energyBar;
-    private final Bar ammoBar;
 
     private ShipController sc;
 
+    /**
+     * Creates a new ShipUi with given shipController
+     */
     public ShipUi(ShipController sc) {
         this.sc = sc;
 
@@ -42,18 +47,15 @@ public final class ShipUi implements Renderable {
                 bottomRightPosition,
                 UI_PATH, "bars/purple/",
                 energy);
-        int ammo = 5; // NOTE: temporary
-        this.ammoBar = new Bar(
-                bottomRightPosition.addY(-IMG_HEIGHT - GAP_SIZE),
-                UI_PATH, "bars/purple/",
-                ammo);
     }
 
+    /**
+     * Updates all ui elements
+     */
     public void update() {
         this.hpBar.update((int)Math.ceil(this.sc.getShield().getHealthCapacity()));
         this.shieldBar.update((int)Math.floor(this.sc.getShield().getShieldCapacity()));
         this.energyBar.update((int)this.sc.getBattery().getCapacity());
-        this.ammoBar.update(5);
     }
 
     @Override
@@ -61,6 +63,5 @@ public final class ShipUi implements Renderable {
         this.hpBar.draw(g2d);
         this.shieldBar.draw(g2d);
         this.energyBar.draw(g2d);
-        // this.ammoBar.draw(g2d);
     }
 }

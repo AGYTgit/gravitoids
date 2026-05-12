@@ -6,8 +6,10 @@ import gravitoids.entity.ship.module.weapon.KineticAccelerator;
 import gravitoids.entity.ship.module.weapon.Weapon;
 import gravitoids.entity.ship.IUsesEnergy;
 import gravitoids.entity.ship.ICostsEnergy;
-import gravitoids.math.Vec2;
 
+/**
+ * RapidFire powerUp to shoot fast
+ */
 public final class RapidFire extends PowerUp implements ICostsEnergy, IUsesEnergy {
     private static final String NAME = "RapidFire";
     private static final double ENERGY_COST = 1;
@@ -15,11 +17,11 @@ public final class RapidFire extends PowerUp implements ICostsEnergy, IUsesEnerg
 
     private boolean isShooting = false;
 
-    private Ship ship;
-
+    /**
+     * Creates a new RapidFire with a given ship and shipController
+     */
     public RapidFire(Ship ship, ShipController shipController) {
         super(NAME, shipController);
-        this.ship = ship;
     }
 
     @Override

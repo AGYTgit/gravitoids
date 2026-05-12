@@ -6,13 +6,24 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.function.Consumer;
 
+/**
+ * Extends the awt KeyAdapter and propagates key presses directly to a Controllable entity
+ */
 public class ShipKeyAdapter extends KeyAdapter {
     private Controllable entity;
 
+    /**
+     * Creates a new ShipKeyAdapter
+     * @param entity [Controllable] the entity to be controlled by the inputs
+     */
     public ShipKeyAdapter(Controllable entity) {
         this.entity = entity;
     }
 
+    /**
+     * Sets the inner entity to a new one 
+     * @param [Controllable] new entity
+     */
     public void setController(Controllable newController) {
         this.entity = newController;
     }

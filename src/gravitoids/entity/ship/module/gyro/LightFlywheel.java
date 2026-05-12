@@ -4,6 +4,9 @@ import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.IUsesEnergy;
 
+/**
+ * Gyro with low energy cost but low strength
+ */
 public class LightFlywheel extends Gyro implements IUsesEnergy {
     private static final double GYRO_STRENGTH = 0.01;
     private static final double ENERGY_DRAW = 1;
@@ -11,6 +14,9 @@ public class LightFlywheel extends Gyro implements IUsesEnergy {
 
     private Ship ship;
 
+    /**
+     * Creates a new Gyro with a given ship and shipController
+     */
     public LightFlywheel(Ship ship, ShipController shipController) {
         super(NAME, shipController);
         this.ship = ship;

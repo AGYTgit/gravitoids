@@ -3,6 +3,9 @@ package gravitoids.entity.ship.module.shield;
 import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.IUsesEnergy;
 
+/**
+ * Light shield with fast recharge rate but low capacity and moderate moderate energy cost
+ */
 public final class FluxArray extends Shield implements IUsesEnergy {
     private static final int MAX_HEALTH_CAPACITY = 3;
     private static final int MAX_SHIELD_CAPACITY = 2;
@@ -15,6 +18,9 @@ public final class FluxArray extends Shield implements IUsesEnergy {
 
     private boolean shielded = true;
 
+    /**
+     * Creates a new Shield with a given shipController
+     */
     public FluxArray(ShipController shipController) {
         super(NAME, shipController, MAX_HEALTH_CAPACITY, MAX_SHIELD_CAPACITY);
     }

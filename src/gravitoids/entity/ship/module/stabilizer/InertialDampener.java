@@ -4,6 +4,9 @@ import gravitoids.entity.ship.ShipController;
 import gravitoids.entity.ship.Ship;
 import gravitoids.entity.ship.IUsesEnergy;
 
+/**
+ * Moderately weak stabilizer with low energy cost and moderate gravity resistance
+ */
 public class InertialDampener extends Stabilizer implements IUsesEnergy {
     private static final double BRAKE_STRENGTH = 0.05;
     private static final double DRAG_MAGNITUDE = 0.01;
@@ -13,8 +16,11 @@ public class InertialDampener extends Stabilizer implements IUsesEnergy {
 
     private Ship ship;
 
-    public InertialDampener(Ship ship, ShipController moduleController) {
-        super(NAME, moduleController);
+    /**
+     * Creates a new Stabilizer with a given ship and shipController
+     */
+    public InertialDampener(Ship ship, ShipController shipController) {
+        super(NAME, shipController);
         this.ship = ship;
     }
 

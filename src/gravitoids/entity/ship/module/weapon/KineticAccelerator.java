@@ -13,6 +13,9 @@ import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.entity.ship.powerUp.RapidFire;
 import gravitoids.math.Vec2;
 
+/**
+ * Moderately strong weapon with low energy cost, allows RapidFire powerUp
+ */
 public final class KineticAccelerator extends Weapon implements ICostsEnergy, IAllowsPowerUp {
     private static final double BULLET_GRAVITY_MULTIPLYER = 2;
     private static final double BULLET_DAMAGE_MULTIPLYER = 150;
@@ -32,6 +35,9 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy, IA
     private Ship ship;
     private Consumer<Entity> entityAdder;
 
+    /**
+     * Creates a new Weapon with a given ship, shipController and entityAdder
+     */
     public KineticAccelerator(Ship ship, ShipController shipController, Consumer<Entity> entityAdder) {
         super(NAME, shipController);
         this.ship = ship;
@@ -76,7 +82,10 @@ public final class KineticAccelerator extends Weapon implements ICostsEnergy, IA
         this.entityAdder.accept((Entity)this.createProjectile(SHOOT_DIRECTION));
     }
 
-    public void shootOverride() { // NOTE: needs createProjectile with parameters for bullet velocity ...
+    /**
+     * Override for shooting used by the RapidFire powerUp
+     */
+    public void shootOverride() { // NOTE: needs createProjectile with parameters for bullet velocity, ...
         this.entityAdder.accept((Entity)this.createProjectile(SHOOT_DIRECTION));
     }
 

@@ -12,6 +12,9 @@ import gravitoids.entity.ship.module.weapon.projectile.Missile;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
+/**
+ * Very strong weapon with high energy cost and guided missiles
+ */
 public final class MissileEjector extends Weapon implements ICostsEnergy {
     private static final double MISSILE_GRAVITY_MULTIPLYER = 2;
     private static final double MISSILE_DAMAGE_MULTIPLYER = 250;
@@ -31,6 +34,9 @@ public final class MissileEjector extends Weapon implements ICostsEnergy {
     private Ship ship;
     private Consumer<Entity> entityAdder;
 
+    /**
+     * Creates a new Weapon with a given ship, shipController and entityAdder
+     */
     public MissileEjector(Ship ship, ShipController shipController, Consumer<Entity> entityAdder) {
         super(NAME, shipController);
         this.ship = ship;
@@ -81,7 +87,7 @@ public final class MissileEjector extends Weapon implements ICostsEnergy {
         );
         Vec2 position = this.ship.getPCore().getPosition().add(direction.mul(MISSILE_SPAWN_OFFSET));
         Vec2 velocity = this.ship.getPCore().getVelocity().add(direction.mul(MISSILE_VELOCITY));
-        return (Projectile)new Missile(this.getTargetEntity() ,position, velocity, MISSILE_SIZE, MISSILE_MASS, MISSILE_HEALTH, MISSILE_DAMAGE_MULTIPLYER, MISSILE_GRAVITY_MULTIPLYER);
+        return (Projectile)new Missile(this.getTargetEntity(), position, velocity, MISSILE_SIZE, MISSILE_MASS, MISSILE_HEALTH, MISSILE_DAMAGE_MULTIPLYER, MISSILE_GRAVITY_MULTIPLYER);
     }
 
     private Entity getTargetEntity() {

@@ -23,6 +23,9 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
+/**
+ * The game panel containing GameLoopThread onto which is everything drawn
+ */
 public final class Game extends JPanel {
     private static final Font FONT = new java.awt.Font("JetBrains Mono", java.awt.Font.PLAIN, 24);
     private static final String TEXT_COLOR_HEX = "#cdd6f4";
@@ -48,6 +51,9 @@ public final class Game extends JPanel {
     private PauseOverlay pauseOverlay = new PauseOverlay();
     private GameOverOverlay gameOverOverlay = new GameOverOverlay();
 
+    /**
+     * Creates a new Game
+     */
     public Game() {
         this.setBackground(Color.BLACK);
         this.setFocusable(true);
@@ -55,6 +61,9 @@ public final class Game extends JPanel {
         this.setupGameLoop();
 
         this.addKeyListener(new KeyAdapter() {
+            /**
+             * Handles overlay controls
+             */
             @Override
             public void keyReleased(KeyEvent e) {
                 int key = e.getKeyCode();
@@ -105,10 +114,16 @@ public final class Game extends JPanel {
         this.gameLoop.start();
     }
 
+    /**
+     * Gets all entities
+     */
     public static ArrayList<Entity> getEntities() {
         return entities;
     }
 
+    /**
+     * Gets the ship
+     */
     public static Ship getShip() {
         return ship;
     }

@@ -11,6 +11,9 @@ import gravitoids.entity.ship.module.weapon.projectile.Bullet;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
+/**
+ * Moderately strong weapon with moderate energy cost, shoots multiple projectiles
+ */
 public final class ShrapnelCannon extends Weapon implements ICostsEnergy {
     private static final double BULLET_GRAVITY_MULTIPLYER = 2;
     private static final double BULLET_DAMAGE_MULTIPLYER = 150;
@@ -32,6 +35,9 @@ public final class ShrapnelCannon extends Weapon implements ICostsEnergy {
     private Ship ship;
     private Consumer<Entity> entityAdder;
 
+    /**
+     * Creates a new Weapon with a given ship, shipController and entityAdder
+     */
     public ShrapnelCannon(Ship ship, ShipController shipController, Consumer<Entity> entityAdder) {
         super(NAME, shipController);
         this.ship = ship;

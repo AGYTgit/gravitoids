@@ -10,9 +10,15 @@ import javax.imageio.ImageIO;
 
 import gravitoids.math.Vec2;
 
+/**
+ * Wrapper for BufferedImage
+ */
 public final class Img {
     private BufferedImage img;
 
+    /**
+     * Creates new Img from path to file
+     */
     public Img(String path) {
         try (InputStream fp = getClass().getResourceAsStream(path)) {
             if (fp == null) {
@@ -24,10 +30,18 @@ public final class Img {
         }
     }
 
+    /**
+     * Rescales the inner BufferedImage by x/x
+     */
     public void rescale(Vec2 size) {
         this.rescale((int)size.getX(), (int)size.getY());
     }
 
+    /**
+     * Rescales the inner BufferedImage by x/y
+     * AI was used in this method.
+     * Source: gemini.google.com
+     */
     public void rescale(int width, int height) {
         if (width <= 0 || height <= 0) {
             return;
@@ -46,7 +60,13 @@ public final class Img {
 
         this.img = newImg;
     }
+    // -- end ---
 
+    /**
+     * Gets BufferedImage rotated by an angle (radians)
+     * AI was used in this method.
+     * Source: gemini.google.com
+     */
     public BufferedImage getRotated(double rotation) {
         BufferedImage rotated = new BufferedImage(this.getWidth(), this.getHeight(), BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = rotated.createGraphics();
@@ -56,23 +76,39 @@ public final class Img {
         g2d.dispose();
         return rotated;
     }
+    // -- end ---
 
+    /**
+     * Gets BufferedImage
+     */
     public BufferedImage getBufferedImage() {
         return this.img;
     }
 
+    /**
+     * Gets BufferedImage's width
+     */
     public int getWidth() {
         return this.img.getWidth();
     }
 
+    /**
+     * Gets BufferedImage's height
+     */
     public int getHeight() {
         return this.img.getHeight();
     }
 
+    /**
+     * Draws BufferedImage to given g2d at given position
+     */
     public void draw(Graphics2D g2d, Vec2 position) {
         this.draw(g2d, position, 0);
     }
 
+    /**
+     * Draws BufferedImage to given g2d at given position with given angle (radians)
+     */
     public void draw(Graphics2D g2d, Vec2 position, double rotation) {
         BufferedImage i = this.img;
         if (rotation != 0) {

@@ -14,12 +14,13 @@ import gravitoids.entity.ship.module.shield.FluxArray;
 import gravitoids.entity.ship.module.stabilizer.InertialDampener;
 import gravitoids.entity.ship.module.thruster.Afterburner;
 import gravitoids.entity.ship.module.weapon.KineticAccelerator;
-import gravitoids.entity.ship.module.weapon.MissileEjector;
-import gravitoids.entity.ship.module.weapon.ShrapnelCannon;
 import gravitoids.entity.ship.ui.ShipUi;
 import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
 
+/**
+ * Entity controlled by the player
+ */
 public final class Ship extends Entity implements Renderable, Damageable {
     private static final Img IMG_SHIP = new Img("/resources/sprites/ship/ship.png");
     private static final Img IMG_SHIP_THRUSTER_CENTER = new Img("/resources/sprites/ship/ship-thruster-center.png");
@@ -40,10 +41,13 @@ public final class Ship extends Entity implements Renderable, Damageable {
 
     private double rotation = Math.PI * 1.5;
 
+    /**
+     * Creates a new Ship with a given method for adding new Projectiles (used by it's weapon module)
+     */
     public Ship(Consumer<Entity> entityAdder) {
         super(createPCore());
 
-        this.sc.setBattery(new FluxCell(this.sc)); // NOTE: temporary
+        this.sc.setBattery(new FluxCell(this.sc));
         this.sc.setThruster(new Afterburner(this, this.sc));
         this.sc.setStabilizer(new InertialDampener(this, this.sc));
         this.sc.setGyro(new LightFlywheel(this, this.sc));
@@ -52,7 +56,7 @@ public final class Ship extends Entity implements Renderable, Damageable {
         // this.sc.setWeapon(new MissileEjector(this, this.sc, entityAdder));
         this.sc.setShield(new FluxArray(this.sc));
 
-        this.sc.setPowerUp(this.sc.getPossiblePowerUps().get(1));
+        this.sc.setPowerUp(this.sc.getPossiblePowerUps().get(0));
 
         this.ui = new ShipUi(this.sc);
     }
@@ -63,14 +67,23 @@ public final class Ship extends Entity implements Renderable, Damageable {
         return new PCore(screenCenter, size, MASS);
     }
 
+    /**
+     * Gets shipController
+     */
     public ShipController getShicController() {
         return this.sc;
     }
 
+    /**
+     * Gets rotation
+     */
     public double getRotation() {
         return this.rotation;
     }
 
+    /**
+     * Sets rotation
+     */
     public void setRotation(double rotation) {
         this.rotation = rotation;
     }
@@ -80,6 +93,9 @@ public final class Ship extends Entity implements Renderable, Damageable {
         this.drawShip(g2d);
     }
 
+    /**
+     * Draws ship's ui
+     */
     public void drawUi(Graphics2D g2d) {
         this.ui.draw(g2d);
     }

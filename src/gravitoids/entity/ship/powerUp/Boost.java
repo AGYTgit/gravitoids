@@ -6,6 +6,9 @@ import gravitoids.entity.ship.IUsesEnergy;
 import gravitoids.entity.ship.ICostsEnergy;
 import gravitoids.math.Vec2;
 
+/**
+ * Boost powerUp to quickly accelerate
+ */
 public final class Boost extends PowerUp implements ICostsEnergy, IUsesEnergy {
     private static final String NAME = "Boost";
     private static final double ENERGY_COST = 2;
@@ -16,6 +19,9 @@ public final class Boost extends PowerUp implements ICostsEnergy, IUsesEnergy {
 
     private Ship ship;
 
+    /**
+     * Creates a new Boost with a given ship and shipController
+     */
     public Boost(Ship ship, ShipController shipController) {
         super(NAME, shipController);
         this.ship = ship;

@@ -10,6 +10,9 @@ import gravitoids.math.Vec2;
 import gravitoids.core.ScreenSize;
 import gravitoids.entity.Entity;
 
+/**
+ * Spawns randomized asteroids at random position at a certain distance from the screen center
+ */
 public class AsteroidSpawner {
     private static class AsteroidType {
         private final Function<Vec2, Asteroid> constructor;
@@ -37,6 +40,9 @@ public class AsteroidSpawner {
     private long spawnerStartMs;
     private long lastSpawnTimeMs;
 
+    /**
+     * Creates a new AsteroidSpawner with a given method for adding new Asteroids
+     */
     public AsteroidSpawner(Consumer<Entity> entityAdder) {
         this.entityAdder = entityAdder;
         this.reset();
@@ -53,16 +59,25 @@ public class AsteroidSpawner {
         this.totalWeight += weight;
     }
 
+    /**
+     * Toggles spawner
+     */
     public void setActive(boolean state) {
         this.active = state;
     }
 
+    /**
+     * Resets difficulty
+     */
     public void reset() {
         this.spawnerStartMs = System.currentTimeMillis();
         this.lastSpawnTimeMs = this.spawnerStartMs;
         this.active = false;
     }
 
+    /**
+     * Updates the spawner, spawns asteroids if enough time has passed since last spawn
+     */
     public void update() {
         if (!this.active) {
             return;
@@ -83,6 +98,9 @@ public class AsteroidSpawner {
         this.spawn();
     }
 
+    /**
+     * Spawns a new randomized Asteroid
+     */
     public void spawn() {
         Asteroid spawned = this.createRandomAsteroid();
         if (spawned == null) {

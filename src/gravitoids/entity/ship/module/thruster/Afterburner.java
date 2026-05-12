@@ -9,6 +9,9 @@ import gravitoids.entity.ship.module.battery.Battery;
 import gravitoids.entity.ship.powerUp.Boost;
 import gravitoids.math.Vec2;
 
+/**
+ * Moderate thruster with moderate energy cost, allows Boost powerUp
+ */
 public final class Afterburner extends Thruster implements IUsesEnergy, IAllowsPowerUp {
     private static final double THRUST_STRENGTH = 0.8;
     private static final double ENERGY_DRAIN = 0.005;
@@ -16,6 +19,9 @@ public final class Afterburner extends Thruster implements IUsesEnergy, IAllowsP
 
     private Ship ship;
 
+    /**
+     * Creates a new Thruster with a given ship and shipController
+     */
     public Afterburner(Ship ship, ShipController shipController) {
         super(NAME, shipController);
         this.ship = ship;

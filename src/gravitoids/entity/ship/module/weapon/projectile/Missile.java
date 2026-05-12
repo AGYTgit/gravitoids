@@ -92,11 +92,12 @@ public final class Missile extends Projectile {
 
         double angleDiff = desiredAngle - currentAngle;
 
-        while (angleDiff <= -Math.PI)
+        while (angleDiff <= -Math.PI) {
             angleDiff += 2 * Math.PI;
-        while (angleDiff > Math.PI)
+        }
+        while (angleDiff > Math.PI) {
             angleDiff -= 2 * Math.PI;
-
+        }
         if (Math.abs(angleDiff) > ROTATIAN_SPEED) {
             angleDiff = Math.signum(angleDiff) * ROTATIAN_SPEED;
         }

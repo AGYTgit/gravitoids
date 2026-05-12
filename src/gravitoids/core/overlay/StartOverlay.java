@@ -5,6 +5,9 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 
+/**
+ * An overlay for the Pause screen
+ */
 public final class StartOverlay extends Overlay {
     private static final String HEADING = "GRAVITOIDS 2.0";
     private static final ArrayList<String> BODY = new ArrayList<>();
@@ -17,6 +20,9 @@ public final class StartOverlay extends Overlay {
         BODY.add("Shift to use PowerUp");
     }
 
+    /**
+     * Calls propagates the parameters along with HEADING and BODY to super.draw()
+     */
     public void draw(Graphics2D g2d, Font font, Color textColor) {
         super.draw(g2d, font, textColor, HEADING, BODY);
     }

@@ -2,6 +2,9 @@ package gravitoids.entity.ship.module.battery;
 
 import gravitoids.entity.ship.ShipController;
 
+/**
+ * Battery with moderate recharge rate and small capacity
+ */
 public final class FluxCell extends Battery {
     private static final int MAX_CAPACITY = 5;
     private static final double RECHARGE_RATE = 0.01;
@@ -9,6 +12,9 @@ public final class FluxCell extends Battery {
 
     private double capacity = MAX_CAPACITY;
 
+    /**
+     * Creates a new FluxCell
+     */
     public FluxCell(ShipController shipController) {
         super(NAME, shipController);
     }

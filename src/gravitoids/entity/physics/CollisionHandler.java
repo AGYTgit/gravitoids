@@ -7,11 +7,17 @@ import gravitoids.entity.Entity;
 import gravitoids.entity.ship.module.weapon.projectile.Projectile;
 import gravitoids.math.Vec2;
 
+/**
+ * Statically used, handles collision between entities
+ */
 public final class CollisionHandler {
     private static final double IMPULSE_THRESHOLD = 0.1;
     private static final double DAMAGE_FACTOR = 0.02;
     private static final double RESTITUTION = 1.2;
 
+    /**
+     * Handles collision between all entities in a given List
+     */
     public static void handleCollisionBetweenMultiple(ArrayList<Entity> entities) {
         for (int i = 0; i < entities.size(); ++i) {
             Entity sourceEntity = entities.get(i);
@@ -34,6 +40,9 @@ public final class CollisionHandler {
         }
     }
 
+    /**
+     * Handles collision between source and target entities
+     */
     public static void handleCollisionBetween(Entity sourceEntity, Entity targetEntity) {
         PCore sourcePCore = sourceEntity.getPCore();
         PCore targetPCore = targetEntity.getPCore();

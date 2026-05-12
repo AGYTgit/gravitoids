@@ -11,10 +11,16 @@ import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.awt.Dimension;
 
+/**
+ * Contains main
+ */
 public final class Gravitoids {
     private Gravitoids() {
     }
 
+    /**
+     * Entry point, initializes JFrame and creates Game
+     */
     public static void main() {
         JFrame frame = new JFrame("Gravitoids 2.0");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -24,13 +30,11 @@ public final class Gravitoids {
 
         frame.setSize((int)ScreenSize.getWidth(), (int)ScreenSize.getHeight());
 
-        // disable resizing
         frame.setResizable(false);
         Dimension screenSizeDim = new Dimension((int)ScreenSize.getWidth(), (int)ScreenSize.getHeight());
         frame.setMinimumSize(screenSizeDim);
         frame.setMaximumSize(screenSizeDim);
 
-        // center window on main monitor
         showFrameOnScreen(frame, 1);
         // frame.setLocationRelativeTo(null);
 

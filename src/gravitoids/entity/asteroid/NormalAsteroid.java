@@ -8,6 +8,9 @@ import gravitoids.entity.Damageable;
 
 import java.awt.Graphics2D;
 
+/**
+ * Normal asteroid, most common
+ */
 public class NormalAsteroid extends Asteroid implements Damageable {
     private static final Img IMG = new Img("/resources/sprites/asteroid/normalAsteroid.png");
     static {
@@ -24,6 +27,9 @@ public class NormalAsteroid extends Asteroid implements Damageable {
     private double rotationSpeed = Math.random() / ROTATION_SPEED_DIVISOR;
     private double rotation = 0;
 
+    /**
+     * Creates NormalAsteroid at given position
+     */
     public NormalAsteroid(Vec2 position) {
         super(createPCore(position));
     }
@@ -52,6 +58,9 @@ public class NormalAsteroid extends Asteroid implements Damageable {
                 Math.sin(randomizedAngle)).mul(speed);
     }
 
+    /**
+     * Gets weight for choosing which asteroid to spawn
+     */
     public static double getSpawnWeight() {
         return SPAWN_WEIGHT;
     }

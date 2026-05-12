@@ -6,12 +6,18 @@ import gravitoids.entity.Renderable;
 import gravitoids.graphics.Img;
 import gravitoids.math.Vec2;
 
+/**
+ * UI class for resource bars
+ */
 public final class Bar implements Renderable {
     private final Img[] imgArr;
 
     private Vec2 position;
     private int length;
 
+    /**
+     * Creates a new Bar with given position, path, dir, count
+     */
     public Bar(Vec2 position, String path, String dir, int count) {
         this.position = position;
         this.imgArr = new Img[count];
@@ -23,6 +29,9 @@ public final class Bar implements Renderable {
         }
     }
 
+    /**
+     * Updates visible length 
+     */
     public void update(int length) {
         if (length < 0 || length > this.imgArr.length) {
             return;
