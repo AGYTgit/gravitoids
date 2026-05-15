@@ -8,7 +8,8 @@ import gravitoids.math.Vec2;
 public final class ScreenSize {
     private static Vec2 ss = new Vec2();
 
-    private ScreenSize() {}
+    private ScreenSize() {
+    }
 
     /**
      * Sets the screenSize
@@ -28,13 +29,13 @@ public final class ScreenSize {
      * Gets the screen width
      */
     public static int getWidth() {
-        return (int) ss.getX();
+        return (int)ss.getX();
     }
 
     /**
      * Gets the screen height
      */
     public static int getHeight() {
-        return (int) ss.getY();
+        return (int)ss.getY();
     }
 }

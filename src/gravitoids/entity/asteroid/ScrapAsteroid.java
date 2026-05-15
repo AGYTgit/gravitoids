@@ -90,6 +90,6 @@ public class ScrapAsteroid extends Asteroid implements Damageable {
 
     private void rotate() {
         double twoPi = Math.PI * 2;
-        this.rotation = (this.rotation + rotationSpeed + twoPi) % twoPi;
+        this.rotation = (this.rotation + this.rotationSpeed + twoPi) % twoPi;
     }
 }

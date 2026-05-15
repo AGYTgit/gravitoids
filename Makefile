@@ -1,4 +1,4 @@
-.PHONY: run package clean
+.PHONY: run package clean check
 
 JAR = target/gravitoids-2.0.0.jar
 
@@ -20,3 +20,6 @@ gravitoidsRedistributable.zip: package
 	cp target/gravitoids-2.0.0.jar gravitoids-2_0.jar
 	zip -rp gravitoidsRedistributable.zip gravitoids-2_0.jar
 	rm gravitoids-2_0.jar
+
+check:
+	checkstyle -c https://raw.githubusercontent.com/infjava/BlueJFRI/master/data/checkstyle/default_checks.xml src/gravitoids/

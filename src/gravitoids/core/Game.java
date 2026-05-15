@@ -131,9 +131,9 @@ public final class Game extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
+        Graphics2D g2d = (Graphics2D)g;
 
-        drawEntities(g2d);
+        this.drawEntities(g2d);
 
         switch (this.gameState) {
             case GameState.START_OVERLAY -> this.startOverlay.draw(g2d, FONT, Color.decode(TEXT_COLOR_HEX));
@@ -143,8 +143,8 @@ public final class Game extends JPanel {
                 this.ship.drawUi(g2d);
             }
         }
-        drawTimer(g2d);
-        drawFps(g2d);
+        this.drawTimer(g2d);
+        this.drawFps(g2d);
     }
 
     private void drawEntities(Graphics2D g2d) {
@@ -168,7 +168,7 @@ public final class Game extends JPanel {
         g2d.setFont(FONT);
 
         java.awt.FontMetrics metrics = g2d.getFontMetrics();
-        int x = (int) ((ScreenSize.getWidth() - metrics.stringWidth(timeText)) / 2);
+        int x = (int)((ScreenSize.getWidth() - metrics.stringWidth(timeText)) / 2);
         int y = metrics.getAscent() + 10;
 
         g2d.drawString(timeText, x, y);
@@ -178,7 +178,7 @@ public final class Game extends JPanel {
         long currentTime = System.nanoTime();
         this.fps++;
 
-        if (currentTime - lastFpsUpdateNs >= 1000000000) {
+        if (currentTime - this.lastFpsUpdateNs >= 1000000000) {
             this.displayedFpsText = String.format("%d FPS", this.fps);
 
             this.fps = 0;
@@ -213,8 +213,8 @@ public final class Game extends JPanel {
 
     private void createShip() {
         this.ship = new Ship(this::addEntity);
-        this.entities.add((Entity) ship);
-        this.keyAdapter.setController((Controllable) this.ship.getShicController());
+        this.entities.add((Entity)ship);
+        this.keyAdapter.setController((Controllable)this.ship.getShicController());
     }
 
     private void updateEntities() {
@@ -243,25 +243,25 @@ public final class Game extends JPanel {
             long frameDT = 0;
             long tickDT = 0;
 
-            final long FPSTarget = 60;
-            final long FPSDelay = 1000000000 / FPSTarget;
-            final long TPSTarget = 50;
-            final long TPSDelay = 1000000000 / TPSTarget;
+            final long fpsTarget = 60;
+            final long fpsDelay = 1000000000 / fpsTarget;
+            final long tpsTarget = 50;
+            final long tpsDelay = 1000000000 / tpsTarget;
 
             while (this.isRunning) {
                 long startTime = System.nanoTime();
                 frameDT = startTime - frameST;
                 tickDT = startTime - tickST;
 
-                if (frameDT >= FPSDelay) {
+                if (frameDT >= fpsDelay) {
                     frameST = System.nanoTime();
                     this.repaint();
                 }
 
-                if (tickDT >= TPSDelay) {
+                if (tickDT >= tpsDelay) {
                     long now = System.currentTimeMillis();
-                    long delta = now - lastTickTimeMs;
-                    lastTickTimeMs = now;
+                    long delta = now - this.lastTickTimeMs;
+                    this.lastTickTimeMs = now;
 
                     if (this.gameState == GameState.PLAYING ||
                             this.gameState == GameState.START_OVERLAY ||
